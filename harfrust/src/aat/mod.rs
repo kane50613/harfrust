@@ -49,10 +49,11 @@ impl AatCache {
             .maxp()
             .map(|maxp| maxp.num_glyphs() as u32)
             .unwrap_or_default();
-        let morx = font.morx().ok();
-        let mort = font.mort().ok();
+        let aat = cfg!(feature = "aat");
+        let morx = font.morx().ok().filter(|_| aat);
+        let mort = font.mort().ok().filter(|_| aat);
         let kern = font.kern().ok();
-        let kerx = font.kerx().ok();
+        let kerx = font.kerx().ok().filter(|_| aat);
         let morx_len = morx
             .as_ref()
             .map_or(0, |table| table.offset_data().len() as u32);
@@ -67,12 +68,12 @@ impl AatCache {
             morx.is_some() && !is_morx_blocklisted(morx_len, ot_cache.gsub_len, active_gdef_len);
         cache.has_mort = mort.is_some();
         cache.has_mort_from_tables = mort.is_some();
-        cache.has_ankr = font.ankr().is_ok();
+        cache.has_ankr = aat && font.ankr().is_ok();
         cache.has_kern = kern.is_some();
         cache.has_kerx = kerx.is_some();
-        cache.has_trak = font.trak().is_ok();
-        cache.has_feat = font.feat().is_ok();
-        cache.has_ltag = font.ltag().is_ok();
+        cache.has_trak = aat && font.trak().is_ok();
+        cache.has_feat = aat && font.feat().is_ok();
+        cache.has_ltag = aat && font.ltag().is_ok();
 
         if let Some(morx) = morx.filter(|_| cache.has_morx || cache.has_morx_from_tables) {
             let morx_base = morx.offset_data().as_bytes().as_ptr() as usize;

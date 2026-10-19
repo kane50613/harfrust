@@ -143,14 +143,14 @@ impl OtShapeContext<'_, '_, '_> {
 
         self.substitute_plan();
 
-        if self.plan.apply_morx && self.plan.apply_gpos {
+        if cfg!(feature = "aat") && self.plan.apply_morx && self.plan.apply_gpos {
             aat::layout::remove_deleted_glyphs(self.buffer);
         }
     }
 
     // hb_ot_substitute_post: <https://github.com/harfbuzz/harfbuzz/blob/22ea52f42fa4fc168be91ef4e56aee3affda6e28/src/hb-ot-shape.cc#L951>
     fn substitute_post(&mut self) {
-        if self.plan.apply_morx && !self.plan.apply_gpos {
+        if cfg!(feature = "aat") && self.plan.apply_morx && !self.plan.apply_gpos {
             aat::layout::remove_deleted_glyphs(self.buffer);
         }
 
@@ -186,7 +186,7 @@ impl OtShapeContext<'_, '_, '_> {
 
     // hb_ot_substitute_plan: <https://github.com/harfbuzz/harfbuzz/blob/22ea52f42fa4fc168be91ef4e56aee3affda6e28/src/hb-ot-shape.cc#L911>
     fn substitute_plan(&mut self) {
-        if self.plan.apply_morx {
+        if cfg!(feature = "aat") && self.plan.apply_morx {
             substitute_start(self.font.layout().ot, self.buffer);
 
             if self.plan.fallback_glyph_classes {
@@ -298,7 +298,7 @@ impl OtShapeContext<'_, '_, '_> {
         let buffer = &mut *self.buffer;
         if plan.apply_gpos {
             gpos::position(plan, self.font, buffer);
-        } else if plan.apply_kerx {
+        } else if cfg!(feature = "aat") && plan.apply_kerx {
             aat::layout::position(plan, layout, self.font.scale, buffer);
         }
         if plan.apply_kern {
@@ -307,7 +307,7 @@ impl OtShapeContext<'_, '_, '_> {
             fallback::fallback_kern(plan, buffer);
         }
 
-        if plan.apply_trak {
+        if cfg!(feature = "aat") && plan.apply_trak {
             aat::layout::track(plan, layout, self.font.scale, self.point_size, buffer);
         }
     }

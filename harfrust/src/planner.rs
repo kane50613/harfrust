@@ -45,7 +45,8 @@ impl<'a> ShapePlanner<'a> {
         let script_fallback_position = shaper.fallback_position;
 
         // https://github.com/harfbuzz/harfbuzz/issues/2124
-        let apply_morx = (layout.aat.morx.is_some() || layout.aat.mort.is_some())
+        let apply_morx = cfg!(feature = "aat")
+            && (layout.aat.morx.is_some() || layout.aat.mort.is_some())
             && (direction.is_horizontal() || layout.ot.gsub.is_none());
 
         // https://github.com/harfbuzz/harfbuzz/issues/1528
@@ -170,7 +171,7 @@ impl<'a> ShapePlanner<'a> {
     pub fn compile(mut self, features: &[Feature]) -> ShapePlan {
         let ot_map = self.ot_map.compile();
         let mut aat_map = AatMap::default();
-        if self.apply_morx {
+        if cfg!(feature = "aat") && self.apply_morx {
             self.aat_map.compile(self.layout.aat, &mut aat_map);
         }
 
@@ -208,7 +209,7 @@ impl<'a> ShapePlanner<'a> {
         let mut apply_kern = false;
 
         // Decide who does positioning. GPOS, kerx, kern, or fallback.
-        let has_kerx = self.layout.aat.kerx.is_some();
+        let has_kerx = cfg!(feature = "aat") && self.layout.aat.kerx.is_some();
         let has_gsub = !apply_morx && self.layout.ot.gsub.is_some();
         let has_gpos = !disable_gpos && self.layout.ot.gpos.is_some();
 
@@ -250,7 +251,7 @@ impl<'a> ShapePlanner<'a> {
 
         // According to Ned, trak is applied by default for "modern fonts", as detected by presence of STAT table.
         // https://github.com/googlefonts/fontations/issues/1492
-        let apply_trak = self.layout.apply_trak;
+        let apply_trak = cfg!(feature = "aat") && self.layout.apply_trak;
 
         let mut plan = ShapePlan {
             direction: self.direction,
