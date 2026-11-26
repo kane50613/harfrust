@@ -235,6 +235,7 @@ impl LookupInfo {
         Some(info)
     }
 
+    #[cfg(feature = "arabic_fallback")]
     pub(crate) fn new_subst(table_data: &[u8]) -> Option<Self> {
         Self::new(&LookupData {
             offset: 0,

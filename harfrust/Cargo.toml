@@ -22,11 +22,14 @@ icu_properties = { version = "=2.2.0", optional = true }
 icu_normalizer = { version = "2.2.0", optional = true }
 
 [features]
-default = ["std", "aat"]
+default = ["std", "aat", "arabic_fallback"]
 # Applies the AAT tables Apple fonts carry in place of GSUB and GPOS: `morx`, `mort`, `kerx`,
 # `ankr`, and `trak`. Disabling it shapes such fonts by their OpenType tables, or the fallback
 # shaper, and removes that code from binaries. The legacy `kern` table stays.
 aat = []
+# Synthesizes OpenType GSUB lookups from Arabic presentation forms for legacy Arabic fonts that
+# lack GSUB tables. Disabling it removes the fallback synthesizer from binaries.
+arabic_fallback = []
 std = ["read-fonts/std"]
 libm = ["dep:core_maths", "dep:spin", "read-fonts/libm"]
 icu = ["dep:icu_properties", "dep:icu_normalizer"]

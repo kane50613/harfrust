@@ -1,4 +1,5 @@
 pub(crate) mod arabic;
+#[cfg(feature = "arabic_fallback")]
 pub(crate) mod arabic_fallback;
 pub(crate) mod arabic_pua;
 #[rustfmt::skip]

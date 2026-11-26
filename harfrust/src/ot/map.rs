@@ -108,6 +108,7 @@ impl OtMap {
             .map_or(0, |idx| self.features[idx].one_mask)
     }
 
+    #[cfg(feature = "arabic_fallback")]
     #[inline]
     pub fn needs_fallback(&self, feature_tag: Tag) -> bool {
         self.features

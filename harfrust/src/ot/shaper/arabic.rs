@@ -1,5 +1,6 @@
 use super::*;
 use crate::normalize::NormalizationMode;
+#[cfg(feature = "arabic_fallback")]
 use crate::once::Once;
 use crate::ot::map::*;
 use crate::plan::ShapePlan;
@@ -234,6 +235,7 @@ fn collect_features(planner: &mut ShapePlanner) {
         .ot_map
         .enable_feature(Tag::new(b"rlig"), F_MANUAL_ZWJ | F_HAS_FALLBACK, 1);
 
+    #[cfg(feature = "arabic_fallback")]
     if planner.script == Some(Script::ARABIC) {
         planner.ot_map.add_gsub_pause(Some(arabic_fallback_shape));
     }
@@ -276,26 +278,34 @@ pub struct ArabicShapePlan {
     // having to do a "if (... < NONE) ..." and just rely on the fact that
     // mask_array[NONE] == 0.
     mask_array: [Mask; ARABIC_FEATURES.len() + 1],
+    #[cfg(feature = "arabic_fallback")]
     do_fallback: bool,
     has_stch: bool,
+    #[cfg(feature = "arabic_fallback")]
     fallback_plan: Once<Option<arabic_fallback::FallbackPlan>>,
 }
 
 pub fn data_create_arabic(plan: &ShapePlan) -> ArabicShapePlan {
     let has_stch = plan.ot_map.get_1_mask(Tag::new(b"stch")) != 0;
+    #[cfg(feature = "arabic_fallback")]
     let mut do_fallback = plan.script == Some(Script::ARABIC);
 
     let mut mask_array = [0; ARABIC_FEATURES.len() + 1];
     for i in 0..ARABIC_FEATURES.len() {
         mask_array[i] = plan.ot_map.get_1_mask(ARABIC_FEATURES[i]);
-        do_fallback &=
-            feature_is_syriac(ARABIC_FEATURES[i]) || plan.ot_map.needs_fallback(ARABIC_FEATURES[i]);
+        #[cfg(feature = "arabic_fallback")]
+        {
+            do_fallback &= feature_is_syriac(ARABIC_FEATURES[i])
+                || plan.ot_map.needs_fallback(ARABIC_FEATURES[i]);
+        }
     }
 
     ArabicShapePlan {
         mask_array,
+        #[cfg(feature = "arabic_fallback")]
         do_fallback,
         has_stch,
+        #[cfg(feature = "arabic_fallback")]
         fallback_plan: Once::new(),
     }
 }
@@ -411,6 +421,7 @@ pub fn setup_masks_inner(
     }
 }
 
+#[cfg(feature = "arabic_fallback")]
 fn arabic_fallback_shape(plan: &ShapePlan, font: &ShaperFont<'_, '_>, buffer: &mut Buffer) -> bool {
     let arabic_plan = plan.data::<ArabicShapePlan>();
     if !arabic_plan.do_fallback {

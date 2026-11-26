@@ -103,6 +103,7 @@ pub(crate) fn joining_type (u: Codepoint) -> ArabicJoiningType
 }
 
 
+#[cfg(feature = "arabic_fallback")]
 pub(crate) const SHAPING_TABLE: &[(u16, [u16; 4])] = &[
     (0x0621, [0x0000, 0x0000, 0x0000, 0xFE80]),
     (0x0622, [0x0000, 0x0000, 0xFE82, 0xFE81]),
@@ -182,12 +183,14 @@ pub(crate) const SHAPING_TABLE: &[(u16, [u16; 4])] = &[
     (0x06D3, [0x0000, 0x0000, 0xFBB1, 0xFBB0]),
 ];
 
+#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_3_TABLE: &[([u16; 3], u16)] = &[
     ([0xFEDF, 0xFEE4, 0xFEA4], 0xFD88),
     ([0xFEDF, 0xFEE0, 0xFEEA], 0xF201),
     ([0xFEDF, 0xFEE4, 0xFEA0], 0xF211),
 ];
 
+#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_TABLE: &[([u16; 2], u16)] = &[
     ([0xFE91, 0xFEE2], 0xFC08),
     ([0xFE91, 0xFEE4], 0xFC9F),
@@ -249,6 +252,7 @@ pub(crate) const LIGATURE_TABLE: &[([u16; 2], u16)] = &[
     ([0xFEF4, 0xFEE6], 0xFC94),
 ];
 
+#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_MARK_TABLE: &[([u16; 2], u16)] = &[
     ([0x0651, 0x064C], 0xFC5E),
     ([0x0651, 0x064E], 0xFC60),

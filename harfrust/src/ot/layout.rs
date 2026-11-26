@@ -286,6 +286,7 @@ fn apply_forward_with_data(ctx: &mut ApplyContext, lookup: &LookupInfo, table_da
     ret
 }
 
+#[cfg(feature = "arabic_fallback")]
 pub(crate) fn apply_synthesized_subst_lookup(
     ctx: &mut ApplyContext,
     lookup: &LookupInfo,
