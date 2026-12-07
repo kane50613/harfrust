@@ -1,0 +1,8036 @@
+-	false	
+--	false	
+---	false	
+--latn-us	false	
+--us	false	
+--x	false	
+-1	false	
+-AREVMDA	false	
+-Arevmda	false	
+-FONIPA	false	
+-FONNAPA	false	
+-FONUPA	false	
+-Fonipa	false	
+-Fonnapa	false	
+-Fonupa	false	
+-GEOK	false	
+-Geok	false	
+-POLYTON	false	
+-PROVENC	false	
+-Polyton	false	
+-Provenc	false	
+-SYRE	false	
+-SYRJ	false	
+-SYRN	false	
+-Syre	false	
+-Syrj	false	
+-Syrn	false	
+-a	false	
+-ar	false	
+-are	false	
+-arev	false	
+-arevm	false	
+-arevmd	false	
+-arevmda	true	HYE 
+-arevmda--	true	HYE 
+-arevmda-latn-us	true	HYE 
+-arevmda-us	true	HYE 
+-arevmda-x	true	HYE 
+-arevmda1	false	
+-arevmdax	false	
+-f	false	
+-fo	false	
+-fon	false	
+-foni	false	
+-fonip	false	
+-fonipa	true	IPPH
+-fonipa--	true	IPPH
+-fonipa-latn-us	true	IPPH
+-fonipa-us	true	IPPH
+-fonipa-x	true	IPPH
+-fonipa1	false	
+-fonipax	false	
+-fonn	false	
+-fonna	false	
+-fonnap	false	
+-fonnapa	true	APPH
+-fonnapa--	true	APPH
+-fonnapa-latn-us	true	APPH
+-fonnapa-us	true	APPH
+-fonnapa-x	true	APPH
+-fonnapa1	false	
+-fonnapax	false	
+-fonu	false	
+-fonup	false	
+-fonupa	true	UPPH
+-fonupa--	true	UPPH
+-fonupa-latn-us	true	UPPH
+-fonupa-us	true	UPPH
+-fonupa-x	true	UPPH
+-fonupa1	false	
+-fonupax	false	
+-g	false	
+-ge	false	
+-geo	false	
+-geok	true	KGE 
+-geok--	true	KGE 
+-geok-latn-us	true	KGE 
+-geok-us	true	KGE 
+-geok-x	true	KGE 
+-geok1	false	
+-geokx	false	
+-latn-us	false	
+-p	false	
+-po	false	
+-pol	false	
+-poly	false	
+-polyt	false	
+-polyto	false	
+-polyton	true	PGR 
+-polyton--	true	PGR 
+-polyton-latn-us	true	PGR 
+-polyton-us	true	PGR 
+-polyton-x	true	PGR 
+-polyton1	false	
+-polytonx	false	
+-pr	false	
+-pro	false	
+-prov	false	
+-prove	false	
+-proven	false	
+-provenc	true	PRO 
+-provenc--	true	PRO 
+-provenc-latn-us	true	PRO 
+-provenc-us	true	PRO 
+-provenc-x	true	PRO 
+-provenc1	false	
+-provencx	false	
+-s	false	
+-sy	false	
+-syr	false	
+-syre	true	SYRE
+-syre--	true	SYRE
+-syre-latn-us	true	SYRE
+-syre-us	true	SYRE
+-syre-x	true	SYRE
+-syre1	false	
+-syrex	false	
+-syrj	true	SYRJ
+-syrj--	true	SYRJ
+-syrj-latn-us	true	SYRJ
+-syrj-us	true	SYRJ
+-syrj-x	true	SYRJ
+-syrj1	false	
+-syrjx	false	
+-syrn	true	SYRN
+-syrn--	true	SYRN
+-syrn-latn-us	true	SYRN
+-syrn-us	true	SYRN
+-syrn-x	true	SYRN
+-syrn1	false	
+-syrnx	false	
+-us	false	
+-x	false	
+1	false	
+A	false	
+A-É	false	
+AREVMDA	false	
+ART-LOJBAN	false	
+ART-LOJBAN-FONIPA	false	
+Arevmda	false	
+Art-Lojban	false	
+Art-Lojban-Fonipa	false	
+CDO-	false	
+CDO--HK	false	
+CDO--HKX	false	
+CDO--LATN-HK-X	false	
+CDO--LATN-MO-X	false	
+CDO--LATN-TW-X	false	
+CDO--LATN-X-HK	false	
+CDO--LATN-X-MO	false	
+CDO--LATN-X-TW	false	
+CDO--MO	false	
+CDO--MOX	false	
+CDO--TW	false	
+CDO--TWX	false	
+CDO-HANS	false	
+CDO-HANS-FONIPA	false	
+CDO-HANT	false	
+CDO-HANT-FONIPA	false	
+CDO-HANT-HK	false	
+CDO-HANT-HK-FONIPA	false	
+CDO-HANT-MO	false	
+CDO-HANT-MO-FONIPA	false	
+CDO-X	false	
+CDO-X-HK	false	
+CDO-X-MO	false	
+CDO-X-TW	false	
+CJY-	false	
+CJY--HK	false	
+CJY--HKX	false	
+CJY--LATN-HK-X	false	
+CJY--LATN-MO-X	false	
+CJY--LATN-TW-X	false	
+CJY--LATN-X-HK	false	
+CJY--LATN-X-MO	false	
+CJY--LATN-X-TW	false	
+CJY--MO	false	
+CJY--MOX	false	
+CJY--TW	false	
+CJY--TWX	false	
+CJY-HANS	false	
+CJY-HANS-FONIPA	false	
+CJY-HANT	false	
+CJY-HANT-FONIPA	false	
+CJY-HANT-HK	false	
+CJY-HANT-HK-FONIPA	false	
+CJY-HANT-MO	false	
+CJY-HANT-MO-FONIPA	false	
+CJY-X	false	
+CJY-X-HK	false	
+CJY-X-MO	false	
+CJY-X-TW	false	
+CMN-	false	
+CMN--HK	false	
+CMN--HKX	false	
+CMN--LATN-HK-X	false	
+CMN--LATN-MO-X	false	
+CMN--LATN-TW-X	false	
+CMN--LATN-X-HK	false	
+CMN--LATN-X-MO	false	
+CMN--LATN-X-TW	false	
+CMN--MO	false	
+CMN--MOX	false	
+CMN--TW	false	
+CMN--TWX	false	
+CMN-HANS	false	
+CMN-HANS-FONIPA	false	
+CMN-HANT	false	
+CMN-HANT-FONIPA	false	
+CMN-HANT-HK	false	
+CMN-HANT-HK-FONIPA	false	
+CMN-HANT-MO	false	
+CMN-HANT-MO-FONIPA	false	
+CMN-X	false	
+CMN-X-HK	false	
+CMN-X-MO	false	
+CMN-X-TW	false	
+CNP-	false	
+CNP--HK	false	
+CNP--HKX	false	
+CNP--LATN-HK-X	false	
+CNP--LATN-MO-X	false	
+CNP--LATN-TW-X	false	
+CNP--LATN-X-HK	false	
+CNP--LATN-X-MO	false	
+CNP--LATN-X-TW	false	
+CNP--MO	false	
+CNP--MOX	false	
+CNP--TW	false	
+CNP--TWX	false	
+CNP-HANS	false	
+CNP-HANS-FONIPA	false	
+CNP-HANT	false	
+CNP-HANT-FONIPA	false	
+CNP-HANT-HK	false	
+CNP-HANT-HK-FONIPA	false	
+CNP-HANT-MO	false	
+CNP-HANT-MO-FONIPA	false	
+CNP-X	false	
+CNP-X-HK	false	
+CNP-X-MO	false	
+CNP-X-TW	false	
+CPX-	false	
+CPX--HK	false	
+CPX--HKX	false	
+CPX--LATN-HK-X	false	
+CPX--LATN-MO-X	false	
+CPX--LATN-TW-X	false	
+CPX--LATN-X-HK	false	
+CPX--LATN-X-MO	false	
+CPX--LATN-X-TW	false	
+CPX--MO	false	
+CPX--MOX	false	
+CPX--TW	false	
+CPX--TWX	false	
+CPX-HANS	false	
+CPX-HANS-FONIPA	false	
+CPX-HANT	false	
+CPX-HANT-FONIPA	false	
+CPX-HANT-HK	false	
+CPX-HANT-HK-FONIPA	false	
+CPX-HANT-MO	false	
+CPX-HANT-MO-FONIPA	false	
+CPX-X	false	
+CPX-X-HK	false	
+CPX-X-MO	false	
+CPX-X-TW	false	
+CSP-	false	
+CSP--HK	false	
+CSP--HKX	false	
+CSP--LATN-HK-X	false	
+CSP--LATN-MO-X	false	
+CSP--LATN-TW-X	false	
+CSP--LATN-X-HK	false	
+CSP--LATN-X-MO	false	
+CSP--LATN-X-TW	false	
+CSP--MO	false	
+CSP--MOX	false	
+CSP--TW	false	
+CSP--TWX	false	
+CSP-HANS	false	
+CSP-HANS-FONIPA	false	
+CSP-HANT	false	
+CSP-HANT-FONIPA	false	
+CSP-HANT-HK	false	
+CSP-HANT-HK-FONIPA	false	
+CSP-HANT-MO	false	
+CSP-HANT-MO-FONIPA	false	
+CSP-X	false	
+CSP-X-HK	false	
+CSP-X-MO	false	
+CSP-X-TW	false	
+CZH-	false	
+CZH--HK	false	
+CZH--HKX	false	
+CZH--LATN-HK-X	false	
+CZH--LATN-MO-X	false	
+CZH--LATN-TW-X	false	
+CZH--LATN-X-HK	false	
+CZH--LATN-X-MO	false	
+CZH--LATN-X-TW	false	
+CZH--MO	false	
+CZH--MOX	false	
+CZH--TW	false	
+CZH--TWX	false	
+CZH-HANS	false	
+CZH-HANS-FONIPA	false	
+CZH-HANT	false	
+CZH-HANT-FONIPA	false	
+CZH-HANT-HK	false	
+CZH-HANT-HK-FONIPA	false	
+CZH-HANT-MO	false	
+CZH-HANT-MO-FONIPA	false	
+CZH-X	false	
+CZH-X-HK	false	
+CZH-X-MO	false	
+CZH-X-TW	false	
+CZO-	false	
+CZO--HK	false	
+CZO--HKX	false	
+CZO--LATN-HK-X	false	
+CZO--LATN-MO-X	false	
+CZO--LATN-TW-X	false	
+CZO--LATN-X-HK	false	
+CZO--LATN-X-MO	false	
+CZO--LATN-X-TW	false	
+CZO--MO	false	
+CZO--MOX	false	
+CZO--TW	false	
+CZO--TWX	false	
+CZO-HANS	false	
+CZO-HANS-FONIPA	false	
+CZO-HANT	false	
+CZO-HANT-FONIPA	false	
+CZO-HANT-HK	false	
+CZO-HANT-HK-FONIPA	false	
+CZO-HANT-MO	false	
+CZO-HANT-MO-FONIPA	false	
+CZO-X	false	
+CZO-X-HK	false	
+CZO-X-MO	false	
+CZO-X-TW	false	
+Cdo-	false	
+Cdo--Hk	false	
+Cdo--Hkx	false	
+Cdo--Latn-Hk-X	false	
+Cdo--Latn-Mo-X	false	
+Cdo--Latn-Tw-X	false	
+Cdo--Latn-X-Hk	false	
+Cdo--Latn-X-Mo	false	
+Cdo--Latn-X-Tw	false	
+Cdo--Mo	false	
+Cdo--Mox	false	
+Cdo--Tw	false	
+Cdo--Twx	false	
+Cdo-Hans	false	
+Cdo-Hans-Fonipa	false	
+Cdo-Hant	false	
+Cdo-Hant-Fonipa	false	
+Cdo-Hant-Hk	false	
+Cdo-Hant-Hk-Fonipa	false	
+Cdo-Hant-Mo	false	
+Cdo-Hant-Mo-Fonipa	false	
+Cdo-X	false	
+Cdo-X-Hk	false	
+Cdo-X-Mo	false	
+Cdo-X-Tw	false	
+Cjy-	false	
+Cjy--Hk	false	
+Cjy--Hkx	false	
+Cjy--Latn-Hk-X	false	
+Cjy--Latn-Mo-X	false	
+Cjy--Latn-Tw-X	false	
+Cjy--Latn-X-Hk	false	
+Cjy--Latn-X-Mo	false	
+Cjy--Latn-X-Tw	false	
+Cjy--Mo	false	
+Cjy--Mox	false	
+Cjy--Tw	false	
+Cjy--Twx	false	
+Cjy-Hans	false	
+Cjy-Hans-Fonipa	false	
+Cjy-Hant	false	
+Cjy-Hant-Fonipa	false	
+Cjy-Hant-Hk	false	
+Cjy-Hant-Hk-Fonipa	false	
+Cjy-Hant-Mo	false	
+Cjy-Hant-Mo-Fonipa	false	
+Cjy-X	false	
+Cjy-X-Hk	false	
+Cjy-X-Mo	false	
+Cjy-X-Tw	false	
+Cmn-	false	
+Cmn--Hk	false	
+Cmn--Hkx	false	
+Cmn--Latn-Hk-X	false	
+Cmn--Latn-Mo-X	false	
+Cmn--Latn-Tw-X	false	
+Cmn--Latn-X-Hk	false	
+Cmn--Latn-X-Mo	false	
+Cmn--Latn-X-Tw	false	
+Cmn--Mo	false	
+Cmn--Mox	false	
+Cmn--Tw	false	
+Cmn--Twx	false	
+Cmn-Hans	false	
+Cmn-Hans-Fonipa	false	
+Cmn-Hant	false	
+Cmn-Hant-Fonipa	false	
+Cmn-Hant-Hk	false	
+Cmn-Hant-Hk-Fonipa	false	
+Cmn-Hant-Mo	false	
+Cmn-Hant-Mo-Fonipa	false	
+Cmn-X	false	
+Cmn-X-Hk	false	
+Cmn-X-Mo	false	
+Cmn-X-Tw	false	
+Cnp-	false	
+Cnp--Hk	false	
+Cnp--Hkx	false	
+Cnp--Latn-Hk-X	false	
+Cnp--Latn-Mo-X	false	
+Cnp--Latn-Tw-X	false	
+Cnp--Latn-X-Hk	false	
+Cnp--Latn-X-Mo	false	
+Cnp--Latn-X-Tw	false	
+Cnp--Mo	false	
+Cnp--Mox	false	
+Cnp--Tw	false	
+Cnp--Twx	false	
+Cnp-Hans	false	
+Cnp-Hans-Fonipa	false	
+Cnp-Hant	false	
+Cnp-Hant-Fonipa	false	
+Cnp-Hant-Hk	false	
+Cnp-Hant-Hk-Fonipa	false	
+Cnp-Hant-Mo	false	
+Cnp-Hant-Mo-Fonipa	false	
+Cnp-X	false	
+Cnp-X-Hk	false	
+Cnp-X-Mo	false	
+Cnp-X-Tw	false	
+Cpx-	false	
+Cpx--Hk	false	
+Cpx--Hkx	false	
+Cpx--Latn-Hk-X	false	
+Cpx--Latn-Mo-X	false	
+Cpx--Latn-Tw-X	false	
+Cpx--Latn-X-Hk	false	
+Cpx--Latn-X-Mo	false	
+Cpx--Latn-X-Tw	false	
+Cpx--Mo	false	
+Cpx--Mox	false	
+Cpx--Tw	false	
+Cpx--Twx	false	
+Cpx-Hans	false	
+Cpx-Hans-Fonipa	false	
+Cpx-Hant	false	
+Cpx-Hant-Fonipa	false	
+Cpx-Hant-Hk	false	
+Cpx-Hant-Hk-Fonipa	false	
+Cpx-Hant-Mo	false	
+Cpx-Hant-Mo-Fonipa	false	
+Cpx-X	false	
+Cpx-X-Hk	false	
+Cpx-X-Mo	false	
+Cpx-X-Tw	false	
+Csp-	false	
+Csp--Hk	false	
+Csp--Hkx	false	
+Csp--Latn-Hk-X	false	
+Csp--Latn-Mo-X	false	
+Csp--Latn-Tw-X	false	
+Csp--Latn-X-Hk	false	
+Csp--Latn-X-Mo	false	
+Csp--Latn-X-Tw	false	
+Csp--Mo	false	
+Csp--Mox	false	
+Csp--Tw	false	
+Csp--Twx	false	
+Csp-Hans	false	
+Csp-Hans-Fonipa	false	
+Csp-Hant	false	
+Csp-Hant-Fonipa	false	
+Csp-Hant-Hk	false	
+Csp-Hant-Hk-Fonipa	false	
+Csp-Hant-Mo	false	
+Csp-Hant-Mo-Fonipa	false	
+Csp-X	false	
+Csp-X-Hk	false	
+Csp-X-Mo	false	
+Csp-X-Tw	false	
+Czh-	false	
+Czh--Hk	false	
+Czh--Hkx	false	
+Czh--Latn-Hk-X	false	
+Czh--Latn-Mo-X	false	
+Czh--Latn-Tw-X	false	
+Czh--Latn-X-Hk	false	
+Czh--Latn-X-Mo	false	
+Czh--Latn-X-Tw	false	
+Czh--Mo	false	
+Czh--Mox	false	
+Czh--Tw	false	
+Czh--Twx	false	
+Czh-Hans	false	
+Czh-Hans-Fonipa	false	
+Czh-Hant	false	
+Czh-Hant-Fonipa	false	
+Czh-Hant-Hk	false	
+Czh-Hant-Hk-Fonipa	false	
+Czh-Hant-Mo	false	
+Czh-Hant-Mo-Fonipa	false	
+Czh-X	false	
+Czh-X-Hk	false	
+Czh-X-Mo	false	
+Czh-X-Tw	false	
+Czo-	false	
+Czo--Hk	false	
+Czo--Hkx	false	
+Czo--Latn-Hk-X	false	
+Czo--Latn-Mo-X	false	
+Czo--Latn-Tw-X	false	
+Czo--Latn-X-Hk	false	
+Czo--Latn-X-Mo	false	
+Czo--Latn-X-Tw	false	
+Czo--Mo	false	
+Czo--Mox	false	
+Czo--Tw	false	
+Czo--Twx	false	
+Czo-Hans	false	
+Czo-Hans-Fonipa	false	
+Czo-Hant	false	
+Czo-Hant-Fonipa	false	
+Czo-Hant-Hk	false	
+Czo-Hant-Hk-Fonipa	false	
+Czo-Hant-Mo	false	
+Czo-Hant-Mo-Fonipa	false	
+Czo-X	false	
+Czo-X-Hk	false	
+Czo-X-Mo	false	
+Czo-X-Tw	false	
+EN	false	
+EN-AREVMDA	false	
+EN-AREVMDA-X	false	
+EN-FONIPA	false	
+EN-FONIPA-US	false	
+EN-FONIPA-X	false	
+EN-FONNAPA	false	
+EN-FONNAPA-X	false	
+EN-FONUPA	false	
+EN-FONUPA-X	false	
+EN-GEOK	false	
+EN-GEOK-X	false	
+EN-LATN-AREVMDA	false	
+EN-LATN-FONIPA	false	
+EN-LATN-FONNAPA	false	
+EN-LATN-FONUPA	false	
+EN-LATN-GEOK	false	
+EN-LATN-POLYTON	false	
+EN-LATN-PROVENC	false	
+EN-LATN-SYRE	false	
+EN-LATN-SYRJ	false	
+EN-LATN-SYRN	false	
+EN-POLYTON	false	
+EN-POLYTON-X	false	
+EN-PROVENC	false	
+EN-PROVENC-X	false	
+EN-SYRE	false	
+EN-SYRE-X	false	
+EN-SYRJ	false	
+EN-SYRJ-X	false	
+EN-SYRN	false	
+EN-SYRN-X	false	
+EN-US	false	
+EN-_TW	false	
+En	false	
+En-Arevmda	false	
+En-Arevmda-X	false	
+En-Fonipa	false	
+En-Fonipa-Us	false	
+En-Fonipa-X	false	
+En-Fonnapa	false	
+En-Fonnapa-X	false	
+En-Fonupa	false	
+En-Fonupa-X	false	
+En-Geok	false	
+En-Geok-X	false	
+En-Latn-Arevmda	false	
+En-Latn-Fonipa	false	
+En-Latn-Fonnapa	false	
+En-Latn-Fonupa	false	
+En-Latn-Geok	false	
+En-Latn-Polyton	false	
+En-Latn-Provenc	false	
+En-Latn-Syre	false	
+En-Latn-Syrj	false	
+En-Latn-Syrn	false	
+En-Polyton	false	
+En-Polyton-X	false	
+En-Provenc	false	
+En-Provenc-X	false	
+En-Syre	false	
+En-Syre-X	false	
+En-Syrj	false	
+En-Syrj-X	false	
+En-Syrn	false	
+En-Syrn-X	false	
+En-Us	false	
+En-_Tw	false	
+FONIPA	false	
+FONNAPA	false	
+FONUPA	false	
+Fonipa	false	
+Fonnapa	false	
+Fonupa	false	
+GA-LATG	false	
+GA-LATG-FONIPA	false	
+GAN-	false	
+GAN--HK	false	
+GAN--HKX	false	
+GAN--LATN-HK-X	false	
+GAN--LATN-MO-X	false	
+GAN--LATN-TW-X	false	
+GAN--LATN-X-HK	false	
+GAN--LATN-X-MO	false	
+GAN--LATN-X-TW	false	
+GAN--MO	false	
+GAN--MOX	false	
+GAN--TW	false	
+GAN--TWX	false	
+GAN-HANS	false	
+GAN-HANS-FONIPA	false	
+GAN-HANT	false	
+GAN-HANT-FONIPA	false	
+GAN-HANT-HK	false	
+GAN-HANT-HK-FONIPA	false	
+GAN-HANT-MO	false	
+GAN-HANT-MO-FONIPA	false	
+GAN-X	false	
+GAN-X-HK	false	
+GAN-X-MO	false	
+GAN-X-TW	false	
+GEOK	false	
+Ga-Latg	false	
+Ga-Latg-Fonipa	false	
+Gan-	false	
+Gan--Hk	false	
+Gan--Hkx	false	
+Gan--Latn-Hk-X	false	
+Gan--Latn-Mo-X	false	
+Gan--Latn-Tw-X	false	
+Gan--Latn-X-Hk	false	
+Gan--Latn-X-Mo	false	
+Gan--Latn-X-Tw	false	
+Gan--Mo	false	
+Gan--Mox	false	
+Gan--Tw	false	
+Gan--Twx	false	
+Gan-Hans	false	
+Gan-Hans-Fonipa	false	
+Gan-Hant	false	
+Gan-Hant-Fonipa	false	
+Gan-Hant-Hk	false	
+Gan-Hant-Hk-Fonipa	false	
+Gan-Hant-Mo	false	
+Gan-Hant-Mo-Fonipa	false	
+Gan-X	false	
+Gan-X-Hk	false	
+Gan-X-Mo	false	
+Gan-X-Tw	false	
+Geok	false	
+HAK-	false	
+HAK--HK	false	
+HAK--HKX	false	
+HAK--LATN-HK-X	false	
+HAK--LATN-MO-X	false	
+HAK--LATN-TW-X	false	
+HAK--LATN-X-HK	false	
+HAK--LATN-X-MO	false	
+HAK--LATN-X-TW	false	
+HAK--MO	false	
+HAK--MOX	false	
+HAK--TW	false	
+HAK--TWX	false	
+HAK-HANS	false	
+HAK-HANS-FONIPA	false	
+HAK-HANT	false	
+HAK-HANT-FONIPA	false	
+HAK-HANT-HK	false	
+HAK-HANT-HK-FONIPA	false	
+HAK-HANT-MO	false	
+HAK-HANT-MO-FONIPA	false	
+HAK-X	false	
+HAK-X-HK	false	
+HAK-X-MO	false	
+HAK-X-TW	false	
+HNM-	false	
+HNM--HK	false	
+HNM--HKX	false	
+HNM--LATN-HK-X	false	
+HNM--LATN-MO-X	false	
+HNM--LATN-TW-X	false	
+HNM--LATN-X-HK	false	
+HNM--LATN-X-MO	false	
+HNM--LATN-X-TW	false	
+HNM--MO	false	
+HNM--MOX	false	
+HNM--TW	false	
+HNM--TWX	false	
+HNM-HANS	false	
+HNM-HANS-FONIPA	false	
+HNM-HANT	false	
+HNM-HANT-FONIPA	false	
+HNM-HANT-HK	false	
+HNM-HANT-HK-FONIPA	false	
+HNM-HANT-MO	false	
+HNM-HANT-MO-FONIPA	false	
+HNM-X	false	
+HNM-X-HK	false	
+HNM-X-MO	false	
+HNM-X-TW	false	
+HSN-	false	
+HSN--HK	false	
+HSN--HKX	false	
+HSN--LATN-HK-X	false	
+HSN--LATN-MO-X	false	
+HSN--LATN-TW-X	false	
+HSN--LATN-X-HK	false	
+HSN--LATN-X-MO	false	
+HSN--LATN-X-TW	false	
+HSN--MO	false	
+HSN--MOX	false	
+HSN--TW	false	
+HSN--TWX	false	
+HSN-HANS	false	
+HSN-HANS-FONIPA	false	
+HSN-HANT	false	
+HSN-HANT-FONIPA	false	
+HSN-HANT-HK	false	
+HSN-HANT-HK-FONIPA	false	
+HSN-HANT-MO	false	
+HSN-HANT-MO-FONIPA	false	
+HSN-X	false	
+HSN-X-HK	false	
+HSN-X-MO	false	
+HSN-X-TW	false	
+Hak-	false	
+Hak--Hk	false	
+Hak--Hkx	false	
+Hak--Latn-Hk-X	false	
+Hak--Latn-Mo-X	false	
+Hak--Latn-Tw-X	false	
+Hak--Latn-X-Hk	false	
+Hak--Latn-X-Mo	false	
+Hak--Latn-X-Tw	false	
+Hak--Mo	false	
+Hak--Mox	false	
+Hak--Tw	false	
+Hak--Twx	false	
+Hak-Hans	false	
+Hak-Hans-Fonipa	false	
+Hak-Hant	false	
+Hak-Hant-Fonipa	false	
+Hak-Hant-Hk	false	
+Hak-Hant-Hk-Fonipa	false	
+Hak-Hant-Mo	false	
+Hak-Hant-Mo-Fonipa	false	
+Hak-X	false	
+Hak-X-Hk	false	
+Hak-X-Mo	false	
+Hak-X-Tw	false	
+Hnm-	false	
+Hnm--Hk	false	
+Hnm--Hkx	false	
+Hnm--Latn-Hk-X	false	
+Hnm--Latn-Mo-X	false	
+Hnm--Latn-Tw-X	false	
+Hnm--Latn-X-Hk	false	
+Hnm--Latn-X-Mo	false	
+Hnm--Latn-X-Tw	false	
+Hnm--Mo	false	
+Hnm--Mox	false	
+Hnm--Tw	false	
+Hnm--Twx	false	
+Hnm-Hans	false	
+Hnm-Hans-Fonipa	false	
+Hnm-Hant	false	
+Hnm-Hant-Fonipa	false	
+Hnm-Hant-Hk	false	
+Hnm-Hant-Hk-Fonipa	false	
+Hnm-Hant-Mo	false	
+Hnm-Hant-Mo-Fonipa	false	
+Hnm-X	false	
+Hnm-X-Hk	false	
+Hnm-X-Mo	false	
+Hnm-X-Tw	false	
+Hsn-	false	
+Hsn--Hk	false	
+Hsn--Hkx	false	
+Hsn--Latn-Hk-X	false	
+Hsn--Latn-Mo-X	false	
+Hsn--Latn-Tw-X	false	
+Hsn--Latn-X-Hk	false	
+Hsn--Latn-X-Mo	false	
+Hsn--Latn-X-Tw	false	
+Hsn--Mo	false	
+Hsn--Mox	false	
+Hsn--Tw	false	
+Hsn--Twx	false	
+Hsn-Hans	false	
+Hsn-Hans-Fonipa	false	
+Hsn-Hant	false	
+Hsn-Hant-Fonipa	false	
+Hsn-Hant-Hk	false	
+Hsn-Hant-Hk-Fonipa	false	
+Hsn-Hant-Mo	false	
+Hsn-Hant-Mo-Fonipa	false	
+Hsn-X	false	
+Hsn-X-Hk	false	
+Hsn-X-Mo	false	
+Hsn-X-Tw	false	
+I-HAK	false	
+I-HAK-FONIPA	false	
+I-Hak	false	
+I-Hak-Fonipa	false	
+I-LUX	false	
+I-LUX-FONIPA	false	
+I-Lux	false	
+I-Lux-Fonipa	false	
+I-NAVAJO	false	
+I-NAVAJO-FONIPA	false	
+I-Navajo	false	
+I-Navajo-Fonipa	false	
+LUH-	false	
+LUH--HK	false	
+LUH--HKX	false	
+LUH--LATN-HK-X	false	
+LUH--LATN-MO-X	false	
+LUH--LATN-TW-X	false	
+LUH--LATN-X-HK	false	
+LUH--LATN-X-MO	false	
+LUH--LATN-X-TW	false	
+LUH--MO	false	
+LUH--MOX	false	
+LUH--TW	false	
+LUH--TWX	false	
+LUH-HANS	false	
+LUH-HANS-FONIPA	false	
+LUH-HANT	false	
+LUH-HANT-FONIPA	false	
+LUH-HANT-HK	false	
+LUH-HANT-HK-FONIPA	false	
+LUH-HANT-MO	false	
+LUH-HANT-MO-FONIPA	false	
+LUH-X	false	
+LUH-X-HK	false	
+LUH-X-MO	false	
+LUH-X-TW	false	
+LZH-HANS	false	
+LZH-HANS-FONIPA	false	
+Luh-	false	
+Luh--Hk	false	
+Luh--Hkx	false	
+Luh--Latn-Hk-X	false	
+Luh--Latn-Mo-X	false	
+Luh--Latn-Tw-X	false	
+Luh--Latn-X-Hk	false	
+Luh--Latn-X-Mo	false	
+Luh--Latn-X-Tw	false	
+Luh--Mo	false	
+Luh--Mox	false	
+Luh--Tw	false	
+Luh--Twx	false	
+Luh-Hans	false	
+Luh-Hans-Fonipa	false	
+Luh-Hant	false	
+Luh-Hant-Fonipa	false	
+Luh-Hant-Hk	false	
+Luh-Hant-Hk-Fonipa	false	
+Luh-Hant-Mo	false	
+Luh-Hant-Mo-Fonipa	false	
+Luh-X	false	
+Luh-X-Hk	false	
+Luh-X-Mo	false	
+Luh-X-Tw	false	
+Lzh-Hans	false	
+Lzh-Hans-Fonipa	false	
+MNP-	false	
+MNP--HK	false	
+MNP--HKX	false	
+MNP--LATN-HK-X	false	
+MNP--LATN-MO-X	false	
+MNP--LATN-TW-X	false	
+MNP--LATN-X-HK	false	
+MNP--LATN-X-MO	false	
+MNP--LATN-X-TW	false	
+MNP--MO	false	
+MNP--MOX	false	
+MNP--TW	false	
+MNP--TWX	false	
+MNP-HANS	false	
+MNP-HANS-FONIPA	false	
+MNP-HANT	false	
+MNP-HANT-FONIPA	false	
+MNP-HANT-HK	false	
+MNP-HANT-HK-FONIPA	false	
+MNP-HANT-MO	false	
+MNP-HANT-MO-FONIPA	false	
+MNP-X	false	
+MNP-X-HK	false	
+MNP-X-MO	false	
+MNP-X-TW	false	
+MNW-	false	
+MNW--LATN-TH-X	false	
+MNW--LATN-X-TH	false	
+MNW--TH	false	
+MNW--THX	false	
+MNW-X	false	
+MNW-X-TH	false	
+Mnp-	false	
+Mnp--Hk	false	
+Mnp--Hkx	false	
+Mnp--Latn-Hk-X	false	
+Mnp--Latn-Mo-X	false	
+Mnp--Latn-Tw-X	false	
+Mnp--Latn-X-Hk	false	
+Mnp--Latn-X-Mo	false	
+Mnp--Latn-X-Tw	false	
+Mnp--Mo	false	
+Mnp--Mox	false	
+Mnp--Tw	false	
+Mnp--Twx	false	
+Mnp-Hans	false	
+Mnp-Hans-Fonipa	false	
+Mnp-Hant	false	
+Mnp-Hant-Fonipa	false	
+Mnp-Hant-Hk	false	
+Mnp-Hant-Hk-Fonipa	false	
+Mnp-Hant-Mo	false	
+Mnp-Hant-Mo-Fonipa	false	
+Mnp-X	false	
+Mnp-X-Hk	false	
+Mnp-X-Mo	false	
+Mnp-X-Tw	false	
+Mnw-	false	
+Mnw--Latn-Th-X	false	
+Mnw--Latn-X-Th	false	
+Mnw--Th	false	
+Mnw--Thx	false	
+Mnw-X	false	
+Mnw-X-Th	false	
+NAN-	false	
+NAN--HK	false	
+NAN--HKX	false	
+NAN--LATN-HK-X	false	
+NAN--LATN-MO-X	false	
+NAN--LATN-TW-X	false	
+NAN--LATN-X-HK	false	
+NAN--LATN-X-MO	false	
+NAN--LATN-X-TW	false	
+NAN--MO	false	
+NAN--MOX	false	
+NAN--TW	false	
+NAN--TWX	false	
+NAN-HANS	false	
+NAN-HANS-FONIPA	false	
+NAN-HANT	false	
+NAN-HANT-FONIPA	false	
+NAN-HANT-HK	false	
+NAN-HANT-HK-FONIPA	false	
+NAN-HANT-MO	false	
+NAN-HANT-MO-FONIPA	false	
+NAN-X	false	
+NAN-X-HK	false	
+NAN-X-MO	false	
+NAN-X-TW	false	
+NO-BOK	false	
+NO-BOK-FONIPA	false	
+NO-NYN	false	
+NO-NYN-FONIPA	false	
+Nan-	false	
+Nan--Hk	false	
+Nan--Hkx	false	
+Nan--Latn-Hk-X	false	
+Nan--Latn-Mo-X	false	
+Nan--Latn-Tw-X	false	
+Nan--Latn-X-Hk	false	
+Nan--Latn-X-Mo	false	
+Nan--Latn-X-Tw	false	
+Nan--Mo	false	
+Nan--Mox	false	
+Nan--Tw	false	
+Nan--Twx	false	
+Nan-Hans	false	
+Nan-Hans-Fonipa	false	
+Nan-Hant	false	
+Nan-Hant-Fonipa	false	
+Nan-Hant-Hk	false	
+Nan-Hant-Hk-Fonipa	false	
+Nan-Hant-Mo	false	
+Nan-Hant-Mo-Fonipa	false	
+Nan-X	false	
+Nan-X-Hk	false	
+Nan-X-Mo	false	
+Nan-X-Tw	false	
+No-Bok	false	
+No-Bok-Fonipa	false	
+No-Nyn	false	
+No-Nyn-Fonipa	false	
+POLYTON	false	
+PROVENC	false	
+Polyton	false	
+Provenc	false	
+RO-	false	
+RO--LATN-MD-X	false	
+RO--LATN-X-MD	false	
+RO--MD	false	
+RO--MDX	false	
+RO-X	false	
+RO-X-MD	false	
+Ro-	false	
+Ro--Latn-Md-X	false	
+Ro--Latn-X-Md	false	
+Ro--Md	false	
+Ro--Mdx	false	
+Ro-X	false	
+Ro-X-Md	false	
+SJC-	false	
+SJC--HK	false	
+SJC--HKX	false	
+SJC--LATN-HK-X	false	
+SJC--LATN-MO-X	false	
+SJC--LATN-TW-X	false	
+SJC--LATN-X-HK	false	
+SJC--LATN-X-MO	false	
+SJC--LATN-X-TW	false	
+SJC--MO	false	
+SJC--MOX	false	
+SJC--TW	false	
+SJC--TWX	false	
+SJC-HANS	false	
+SJC-HANS-FONIPA	false	
+SJC-HANT	false	
+SJC-HANT-FONIPA	false	
+SJC-HANT-HK	false	
+SJC-HANT-HK-FONIPA	false	
+SJC-HANT-MO	false	
+SJC-HANT-MO-FONIPA	false	
+SJC-X	false	
+SJC-X-HK	false	
+SJC-X-MO	false	
+SJC-X-TW	false	
+SR-LATN	false	
+SYRE	false	
+SYRJ	false	
+SYRN	false	
+Sjc-	false	
+Sjc--Hk	false	
+Sjc--Hkx	false	
+Sjc--Latn-Hk-X	false	
+Sjc--Latn-Mo-X	false	
+Sjc--Latn-Tw-X	false	
+Sjc--Latn-X-Hk	false	
+Sjc--Latn-X-Mo	false	
+Sjc--Latn-X-Tw	false	
+Sjc--Mo	false	
+Sjc--Mox	false	
+Sjc--Tw	false	
+Sjc--Twx	false	
+Sjc-Hans	false	
+Sjc-Hans-Fonipa	false	
+Sjc-Hant	false	
+Sjc-Hant-Fonipa	false	
+Sjc-Hant-Hk	false	
+Sjc-Hant-Hk-Fonipa	false	
+Sjc-Hant-Mo	false	
+Sjc-Hant-Mo-Fonipa	false	
+Sjc-X	false	
+Sjc-X-Hk	false	
+Sjc-X-Mo	false	
+Sjc-X-Tw	false	
+Sr-Latn	false	
+Syre	false	
+Syrj	false	
+Syrn	false	
+WUU-	false	
+WUU--HK	false	
+WUU--HKX	false	
+WUU--LATN-HK-X	false	
+WUU--LATN-MO-X	false	
+WUU--LATN-TW-X	false	
+WUU--LATN-X-HK	false	
+WUU--LATN-X-MO	false	
+WUU--LATN-X-TW	false	
+WUU--MO	false	
+WUU--MOX	false	
+WUU--TW	false	
+WUU--TWX	false	
+WUU-HANS	false	
+WUU-HANS-FONIPA	false	
+WUU-HANT	false	
+WUU-HANT-FONIPA	false	
+WUU-HANT-HK	false	
+WUU-HANT-HK-FONIPA	false	
+WUU-HANT-MO	false	
+WUU-HANT-MO-FONIPA	false	
+WUU-X	false	
+WUU-X-HK	false	
+WUU-X-MO	false	
+WUU-X-TW	false	
+Wuu-	false	
+Wuu--Hk	false	
+Wuu--Hkx	false	
+Wuu--Latn-Hk-X	false	
+Wuu--Latn-Mo-X	false	
+Wuu--Latn-Tw-X	false	
+Wuu--Latn-X-Hk	false	
+Wuu--Latn-X-Mo	false	
+Wuu--Latn-X-Tw	false	
+Wuu--Mo	false	
+Wuu--Mox	false	
+Wuu--Tw	false	
+Wuu--Twx	false	
+Wuu-Hans	false	
+Wuu-Hans-Fonipa	false	
+Wuu-Hant	false	
+Wuu-Hant-Fonipa	false	
+Wuu-Hant-Hk	false	
+Wuu-Hant-Hk-Fonipa	false	
+Wuu-Hant-Mo	false	
+Wuu-Hant-Mo-Fonipa	false	
+Wuu-X	false	
+Wuu-X-Hk	false	
+Wuu-X-Mo	false	
+Wuu-X-Tw	false	
+X-FONIPA	false	
+X-Fonipa	false	
+XART-LOJBAN	false	
+XCDO-HANS	false	
+XCDO-HANT	false	
+XCDO-HANT-HK	false	
+XCDO-HANT-MO	false	
+XCJY-HANS	false	
+XCJY-HANT	false	
+XCJY-HANT-HK	false	
+XCJY-HANT-MO	false	
+XCMN-HANS	false	
+XCMN-HANT	false	
+XCMN-HANT-HK	false	
+XCMN-HANT-MO	false	
+XCNP-HANS	false	
+XCNP-HANT	false	
+XCNP-HANT-HK	false	
+XCNP-HANT-MO	false	
+XCPX-HANS	false	
+XCPX-HANT	false	
+XCPX-HANT-HK	false	
+XCPX-HANT-MO	false	
+XCSP-HANS	false	
+XCSP-HANT	false	
+XCSP-HANT-HK	false	
+XCSP-HANT-MO	false	
+XCZH-HANS	false	
+XCZH-HANT	false	
+XCZH-HANT-HK	false	
+XCZH-HANT-MO	false	
+XCZO-HANS	false	
+XCZO-HANT	false	
+XCZO-HANT-HK	false	
+XCZO-HANT-MO	false	
+XGA-LATG	false	
+XGAN-HANS	false	
+XGAN-HANT	false	
+XGAN-HANT-HK	false	
+XGAN-HANT-MO	false	
+XHAK-HANS	false	
+XHAK-HANT	false	
+XHAK-HANT-HK	false	
+XHAK-HANT-MO	false	
+XHNM-HANS	false	
+XHNM-HANT	false	
+XHNM-HANT-HK	false	
+XHNM-HANT-MO	false	
+XHSN-HANS	false	
+XHSN-HANT	false	
+XHSN-HANT-HK	false	
+XHSN-HANT-MO	false	
+XI-HAK	false	
+XI-LUX	false	
+XI-NAVAJO	false	
+XLUH-HANS	false	
+XLUH-HANT	false	
+XLUH-HANT-HK	false	
+XLUH-HANT-MO	false	
+XLZH-HANS	false	
+XMNP-HANS	false	
+XMNP-HANT	false	
+XMNP-HANT-HK	false	
+XMNP-HANT-MO	false	
+XNAN-HANS	false	
+XNAN-HANT	false	
+XNAN-HANT-HK	false	
+XNAN-HANT-MO	false	
+XNO-BOK	false	
+XNO-NYN	false	
+XSJC-HANS	false	
+XSJC-HANT	false	
+XSJC-HANT-HK	false	
+XSJC-HANT-MO	false	
+XWUU-HANS	false	
+XWUU-HANT	false	
+XWUU-HANT-HK	false	
+XWUU-HANT-MO	false	
+XYUE-HANS	false	
+XZH-HANS	false	
+XZH-HANT	false	
+XZH-HANT-HK	false	
+XZH-HANT-MO	false	
+XZH-MIN	false	
+XZH-MIN-NAN	false	
+Xart-Lojban	false	
+Xcdo-Hans	false	
+Xcdo-Hant	false	
+Xcdo-Hant-Hk	false	
+Xcdo-Hant-Mo	false	
+Xcjy-Hans	false	
+Xcjy-Hant	false	
+Xcjy-Hant-Hk	false	
+Xcjy-Hant-Mo	false	
+Xcmn-Hans	false	
+Xcmn-Hant	false	
+Xcmn-Hant-Hk	false	
+Xcmn-Hant-Mo	false	
+Xcnp-Hans	false	
+Xcnp-Hant	false	
+Xcnp-Hant-Hk	false	
+Xcnp-Hant-Mo	false	
+Xcpx-Hans	false	
+Xcpx-Hant	false	
+Xcpx-Hant-Hk	false	
+Xcpx-Hant-Mo	false	
+Xcsp-Hans	false	
+Xcsp-Hant	false	
+Xcsp-Hant-Hk	false	
+Xcsp-Hant-Mo	false	
+Xczh-Hans	false	
+Xczh-Hant	false	
+Xczh-Hant-Hk	false	
+Xczh-Hant-Mo	false	
+Xczo-Hans	false	
+Xczo-Hant	false	
+Xczo-Hant-Hk	false	
+Xczo-Hant-Mo	false	
+Xga-Latg	false	
+Xgan-Hans	false	
+Xgan-Hant	false	
+Xgan-Hant-Hk	false	
+Xgan-Hant-Mo	false	
+Xhak-Hans	false	
+Xhak-Hant	false	
+Xhak-Hant-Hk	false	
+Xhak-Hant-Mo	false	
+Xhnm-Hans	false	
+Xhnm-Hant	false	
+Xhnm-Hant-Hk	false	
+Xhnm-Hant-Mo	false	
+Xhsn-Hans	false	
+Xhsn-Hant	false	
+Xhsn-Hant-Hk	false	
+Xhsn-Hant-Mo	false	
+Xi-Hak	false	
+Xi-Lux	false	
+Xi-Navajo	false	
+Xluh-Hans	false	
+Xluh-Hant	false	
+Xluh-Hant-Hk	false	
+Xluh-Hant-Mo	false	
+Xlzh-Hans	false	
+Xmnp-Hans	false	
+Xmnp-Hant	false	
+Xmnp-Hant-Hk	false	
+Xmnp-Hant-Mo	false	
+Xnan-Hans	false	
+Xnan-Hant	false	
+Xnan-Hant-Hk	false	
+Xnan-Hant-Mo	false	
+Xno-Bok	false	
+Xno-Nyn	false	
+Xsjc-Hans	false	
+Xsjc-Hant	false	
+Xsjc-Hant-Hk	false	
+Xsjc-Hant-Mo	false	
+Xwuu-Hans	false	
+Xwuu-Hant	false	
+Xwuu-Hant-Hk	false	
+Xwuu-Hant-Mo	false	
+Xyue-Hans	false	
+Xzh-Hans	false	
+Xzh-Hant	false	
+Xzh-Hant-Hk	false	
+Xzh-Hant-Mo	false	
+Xzh-Min	false	
+Xzh-Min-Nan	false	
+YUE-HANS	false	
+YUE-HANS-FONIPA	false	
+Yue-Hans	false	
+Yue-Hans-Fonipa	false	
+ZH-	false	
+ZH--HK	false	
+ZH--HKX	false	
+ZH--LATN-HK-X	false	
+ZH--LATN-MO-X	false	
+ZH--LATN-TW-X	false	
+ZH--LATN-X-HK	false	
+ZH--LATN-X-MO	false	
+ZH--LATN-X-TW	false	
+ZH--MO	false	
+ZH--MOX	false	
+ZH--TW	false	
+ZH--TWX	false	
+ZH-AREVMDA-HK	false	
+ZH-CN	false	
+ZH-FONIPA-HK	false	
+ZH-FONNAPA-HK	false	
+ZH-FONUPA-HK	false	
+ZH-GEOK-HK	false	
+ZH-HANS	false	
+ZH-HANS-FONIPA	false	
+ZH-HANT	false	
+ZH-HANT-AREVMDA	false	
+ZH-HANT-FONIPA	false	
+ZH-HANT-FONNAPA	false	
+ZH-HANT-FONUPA	false	
+ZH-HANT-GEOK	false	
+ZH-HANT-HK	false	
+ZH-HANT-HK-FONIPA	false	
+ZH-HANT-HK-X	false	
+ZH-HANT-MO	false	
+ZH-HANT-MO-FONIPA	false	
+ZH-HANT-POLYTON	false	
+ZH-HANT-PROVENC	false	
+ZH-HANT-SYRE	false	
+ZH-HANT-SYRJ	false	
+ZH-HANT-SYRN	false	
+ZH-HANT-TW	false	
+ZH-HK	false	
+ZH-MIN	false	
+ZH-MIN-FONIPA	false	
+ZH-MIN-NAN	false	
+ZH-MIN-NAN-FONIPA	false	
+ZH-MO	false	
+ZH-POLYTON-HK	false	
+ZH-PROVENC-HK	false	
+ZH-SYRE-HK	false	
+ZH-SYRJ-HK	false	
+ZH-SYRN-HK	false	
+ZH-TW	false	
+ZH-X	false	
+ZH-X-HK	false	
+ZH-X-MO	false	
+ZH-X-TW	false	
+Zh-	false	
+Zh--Hk	false	
+Zh--Hkx	false	
+Zh--Latn-Hk-X	false	
+Zh--Latn-Mo-X	false	
+Zh--Latn-Tw-X	false	
+Zh--Latn-X-Hk	false	
+Zh--Latn-X-Mo	false	
+Zh--Latn-X-Tw	false	
+Zh--Mo	false	
+Zh--Mox	false	
+Zh--Tw	false	
+Zh--Twx	false	
+Zh-Arevmda-Hk	false	
+Zh-Cn	false	
+Zh-Fonipa-Hk	false	
+Zh-Fonnapa-Hk	false	
+Zh-Fonupa-Hk	false	
+Zh-Geok-Hk	false	
+Zh-Hans	false	
+Zh-Hans-Fonipa	false	
+Zh-Hant	false	
+Zh-Hant-Arevmda	false	
+Zh-Hant-Fonipa	false	
+Zh-Hant-Fonnapa	false	
+Zh-Hant-Fonupa	false	
+Zh-Hant-Geok	false	
+Zh-Hant-Hk	false	
+Zh-Hant-Hk-Fonipa	false	
+Zh-Hant-Hk-X	false	
+Zh-Hant-Mo	false	
+Zh-Hant-Mo-Fonipa	false	
+Zh-Hant-Polyton	false	
+Zh-Hant-Provenc	false	
+Zh-Hant-Syre	false	
+Zh-Hant-Syrj	false	
+Zh-Hant-Syrn	false	
+Zh-Hant-Tw	false	
+Zh-Hk	false	
+Zh-Min	false	
+Zh-Min-Fonipa	false	
+Zh-Min-Nan	false	
+Zh-Min-Nan-Fonipa	false	
+Zh-Mo	false	
+Zh-Polyton-Hk	false	
+Zh-Provenc-Hk	false	
+Zh-Syre-Hk	false	
+Zh-Syrj-Hk	false	
+Zh-Syrn-Hk	false	
+Zh-Tw	false	
+Zh-X	false	
+Zh-X-Hk	false	
+Zh-X-Mo	false	
+Zh-X-Tw	false	
+a	false	
+a-	false	
+a--	false	
+a-latn-us	false	
+a-us	false	
+a-x	false	
+a-é	false	
+a-é--	false	
+a-é-latn-us	false	
+a-é-us	false	
+a-é-x	false	
+a-é1	false	
+a-éx	false	
+a1	false	
+ar	false	
+are	false	
+arev	false	
+arevm	false	
+arevmd	false	
+arevmda	false	
+arevmda--	false	
+arevmda-latn-us	false	
+arevmda-us	false	
+arevmda-x	false	
+arevmda1	false	
+arevmdax	false	
+art	false	
+art-	false	
+art-l	false	
+art-lo	false	
+art-loj	false	
+art-lojb	false	
+art-lojba	false	
+art-lojban	true	JBO 
+art-lojban-	false	
+art-lojban--	false	
+art-lojban-f	false	
+art-lojban-fo	false	
+art-lojban-fon	false	
+art-lojban-foni	false	
+art-lojban-fonip	false	
+art-lojban-fonipa	true	IPPH
+art-lojban-fonipa--	true	IPPH
+art-lojban-fonipa-latn-us	true	IPPH
+art-lojban-fonipa-us	true	IPPH
+art-lojban-fonipa-x	true	IPPH
+art-lojban-fonipa1	false	
+art-lojban-fonipax	false	
+art-lojban-latn-us	false	
+art-lojban-us	false	
+art-lojban-x	false	
+art-lojban1	false	
+art-lojbanx	false	
+ax	false	
+c	false	
+cd	false	
+cdo	false	
+cdo-	false	
+cdo--	false	
+cdo---	false	
+cdo--h	false	
+cdo--hk	true	ZHH 
+cdo--hk--	true	ZHH 
+cdo--hk-latn-us	true	ZHH 
+cdo--hk-us	true	ZHH 
+cdo--hk-x	true	ZHH 
+cdo--hk1	false	
+cdo--hkx	false	
+cdo--hkx--	false	
+cdo--hkx-latn-us	false	
+cdo--hkx-us	false	
+cdo--hkx-x	false	
+cdo--hkx1	false	
+cdo--hkxx	false	
+cdo--l	false	
+cdo--la	false	
+cdo--lat	false	
+cdo--latn	false	
+cdo--latn-	false	
+cdo--latn-h	false	
+cdo--latn-hk	true	ZHH 
+cdo--latn-hk-	true	ZHH 
+cdo--latn-hk-x	true	ZHH 
+cdo--latn-hk-x--	true	ZHH 
+cdo--latn-hk-x-latn-us	true	ZHH 
+cdo--latn-hk-x-us	true	ZHH 
+cdo--latn-hk-x-x	true	ZHH 
+cdo--latn-hk-x1	true	ZHH 
+cdo--latn-hk-xx	true	ZHH 
+cdo--latn-m	false	
+cdo--latn-mo	true	ZHTM,ZHH 
+cdo--latn-mo-	true	ZHTM,ZHH 
+cdo--latn-mo-x	true	ZHTM,ZHH 
+cdo--latn-mo-x--	true	ZHTM,ZHH 
+cdo--latn-mo-x-latn-us	true	ZHTM,ZHH 
+cdo--latn-mo-x-us	true	ZHTM,ZHH 
+cdo--latn-mo-x-x	true	ZHTM,ZHH 
+cdo--latn-mo-x1	true	ZHTM,ZHH 
+cdo--latn-mo-xx	true	ZHTM,ZHH 
+cdo--latn-t	false	
+cdo--latn-tw	true	ZHT 
+cdo--latn-tw-	true	ZHT 
+cdo--latn-tw-x	true	ZHT 
+cdo--latn-tw-x--	true	ZHT 
+cdo--latn-tw-x-latn-us	true	ZHT 
+cdo--latn-tw-x-us	true	ZHT 
+cdo--latn-tw-x-x	true	ZHT 
+cdo--latn-tw-x1	true	ZHT 
+cdo--latn-tw-xx	true	ZHT 
+cdo--latn-us	false	
+cdo--latn-x	false	
+cdo--latn-x-	false	
+cdo--latn-x-h	false	
+cdo--latn-x-hk	true	ZHH 
+cdo--latn-x-hk--	true	ZHH 
+cdo--latn-x-hk-latn-us	true	ZHH 
+cdo--latn-x-hk-us	true	ZHH 
+cdo--latn-x-hk-x	true	ZHH 
+cdo--latn-x-hk1	false	
+cdo--latn-x-hkx	false	
+cdo--latn-x-m	false	
+cdo--latn-x-mo	true	ZHTM,ZHH 
+cdo--latn-x-mo--	true	ZHTM,ZHH 
+cdo--latn-x-mo-latn-us	true	ZHTM,ZHH 
+cdo--latn-x-mo-us	true	ZHTM,ZHH 
+cdo--latn-x-mo-x	true	ZHTM,ZHH 
+cdo--latn-x-mo1	false	
+cdo--latn-x-mox	false	
+cdo--latn-x-t	false	
+cdo--latn-x-tw	true	ZHT 
+cdo--latn-x-tw--	true	ZHT 
+cdo--latn-x-tw-latn-us	true	ZHT 
+cdo--latn-x-tw-us	true	ZHT 
+cdo--latn-x-tw-x	true	ZHT 
+cdo--latn-x-tw1	false	
+cdo--latn-x-twx	false	
+cdo--m	false	
+cdo--mo	true	ZHTM,ZHH 
+cdo--mo--	true	ZHTM,ZHH 
+cdo--mo-latn-us	true	ZHTM,ZHH 
+cdo--mo-us	true	ZHTM,ZHH 
+cdo--mo-x	true	ZHTM,ZHH 
+cdo--mo1	false	
+cdo--mox	false	
+cdo--mox--	false	
+cdo--mox-latn-us	false	
+cdo--mox-us	false	
+cdo--mox-x	false	
+cdo--mox1	false	
+cdo--moxx	false	
+cdo--t	false	
+cdo--tw	true	ZHT 
+cdo--tw--	true	ZHT 
+cdo--tw-latn-us	true	ZHT 
+cdo--tw-us	true	ZHT 
+cdo--tw-x	true	ZHT 
+cdo--tw1	false	
+cdo--twx	false	
+cdo--twx--	false	
+cdo--twx-latn-us	false	
+cdo--twx-us	false	
+cdo--twx-x	false	
+cdo--twx1	false	
+cdo--twxx	false	
+cdo--us	false	
+cdo--x	false	
+cdo-1	false	
+cdo-h	false	
+cdo-ha	false	
+cdo-han	false	
+cdo-hans	true	ZHS 
+cdo-hans-	true	ZHS 
+cdo-hans--	true	ZHS 
+cdo-hans-f	true	ZHS 
+cdo-hans-fo	true	ZHS 
+cdo-hans-fon	true	ZHS 
+cdo-hans-foni	true	ZHS 
+cdo-hans-fonip	true	ZHS 
+cdo-hans-fonipa	true	IPPH
+cdo-hans-fonipa--	true	IPPH
+cdo-hans-fonipa-latn-us	true	IPPH
+cdo-hans-fonipa-us	true	IPPH
+cdo-hans-fonipa-x	true	IPPH
+cdo-hans-fonipa1	true	ZHS 
+cdo-hans-fonipax	true	ZHS 
+cdo-hans-latn-us	true	ZHS 
+cdo-hans-us	true	ZHS 
+cdo-hans-x	true	ZHS 
+cdo-hans1	false	
+cdo-hansx	false	
+cdo-hant	true	ZHT 
+cdo-hant-	true	ZHT 
+cdo-hant--	true	ZHT 
+cdo-hant-f	true	ZHT 
+cdo-hant-fo	true	ZHT 
+cdo-hant-fon	true	ZHT 
+cdo-hant-foni	true	ZHT 
+cdo-hant-fonip	true	ZHT 
+cdo-hant-fonipa	true	IPPH
+cdo-hant-fonipa--	true	IPPH
+cdo-hant-fonipa-latn-us	true	IPPH
+cdo-hant-fonipa-us	true	IPPH
+cdo-hant-fonipa-x	true	IPPH
+cdo-hant-fonipa1	true	ZHT 
+cdo-hant-fonipax	true	ZHT 
+cdo-hant-h	true	ZHT 
+cdo-hant-hk	true	ZHH 
+cdo-hant-hk-	true	ZHH 
+cdo-hant-hk--	true	ZHH 
+cdo-hant-hk-f	true	ZHH 
+cdo-hant-hk-fo	true	ZHH 
+cdo-hant-hk-fon	true	ZHH 
+cdo-hant-hk-foni	true	ZHH 
+cdo-hant-hk-fonip	true	ZHH 
+cdo-hant-hk-fonipa	true	IPPH
+cdo-hant-hk-fonipa--	true	IPPH
+cdo-hant-hk-fonipa-latn-us	true	IPPH
+cdo-hant-hk-fonipa-us	true	IPPH
+cdo-hant-hk-fonipa-x	true	IPPH
+cdo-hant-hk-fonipa1	true	ZHH 
+cdo-hant-hk-fonipax	true	ZHH 
+cdo-hant-hk-latn-us	true	ZHH 
+cdo-hant-hk-us	true	ZHH 
+cdo-hant-hk-x	true	ZHH 
+cdo-hant-hk1	true	ZHT 
+cdo-hant-hkx	true	ZHT 
+cdo-hant-latn-us	true	ZHT 
+cdo-hant-m	true	ZHT 
+cdo-hant-mo	true	ZHTM,ZHH 
+cdo-hant-mo-	true	ZHTM,ZHH 
+cdo-hant-mo--	true	ZHTM,ZHH 
+cdo-hant-mo-f	true	ZHTM,ZHH 
+cdo-hant-mo-fo	true	ZHTM,ZHH 
+cdo-hant-mo-fon	true	ZHTM,ZHH 
+cdo-hant-mo-foni	true	ZHTM,ZHH 
+cdo-hant-mo-fonip	true	ZHTM,ZHH 
+cdo-hant-mo-fonipa	true	IPPH
+cdo-hant-mo-fonipa--	true	IPPH
+cdo-hant-mo-fonipa-latn-us	true	IPPH
+cdo-hant-mo-fonipa-us	true	IPPH
+cdo-hant-mo-fonipa-x	true	IPPH
+cdo-hant-mo-fonipa1	true	ZHTM,ZHH 
+cdo-hant-mo-fonipax	true	ZHTM,ZHH 
+cdo-hant-mo-latn-us	true	ZHTM,ZHH 
+cdo-hant-mo-us	true	ZHTM,ZHH 
+cdo-hant-mo-x	true	ZHTM,ZHH 
+cdo-hant-mo1	true	ZHT 
+cdo-hant-mox	true	ZHT 
+cdo-hant-us	true	ZHT 
+cdo-hant-x	true	ZHT 
+cdo-hant1	false	
+cdo-hantx	false	
+cdo-x	false	
+cdo-x-	false	
+cdo-x--	false	
+cdo-x-h	false	
+cdo-x-hk	true	ZHH 
+cdo-x-hk--	true	ZHH 
+cdo-x-hk-latn-us	true	ZHH 
+cdo-x-hk-us	true	ZHH 
+cdo-x-hk-x	true	ZHH 
+cdo-x-hk1	false	
+cdo-x-hkx	false	
+cdo-x-latn-us	false	
+cdo-x-m	false	
+cdo-x-mo	true	ZHTM,ZHH 
+cdo-x-mo--	true	ZHTM,ZHH 
+cdo-x-mo-latn-us	true	ZHTM,ZHH 
+cdo-x-mo-us	true	ZHTM,ZHH 
+cdo-x-mo-x	true	ZHTM,ZHH 
+cdo-x-mo1	false	
+cdo-x-mox	false	
+cdo-x-t	false	
+cdo-x-tw	true	ZHT 
+cdo-x-tw--	true	ZHT 
+cdo-x-tw-latn-us	true	ZHT 
+cdo-x-tw-us	true	ZHT 
+cdo-x-tw-x	true	ZHT 
+cdo-x-tw1	false	
+cdo-x-twx	false	
+cdo-x-us	false	
+cdo-x-x	false	
+cdo-x1	false	
+cdo-xx	false	
+cj	false	
+cjy	false	
+cjy-	false	
+cjy--	false	
+cjy---	false	
+cjy--h	false	
+cjy--hk	true	ZHH 
+cjy--hk--	true	ZHH 
+cjy--hk-latn-us	true	ZHH 
+cjy--hk-us	true	ZHH 
+cjy--hk-x	true	ZHH 
+cjy--hk1	false	
+cjy--hkx	false	
+cjy--hkx--	false	
+cjy--hkx-latn-us	false	
+cjy--hkx-us	false	
+cjy--hkx-x	false	
+cjy--hkx1	false	
+cjy--hkxx	false	
+cjy--l	false	
+cjy--la	false	
+cjy--lat	false	
+cjy--latn	false	
+cjy--latn-	false	
+cjy--latn-h	false	
+cjy--latn-hk	true	ZHH 
+cjy--latn-hk-	true	ZHH 
+cjy--latn-hk-x	true	ZHH 
+cjy--latn-hk-x--	true	ZHH 
+cjy--latn-hk-x-latn-us	true	ZHH 
+cjy--latn-hk-x-us	true	ZHH 
+cjy--latn-hk-x-x	true	ZHH 
+cjy--latn-hk-x1	true	ZHH 
+cjy--latn-hk-xx	true	ZHH 
+cjy--latn-m	false	
+cjy--latn-mo	true	ZHTM,ZHH 
+cjy--latn-mo-	true	ZHTM,ZHH 
+cjy--latn-mo-x	true	ZHTM,ZHH 
+cjy--latn-mo-x--	true	ZHTM,ZHH 
+cjy--latn-mo-x-latn-us	true	ZHTM,ZHH 
+cjy--latn-mo-x-us	true	ZHTM,ZHH 
+cjy--latn-mo-x-x	true	ZHTM,ZHH 
+cjy--latn-mo-x1	true	ZHTM,ZHH 
+cjy--latn-mo-xx	true	ZHTM,ZHH 
+cjy--latn-t	false	
+cjy--latn-tw	true	ZHT 
+cjy--latn-tw-	true	ZHT 
+cjy--latn-tw-x	true	ZHT 
+cjy--latn-tw-x--	true	ZHT 
+cjy--latn-tw-x-latn-us	true	ZHT 
+cjy--latn-tw-x-us	true	ZHT 
+cjy--latn-tw-x-x	true	ZHT 
+cjy--latn-tw-x1	true	ZHT 
+cjy--latn-tw-xx	true	ZHT 
+cjy--latn-us	false	
+cjy--latn-x	false	
+cjy--latn-x-	false	
+cjy--latn-x-h	false	
+cjy--latn-x-hk	true	ZHH 
+cjy--latn-x-hk--	true	ZHH 
+cjy--latn-x-hk-latn-us	true	ZHH 
+cjy--latn-x-hk-us	true	ZHH 
+cjy--latn-x-hk-x	true	ZHH 
+cjy--latn-x-hk1	false	
+cjy--latn-x-hkx	false	
+cjy--latn-x-m	false	
+cjy--latn-x-mo	true	ZHTM,ZHH 
+cjy--latn-x-mo--	true	ZHTM,ZHH 
+cjy--latn-x-mo-latn-us	true	ZHTM,ZHH 
+cjy--latn-x-mo-us	true	ZHTM,ZHH 
+cjy--latn-x-mo-x	true	ZHTM,ZHH 
+cjy--latn-x-mo1	false	
+cjy--latn-x-mox	false	
+cjy--latn-x-t	false	
+cjy--latn-x-tw	true	ZHT 
+cjy--latn-x-tw--	true	ZHT 
+cjy--latn-x-tw-latn-us	true	ZHT 
+cjy--latn-x-tw-us	true	ZHT 
+cjy--latn-x-tw-x	true	ZHT 
+cjy--latn-x-tw1	false	
+cjy--latn-x-twx	false	
+cjy--m	false	
+cjy--mo	true	ZHTM,ZHH 
+cjy--mo--	true	ZHTM,ZHH 
+cjy--mo-latn-us	true	ZHTM,ZHH 
+cjy--mo-us	true	ZHTM,ZHH 
+cjy--mo-x	true	ZHTM,ZHH 
+cjy--mo1	false	
+cjy--mox	false	
+cjy--mox--	false	
+cjy--mox-latn-us	false	
+cjy--mox-us	false	
+cjy--mox-x	false	
+cjy--mox1	false	
+cjy--moxx	false	
+cjy--t	false	
+cjy--tw	true	ZHT 
+cjy--tw--	true	ZHT 
+cjy--tw-latn-us	true	ZHT 
+cjy--tw-us	true	ZHT 
+cjy--tw-x	true	ZHT 
+cjy--tw1	false	
+cjy--twx	false	
+cjy--twx--	false	
+cjy--twx-latn-us	false	
+cjy--twx-us	false	
+cjy--twx-x	false	
+cjy--twx1	false	
+cjy--twxx	false	
+cjy--us	false	
+cjy--x	false	
+cjy-1	false	
+cjy-h	false	
+cjy-ha	false	
+cjy-han	false	
+cjy-hans	true	ZHS 
+cjy-hans-	true	ZHS 
+cjy-hans--	true	ZHS 
+cjy-hans-f	true	ZHS 
+cjy-hans-fo	true	ZHS 
+cjy-hans-fon	true	ZHS 
+cjy-hans-foni	true	ZHS 
+cjy-hans-fonip	true	ZHS 
+cjy-hans-fonipa	true	IPPH
+cjy-hans-fonipa--	true	IPPH
+cjy-hans-fonipa-latn-us	true	IPPH
+cjy-hans-fonipa-us	true	IPPH
+cjy-hans-fonipa-x	true	IPPH
+cjy-hans-fonipa1	true	ZHS 
+cjy-hans-fonipax	true	ZHS 
+cjy-hans-latn-us	true	ZHS 
+cjy-hans-us	true	ZHS 
+cjy-hans-x	true	ZHS 
+cjy-hans1	false	
+cjy-hansx	false	
+cjy-hant	true	ZHT 
+cjy-hant-	true	ZHT 
+cjy-hant--	true	ZHT 
+cjy-hant-f	true	ZHT 
+cjy-hant-fo	true	ZHT 
+cjy-hant-fon	true	ZHT 
+cjy-hant-foni	true	ZHT 
+cjy-hant-fonip	true	ZHT 
+cjy-hant-fonipa	true	IPPH
+cjy-hant-fonipa--	true	IPPH
+cjy-hant-fonipa-latn-us	true	IPPH
+cjy-hant-fonipa-us	true	IPPH
+cjy-hant-fonipa-x	true	IPPH
+cjy-hant-fonipa1	true	ZHT 
+cjy-hant-fonipax	true	ZHT 
+cjy-hant-h	true	ZHT 
+cjy-hant-hk	true	ZHH 
+cjy-hant-hk-	true	ZHH 
+cjy-hant-hk--	true	ZHH 
+cjy-hant-hk-f	true	ZHH 
+cjy-hant-hk-fo	true	ZHH 
+cjy-hant-hk-fon	true	ZHH 
+cjy-hant-hk-foni	true	ZHH 
+cjy-hant-hk-fonip	true	ZHH 
+cjy-hant-hk-fonipa	true	IPPH
+cjy-hant-hk-fonipa--	true	IPPH
+cjy-hant-hk-fonipa-latn-us	true	IPPH
+cjy-hant-hk-fonipa-us	true	IPPH
+cjy-hant-hk-fonipa-x	true	IPPH
+cjy-hant-hk-fonipa1	true	ZHH 
+cjy-hant-hk-fonipax	true	ZHH 
+cjy-hant-hk-latn-us	true	ZHH 
+cjy-hant-hk-us	true	ZHH 
+cjy-hant-hk-x	true	ZHH 
+cjy-hant-hk1	true	ZHT 
+cjy-hant-hkx	true	ZHT 
+cjy-hant-latn-us	true	ZHT 
+cjy-hant-m	true	ZHT 
+cjy-hant-mo	true	ZHTM,ZHH 
+cjy-hant-mo-	true	ZHTM,ZHH 
+cjy-hant-mo--	true	ZHTM,ZHH 
+cjy-hant-mo-f	true	ZHTM,ZHH 
+cjy-hant-mo-fo	true	ZHTM,ZHH 
+cjy-hant-mo-fon	true	ZHTM,ZHH 
+cjy-hant-mo-foni	true	ZHTM,ZHH 
+cjy-hant-mo-fonip	true	ZHTM,ZHH 
+cjy-hant-mo-fonipa	true	IPPH
+cjy-hant-mo-fonipa--	true	IPPH
+cjy-hant-mo-fonipa-latn-us	true	IPPH
+cjy-hant-mo-fonipa-us	true	IPPH
+cjy-hant-mo-fonipa-x	true	IPPH
+cjy-hant-mo-fonipa1	true	ZHTM,ZHH 
+cjy-hant-mo-fonipax	true	ZHTM,ZHH 
+cjy-hant-mo-latn-us	true	ZHTM,ZHH 
+cjy-hant-mo-us	true	ZHTM,ZHH 
+cjy-hant-mo-x	true	ZHTM,ZHH 
+cjy-hant-mo1	true	ZHT 
+cjy-hant-mox	true	ZHT 
+cjy-hant-us	true	ZHT 
+cjy-hant-x	true	ZHT 
+cjy-hant1	false	
+cjy-hantx	false	
+cjy-x	false	
+cjy-x-	false	
+cjy-x--	false	
+cjy-x-h	false	
+cjy-x-hk	true	ZHH 
+cjy-x-hk--	true	ZHH 
+cjy-x-hk-latn-us	true	ZHH 
+cjy-x-hk-us	true	ZHH 
+cjy-x-hk-x	true	ZHH 
+cjy-x-hk1	false	
+cjy-x-hkx	false	
+cjy-x-latn-us	false	
+cjy-x-m	false	
+cjy-x-mo	true	ZHTM,ZHH 
+cjy-x-mo--	true	ZHTM,ZHH 
+cjy-x-mo-latn-us	true	ZHTM,ZHH 
+cjy-x-mo-us	true	ZHTM,ZHH 
+cjy-x-mo-x	true	ZHTM,ZHH 
+cjy-x-mo1	false	
+cjy-x-mox	false	
+cjy-x-t	false	
+cjy-x-tw	true	ZHT 
+cjy-x-tw--	true	ZHT 
+cjy-x-tw-latn-us	true	ZHT 
+cjy-x-tw-us	true	ZHT 
+cjy-x-tw-x	true	ZHT 
+cjy-x-tw1	false	
+cjy-x-twx	false	
+cjy-x-us	false	
+cjy-x-x	false	
+cjy-x1	false	
+cjy-xx	false	
+cm	false	
+cmn	false	
+cmn-	false	
+cmn--	false	
+cmn---	false	
+cmn--h	false	
+cmn--hk	true	ZHH 
+cmn--hk--	true	ZHH 
+cmn--hk-latn-us	true	ZHH 
+cmn--hk-us	true	ZHH 
+cmn--hk-x	true	ZHH 
+cmn--hk1	false	
+cmn--hkx	false	
+cmn--hkx--	false	
+cmn--hkx-latn-us	false	
+cmn--hkx-us	false	
+cmn--hkx-x	false	
+cmn--hkx1	false	
+cmn--hkxx	false	
+cmn--l	false	
+cmn--la	false	
+cmn--lat	false	
+cmn--latn	false	
+cmn--latn-	false	
+cmn--latn-h	false	
+cmn--latn-hk	true	ZHH 
+cmn--latn-hk-	true	ZHH 
+cmn--latn-hk-x	true	ZHH 
+cmn--latn-hk-x--	true	ZHH 
+cmn--latn-hk-x-latn-us	true	ZHH 
+cmn--latn-hk-x-us	true	ZHH 
+cmn--latn-hk-x-x	true	ZHH 
+cmn--latn-hk-x1	true	ZHH 
+cmn--latn-hk-xx	true	ZHH 
+cmn--latn-m	false	
+cmn--latn-mo	true	ZHTM,ZHH 
+cmn--latn-mo-	true	ZHTM,ZHH 
+cmn--latn-mo-x	true	ZHTM,ZHH 
+cmn--latn-mo-x--	true	ZHTM,ZHH 
+cmn--latn-mo-x-latn-us	true	ZHTM,ZHH 
+cmn--latn-mo-x-us	true	ZHTM,ZHH 
+cmn--latn-mo-x-x	true	ZHTM,ZHH 
+cmn--latn-mo-x1	true	ZHTM,ZHH 
+cmn--latn-mo-xx	true	ZHTM,ZHH 
+cmn--latn-t	false	
+cmn--latn-tw	true	ZHT 
+cmn--latn-tw-	true	ZHT 
+cmn--latn-tw-x	true	ZHT 
+cmn--latn-tw-x--	true	ZHT 
+cmn--latn-tw-x-latn-us	true	ZHT 
+cmn--latn-tw-x-us	true	ZHT 
+cmn--latn-tw-x-x	true	ZHT 
+cmn--latn-tw-x1	true	ZHT 
+cmn--latn-tw-xx	true	ZHT 
+cmn--latn-us	false	
+cmn--latn-x	false	
+cmn--latn-x-	false	
+cmn--latn-x-h	false	
+cmn--latn-x-hk	true	ZHH 
+cmn--latn-x-hk--	true	ZHH 
+cmn--latn-x-hk-latn-us	true	ZHH 
+cmn--latn-x-hk-us	true	ZHH 
+cmn--latn-x-hk-x	true	ZHH 
+cmn--latn-x-hk1	false	
+cmn--latn-x-hkx	false	
+cmn--latn-x-m	false	
+cmn--latn-x-mo	true	ZHTM,ZHH 
+cmn--latn-x-mo--	true	ZHTM,ZHH 
+cmn--latn-x-mo-latn-us	true	ZHTM,ZHH 
+cmn--latn-x-mo-us	true	ZHTM,ZHH 
+cmn--latn-x-mo-x	true	ZHTM,ZHH 
+cmn--latn-x-mo1	false	
+cmn--latn-x-mox	false	
+cmn--latn-x-t	false	
+cmn--latn-x-tw	true	ZHT 
+cmn--latn-x-tw--	true	ZHT 
+cmn--latn-x-tw-latn-us	true	ZHT 
+cmn--latn-x-tw-us	true	ZHT 
+cmn--latn-x-tw-x	true	ZHT 
+cmn--latn-x-tw1	false	
+cmn--latn-x-twx	false	
+cmn--m	false	
+cmn--mo	true	ZHTM,ZHH 
+cmn--mo--	true	ZHTM,ZHH 
+cmn--mo-latn-us	true	ZHTM,ZHH 
+cmn--mo-us	true	ZHTM,ZHH 
+cmn--mo-x	true	ZHTM,ZHH 
+cmn--mo1	false	
+cmn--mox	false	
+cmn--mox--	false	
+cmn--mox-latn-us	false	
+cmn--mox-us	false	
+cmn--mox-x	false	
+cmn--mox1	false	
+cmn--moxx	false	
+cmn--t	false	
+cmn--tw	true	ZHT 
+cmn--tw--	true	ZHT 
+cmn--tw-latn-us	true	ZHT 
+cmn--tw-us	true	ZHT 
+cmn--tw-x	true	ZHT 
+cmn--tw1	false	
+cmn--twx	false	
+cmn--twx--	false	
+cmn--twx-latn-us	false	
+cmn--twx-us	false	
+cmn--twx-x	false	
+cmn--twx1	false	
+cmn--twxx	false	
+cmn--us	false	
+cmn--x	false	
+cmn-1	false	
+cmn-h	false	
+cmn-ha	false	
+cmn-han	false	
+cmn-hans	true	ZHS 
+cmn-hans-	true	ZHS 
+cmn-hans--	true	ZHS 
+cmn-hans-f	true	ZHS 
+cmn-hans-fo	true	ZHS 
+cmn-hans-fon	true	ZHS 
+cmn-hans-foni	true	ZHS 
+cmn-hans-fonip	true	ZHS 
+cmn-hans-fonipa	true	IPPH
+cmn-hans-fonipa--	true	IPPH
+cmn-hans-fonipa-latn-us	true	IPPH
+cmn-hans-fonipa-us	true	IPPH
+cmn-hans-fonipa-x	true	IPPH
+cmn-hans-fonipa1	true	ZHS 
+cmn-hans-fonipax	true	ZHS 
+cmn-hans-latn-us	true	ZHS 
+cmn-hans-us	true	ZHS 
+cmn-hans-x	true	ZHS 
+cmn-hans1	false	
+cmn-hansx	false	
+cmn-hant	true	ZHT 
+cmn-hant-	true	ZHT 
+cmn-hant--	true	ZHT 
+cmn-hant-f	true	ZHT 
+cmn-hant-fo	true	ZHT 
+cmn-hant-fon	true	ZHT 
+cmn-hant-foni	true	ZHT 
+cmn-hant-fonip	true	ZHT 
+cmn-hant-fonipa	true	IPPH
+cmn-hant-fonipa--	true	IPPH
+cmn-hant-fonipa-latn-us	true	IPPH
+cmn-hant-fonipa-us	true	IPPH
+cmn-hant-fonipa-x	true	IPPH
+cmn-hant-fonipa1	true	ZHT 
+cmn-hant-fonipax	true	ZHT 
+cmn-hant-h	true	ZHT 
+cmn-hant-hk	true	ZHH 
+cmn-hant-hk-	true	ZHH 
+cmn-hant-hk--	true	ZHH 
+cmn-hant-hk-f	true	ZHH 
+cmn-hant-hk-fo	true	ZHH 
+cmn-hant-hk-fon	true	ZHH 
+cmn-hant-hk-foni	true	ZHH 
+cmn-hant-hk-fonip	true	ZHH 
+cmn-hant-hk-fonipa	true	IPPH
+cmn-hant-hk-fonipa--	true	IPPH
+cmn-hant-hk-fonipa-latn-us	true	IPPH
+cmn-hant-hk-fonipa-us	true	IPPH
+cmn-hant-hk-fonipa-x	true	IPPH
+cmn-hant-hk-fonipa1	true	ZHH 
+cmn-hant-hk-fonipax	true	ZHH 
+cmn-hant-hk-latn-us	true	ZHH 
+cmn-hant-hk-us	true	ZHH 
+cmn-hant-hk-x	true	ZHH 
+cmn-hant-hk1	true	ZHT 
+cmn-hant-hkx	true	ZHT 
+cmn-hant-latn-us	true	ZHT 
+cmn-hant-m	true	ZHT 
+cmn-hant-mo	true	ZHTM,ZHH 
+cmn-hant-mo-	true	ZHTM,ZHH 
+cmn-hant-mo--	true	ZHTM,ZHH 
+cmn-hant-mo-f	true	ZHTM,ZHH 
+cmn-hant-mo-fo	true	ZHTM,ZHH 
+cmn-hant-mo-fon	true	ZHTM,ZHH 
+cmn-hant-mo-foni	true	ZHTM,ZHH 
+cmn-hant-mo-fonip	true	ZHTM,ZHH 
+cmn-hant-mo-fonipa	true	IPPH
+cmn-hant-mo-fonipa--	true	IPPH
+cmn-hant-mo-fonipa-latn-us	true	IPPH
+cmn-hant-mo-fonipa-us	true	IPPH
+cmn-hant-mo-fonipa-x	true	IPPH
+cmn-hant-mo-fonipa1	true	ZHTM,ZHH 
+cmn-hant-mo-fonipax	true	ZHTM,ZHH 
+cmn-hant-mo-latn-us	true	ZHTM,ZHH 
+cmn-hant-mo-us	true	ZHTM,ZHH 
+cmn-hant-mo-x	true	ZHTM,ZHH 
+cmn-hant-mo1	true	ZHT 
+cmn-hant-mox	true	ZHT 
+cmn-hant-us	true	ZHT 
+cmn-hant-x	true	ZHT 
+cmn-hant1	false	
+cmn-hantx	false	
+cmn-x	false	
+cmn-x-	false	
+cmn-x--	false	
+cmn-x-h	false	
+cmn-x-hk	true	ZHH 
+cmn-x-hk--	true	ZHH 
+cmn-x-hk-latn-us	true	ZHH 
+cmn-x-hk-us	true	ZHH 
+cmn-x-hk-x	true	ZHH 
+cmn-x-hk1	false	
+cmn-x-hkx	false	
+cmn-x-latn-us	false	
+cmn-x-m	false	
+cmn-x-mo	true	ZHTM,ZHH 
+cmn-x-mo--	true	ZHTM,ZHH 
+cmn-x-mo-latn-us	true	ZHTM,ZHH 
+cmn-x-mo-us	true	ZHTM,ZHH 
+cmn-x-mo-x	true	ZHTM,ZHH 
+cmn-x-mo1	false	
+cmn-x-mox	false	
+cmn-x-t	false	
+cmn-x-tw	true	ZHT 
+cmn-x-tw--	true	ZHT 
+cmn-x-tw-latn-us	true	ZHT 
+cmn-x-tw-us	true	ZHT 
+cmn-x-tw-x	true	ZHT 
+cmn-x-tw1	false	
+cmn-x-twx	false	
+cmn-x-us	false	
+cmn-x-x	false	
+cmn-x1	false	
+cmn-xx	false	
+cn	false	
+cnp	false	
+cnp-	false	
+cnp--	false	
+cnp---	false	
+cnp--h	false	
+cnp--hk	true	ZHH 
+cnp--hk--	true	ZHH 
+cnp--hk-latn-us	true	ZHH 
+cnp--hk-us	true	ZHH 
+cnp--hk-x	true	ZHH 
+cnp--hk1	false	
+cnp--hkx	false	
+cnp--hkx--	false	
+cnp--hkx-latn-us	false	
+cnp--hkx-us	false	
+cnp--hkx-x	false	
+cnp--hkx1	false	
+cnp--hkxx	false	
+cnp--l	false	
+cnp--la	false	
+cnp--lat	false	
+cnp--latn	false	
+cnp--latn-	false	
+cnp--latn-h	false	
+cnp--latn-hk	true	ZHH 
+cnp--latn-hk-	true	ZHH 
+cnp--latn-hk-x	true	ZHH 
+cnp--latn-hk-x--	true	ZHH 
+cnp--latn-hk-x-latn-us	true	ZHH 
+cnp--latn-hk-x-us	true	ZHH 
+cnp--latn-hk-x-x	true	ZHH 
+cnp--latn-hk-x1	true	ZHH 
+cnp--latn-hk-xx	true	ZHH 
+cnp--latn-m	false	
+cnp--latn-mo	true	ZHTM,ZHH 
+cnp--latn-mo-	true	ZHTM,ZHH 
+cnp--latn-mo-x	true	ZHTM,ZHH 
+cnp--latn-mo-x--	true	ZHTM,ZHH 
+cnp--latn-mo-x-latn-us	true	ZHTM,ZHH 
+cnp--latn-mo-x-us	true	ZHTM,ZHH 
+cnp--latn-mo-x-x	true	ZHTM,ZHH 
+cnp--latn-mo-x1	true	ZHTM,ZHH 
+cnp--latn-mo-xx	true	ZHTM,ZHH 
+cnp--latn-t	false	
+cnp--latn-tw	true	ZHT 
+cnp--latn-tw-	true	ZHT 
+cnp--latn-tw-x	true	ZHT 
+cnp--latn-tw-x--	true	ZHT 
+cnp--latn-tw-x-latn-us	true	ZHT 
+cnp--latn-tw-x-us	true	ZHT 
+cnp--latn-tw-x-x	true	ZHT 
+cnp--latn-tw-x1	true	ZHT 
+cnp--latn-tw-xx	true	ZHT 
+cnp--latn-us	false	
+cnp--latn-x	false	
+cnp--latn-x-	false	
+cnp--latn-x-h	false	
+cnp--latn-x-hk	true	ZHH 
+cnp--latn-x-hk--	true	ZHH 
+cnp--latn-x-hk-latn-us	true	ZHH 
+cnp--latn-x-hk-us	true	ZHH 
+cnp--latn-x-hk-x	true	ZHH 
+cnp--latn-x-hk1	false	
+cnp--latn-x-hkx	false	
+cnp--latn-x-m	false	
+cnp--latn-x-mo	true	ZHTM,ZHH 
+cnp--latn-x-mo--	true	ZHTM,ZHH 
+cnp--latn-x-mo-latn-us	true	ZHTM,ZHH 
+cnp--latn-x-mo-us	true	ZHTM,ZHH 
+cnp--latn-x-mo-x	true	ZHTM,ZHH 
+cnp--latn-x-mo1	false	
+cnp--latn-x-mox	false	
+cnp--latn-x-t	false	
+cnp--latn-x-tw	true	ZHT 
+cnp--latn-x-tw--	true	ZHT 
+cnp--latn-x-tw-latn-us	true	ZHT 
+cnp--latn-x-tw-us	true	ZHT 
+cnp--latn-x-tw-x	true	ZHT 
+cnp--latn-x-tw1	false	
+cnp--latn-x-twx	false	
+cnp--m	false	
+cnp--mo	true	ZHTM,ZHH 
+cnp--mo--	true	ZHTM,ZHH 
+cnp--mo-latn-us	true	ZHTM,ZHH 
+cnp--mo-us	true	ZHTM,ZHH 
+cnp--mo-x	true	ZHTM,ZHH 
+cnp--mo1	false	
+cnp--mox	false	
+cnp--mox--	false	
+cnp--mox-latn-us	false	
+cnp--mox-us	false	
+cnp--mox-x	false	
+cnp--mox1	false	
+cnp--moxx	false	
+cnp--t	false	
+cnp--tw	true	ZHT 
+cnp--tw--	true	ZHT 
+cnp--tw-latn-us	true	ZHT 
+cnp--tw-us	true	ZHT 
+cnp--tw-x	true	ZHT 
+cnp--tw1	false	
+cnp--twx	false	
+cnp--twx--	false	
+cnp--twx-latn-us	false	
+cnp--twx-us	false	
+cnp--twx-x	false	
+cnp--twx1	false	
+cnp--twxx	false	
+cnp--us	false	
+cnp--x	false	
+cnp-1	false	
+cnp-h	false	
+cnp-ha	false	
+cnp-han	false	
+cnp-hans	true	ZHS 
+cnp-hans-	true	ZHS 
+cnp-hans--	true	ZHS 
+cnp-hans-f	true	ZHS 
+cnp-hans-fo	true	ZHS 
+cnp-hans-fon	true	ZHS 
+cnp-hans-foni	true	ZHS 
+cnp-hans-fonip	true	ZHS 
+cnp-hans-fonipa	true	IPPH
+cnp-hans-fonipa--	true	IPPH
+cnp-hans-fonipa-latn-us	true	IPPH
+cnp-hans-fonipa-us	true	IPPH
+cnp-hans-fonipa-x	true	IPPH
+cnp-hans-fonipa1	true	ZHS 
+cnp-hans-fonipax	true	ZHS 
+cnp-hans-latn-us	true	ZHS 
+cnp-hans-us	true	ZHS 
+cnp-hans-x	true	ZHS 
+cnp-hans1	false	
+cnp-hansx	false	
+cnp-hant	true	ZHT 
+cnp-hant-	true	ZHT 
+cnp-hant--	true	ZHT 
+cnp-hant-f	true	ZHT 
+cnp-hant-fo	true	ZHT 
+cnp-hant-fon	true	ZHT 
+cnp-hant-foni	true	ZHT 
+cnp-hant-fonip	true	ZHT 
+cnp-hant-fonipa	true	IPPH
+cnp-hant-fonipa--	true	IPPH
+cnp-hant-fonipa-latn-us	true	IPPH
+cnp-hant-fonipa-us	true	IPPH
+cnp-hant-fonipa-x	true	IPPH
+cnp-hant-fonipa1	true	ZHT 
+cnp-hant-fonipax	true	ZHT 
+cnp-hant-h	true	ZHT 
+cnp-hant-hk	true	ZHH 
+cnp-hant-hk-	true	ZHH 
+cnp-hant-hk--	true	ZHH 
+cnp-hant-hk-f	true	ZHH 
+cnp-hant-hk-fo	true	ZHH 
+cnp-hant-hk-fon	true	ZHH 
+cnp-hant-hk-foni	true	ZHH 
+cnp-hant-hk-fonip	true	ZHH 
+cnp-hant-hk-fonipa	true	IPPH
+cnp-hant-hk-fonipa--	true	IPPH
+cnp-hant-hk-fonipa-latn-us	true	IPPH
+cnp-hant-hk-fonipa-us	true	IPPH
+cnp-hant-hk-fonipa-x	true	IPPH
+cnp-hant-hk-fonipa1	true	ZHH 
+cnp-hant-hk-fonipax	true	ZHH 
+cnp-hant-hk-latn-us	true	ZHH 
+cnp-hant-hk-us	true	ZHH 
+cnp-hant-hk-x	true	ZHH 
+cnp-hant-hk1	true	ZHT 
+cnp-hant-hkx	true	ZHT 
+cnp-hant-latn-us	true	ZHT 
+cnp-hant-m	true	ZHT 
+cnp-hant-mo	true	ZHTM,ZHH 
+cnp-hant-mo-	true	ZHTM,ZHH 
+cnp-hant-mo--	true	ZHTM,ZHH 
+cnp-hant-mo-f	true	ZHTM,ZHH 
+cnp-hant-mo-fo	true	ZHTM,ZHH 
+cnp-hant-mo-fon	true	ZHTM,ZHH 
+cnp-hant-mo-foni	true	ZHTM,ZHH 
+cnp-hant-mo-fonip	true	ZHTM,ZHH 
+cnp-hant-mo-fonipa	true	IPPH
+cnp-hant-mo-fonipa--	true	IPPH
+cnp-hant-mo-fonipa-latn-us	true	IPPH
+cnp-hant-mo-fonipa-us	true	IPPH
+cnp-hant-mo-fonipa-x	true	IPPH
+cnp-hant-mo-fonipa1	true	ZHTM,ZHH 
+cnp-hant-mo-fonipax	true	ZHTM,ZHH 
+cnp-hant-mo-latn-us	true	ZHTM,ZHH 
+cnp-hant-mo-us	true	ZHTM,ZHH 
+cnp-hant-mo-x	true	ZHTM,ZHH 
+cnp-hant-mo1	true	ZHT 
+cnp-hant-mox	true	ZHT 
+cnp-hant-us	true	ZHT 
+cnp-hant-x	true	ZHT 
+cnp-hant1	false	
+cnp-hantx	false	
+cnp-x	false	
+cnp-x-	false	
+cnp-x--	false	
+cnp-x-h	false	
+cnp-x-hk	true	ZHH 
+cnp-x-hk--	true	ZHH 
+cnp-x-hk-latn-us	true	ZHH 
+cnp-x-hk-us	true	ZHH 
+cnp-x-hk-x	true	ZHH 
+cnp-x-hk1	false	
+cnp-x-hkx	false	
+cnp-x-latn-us	false	
+cnp-x-m	false	
+cnp-x-mo	true	ZHTM,ZHH 
+cnp-x-mo--	true	ZHTM,ZHH 
+cnp-x-mo-latn-us	true	ZHTM,ZHH 
+cnp-x-mo-us	true	ZHTM,ZHH 
+cnp-x-mo-x	true	ZHTM,ZHH 
+cnp-x-mo1	false	
+cnp-x-mox	false	
+cnp-x-t	false	
+cnp-x-tw	true	ZHT 
+cnp-x-tw--	true	ZHT 
+cnp-x-tw-latn-us	true	ZHT 
+cnp-x-tw-us	true	ZHT 
+cnp-x-tw-x	true	ZHT 
+cnp-x-tw1	false	
+cnp-x-twx	false	
+cnp-x-us	false	
+cnp-x-x	false	
+cnp-x1	false	
+cnp-xx	false	
+cp	false	
+cpx	false	
+cpx-	false	
+cpx--	false	
+cpx---	false	
+cpx--h	false	
+cpx--hk	true	ZHH 
+cpx--hk--	true	ZHH 
+cpx--hk-latn-us	true	ZHH 
+cpx--hk-us	true	ZHH 
+cpx--hk-x	true	ZHH 
+cpx--hk1	false	
+cpx--hkx	false	
+cpx--hkx--	false	
+cpx--hkx-latn-us	false	
+cpx--hkx-us	false	
+cpx--hkx-x	false	
+cpx--hkx1	false	
+cpx--hkxx	false	
+cpx--l	false	
+cpx--la	false	
+cpx--lat	false	
+cpx--latn	false	
+cpx--latn-	false	
+cpx--latn-h	false	
+cpx--latn-hk	true	ZHH 
+cpx--latn-hk-	true	ZHH 
+cpx--latn-hk-x	true	ZHH 
+cpx--latn-hk-x--	true	ZHH 
+cpx--latn-hk-x-latn-us	true	ZHH 
+cpx--latn-hk-x-us	true	ZHH 
+cpx--latn-hk-x-x	true	ZHH 
+cpx--latn-hk-x1	true	ZHH 
+cpx--latn-hk-xx	true	ZHH 
+cpx--latn-m	false	
+cpx--latn-mo	true	ZHTM,ZHH 
+cpx--latn-mo-	true	ZHTM,ZHH 
+cpx--latn-mo-x	true	ZHTM,ZHH 
+cpx--latn-mo-x--	true	ZHTM,ZHH 
+cpx--latn-mo-x-latn-us	true	ZHTM,ZHH 
+cpx--latn-mo-x-us	true	ZHTM,ZHH 
+cpx--latn-mo-x-x	true	ZHTM,ZHH 
+cpx--latn-mo-x1	true	ZHTM,ZHH 
+cpx--latn-mo-xx	true	ZHTM,ZHH 
+cpx--latn-t	false	
+cpx--latn-tw	true	ZHT 
+cpx--latn-tw-	true	ZHT 
+cpx--latn-tw-x	true	ZHT 
+cpx--latn-tw-x--	true	ZHT 
+cpx--latn-tw-x-latn-us	true	ZHT 
+cpx--latn-tw-x-us	true	ZHT 
+cpx--latn-tw-x-x	true	ZHT 
+cpx--latn-tw-x1	true	ZHT 
+cpx--latn-tw-xx	true	ZHT 
+cpx--latn-us	false	
+cpx--latn-x	false	
+cpx--latn-x-	false	
+cpx--latn-x-h	false	
+cpx--latn-x-hk	true	ZHH 
+cpx--latn-x-hk--	true	ZHH 
+cpx--latn-x-hk-latn-us	true	ZHH 
+cpx--latn-x-hk-us	true	ZHH 
+cpx--latn-x-hk-x	true	ZHH 
+cpx--latn-x-hk1	false	
+cpx--latn-x-hkx	false	
+cpx--latn-x-m	false	
+cpx--latn-x-mo	true	ZHTM,ZHH 
+cpx--latn-x-mo--	true	ZHTM,ZHH 
+cpx--latn-x-mo-latn-us	true	ZHTM,ZHH 
+cpx--latn-x-mo-us	true	ZHTM,ZHH 
+cpx--latn-x-mo-x	true	ZHTM,ZHH 
+cpx--latn-x-mo1	false	
+cpx--latn-x-mox	false	
+cpx--latn-x-t	false	
+cpx--latn-x-tw	true	ZHT 
+cpx--latn-x-tw--	true	ZHT 
+cpx--latn-x-tw-latn-us	true	ZHT 
+cpx--latn-x-tw-us	true	ZHT 
+cpx--latn-x-tw-x	true	ZHT 
+cpx--latn-x-tw1	false	
+cpx--latn-x-twx	false	
+cpx--m	false	
+cpx--mo	true	ZHTM,ZHH 
+cpx--mo--	true	ZHTM,ZHH 
+cpx--mo-latn-us	true	ZHTM,ZHH 
+cpx--mo-us	true	ZHTM,ZHH 
+cpx--mo-x	true	ZHTM,ZHH 
+cpx--mo1	false	
+cpx--mox	false	
+cpx--mox--	false	
+cpx--mox-latn-us	false	
+cpx--mox-us	false	
+cpx--mox-x	false	
+cpx--mox1	false	
+cpx--moxx	false	
+cpx--t	false	
+cpx--tw	true	ZHT 
+cpx--tw--	true	ZHT 
+cpx--tw-latn-us	true	ZHT 
+cpx--tw-us	true	ZHT 
+cpx--tw-x	true	ZHT 
+cpx--tw1	false	
+cpx--twx	false	
+cpx--twx--	false	
+cpx--twx-latn-us	false	
+cpx--twx-us	false	
+cpx--twx-x	false	
+cpx--twx1	false	
+cpx--twxx	false	
+cpx--us	false	
+cpx--x	false	
+cpx-1	false	
+cpx-h	false	
+cpx-ha	false	
+cpx-han	false	
+cpx-hans	true	ZHS 
+cpx-hans-	true	ZHS 
+cpx-hans--	true	ZHS 
+cpx-hans-f	true	ZHS 
+cpx-hans-fo	true	ZHS 
+cpx-hans-fon	true	ZHS 
+cpx-hans-foni	true	ZHS 
+cpx-hans-fonip	true	ZHS 
+cpx-hans-fonipa	true	IPPH
+cpx-hans-fonipa--	true	IPPH
+cpx-hans-fonipa-latn-us	true	IPPH
+cpx-hans-fonipa-us	true	IPPH
+cpx-hans-fonipa-x	true	IPPH
+cpx-hans-fonipa1	true	ZHS 
+cpx-hans-fonipax	true	ZHS 
+cpx-hans-latn-us	true	ZHS 
+cpx-hans-us	true	ZHS 
+cpx-hans-x	true	ZHS 
+cpx-hans1	false	
+cpx-hansx	false	
+cpx-hant	true	ZHT 
+cpx-hant-	true	ZHT 
+cpx-hant--	true	ZHT 
+cpx-hant-f	true	ZHT 
+cpx-hant-fo	true	ZHT 
+cpx-hant-fon	true	ZHT 
+cpx-hant-foni	true	ZHT 
+cpx-hant-fonip	true	ZHT 
+cpx-hant-fonipa	true	IPPH
+cpx-hant-fonipa--	true	IPPH
+cpx-hant-fonipa-latn-us	true	IPPH
+cpx-hant-fonipa-us	true	IPPH
+cpx-hant-fonipa-x	true	IPPH
+cpx-hant-fonipa1	true	ZHT 
+cpx-hant-fonipax	true	ZHT 
+cpx-hant-h	true	ZHT 
+cpx-hant-hk	true	ZHH 
+cpx-hant-hk-	true	ZHH 
+cpx-hant-hk--	true	ZHH 
+cpx-hant-hk-f	true	ZHH 
+cpx-hant-hk-fo	true	ZHH 
+cpx-hant-hk-fon	true	ZHH 
+cpx-hant-hk-foni	true	ZHH 
+cpx-hant-hk-fonip	true	ZHH 
+cpx-hant-hk-fonipa	true	IPPH
+cpx-hant-hk-fonipa--	true	IPPH
+cpx-hant-hk-fonipa-latn-us	true	IPPH
+cpx-hant-hk-fonipa-us	true	IPPH
+cpx-hant-hk-fonipa-x	true	IPPH
+cpx-hant-hk-fonipa1	true	ZHH 
+cpx-hant-hk-fonipax	true	ZHH 
+cpx-hant-hk-latn-us	true	ZHH 
+cpx-hant-hk-us	true	ZHH 
+cpx-hant-hk-x	true	ZHH 
+cpx-hant-hk1	true	ZHT 
+cpx-hant-hkx	true	ZHT 
+cpx-hant-latn-us	true	ZHT 
+cpx-hant-m	true	ZHT 
+cpx-hant-mo	true	ZHTM,ZHH 
+cpx-hant-mo-	true	ZHTM,ZHH 
+cpx-hant-mo--	true	ZHTM,ZHH 
+cpx-hant-mo-f	true	ZHTM,ZHH 
+cpx-hant-mo-fo	true	ZHTM,ZHH 
+cpx-hant-mo-fon	true	ZHTM,ZHH 
+cpx-hant-mo-foni	true	ZHTM,ZHH 
+cpx-hant-mo-fonip	true	ZHTM,ZHH 
+cpx-hant-mo-fonipa	true	IPPH
+cpx-hant-mo-fonipa--	true	IPPH
+cpx-hant-mo-fonipa-latn-us	true	IPPH
+cpx-hant-mo-fonipa-us	true	IPPH
+cpx-hant-mo-fonipa-x	true	IPPH
+cpx-hant-mo-fonipa1	true	ZHTM,ZHH 
+cpx-hant-mo-fonipax	true	ZHTM,ZHH 
+cpx-hant-mo-latn-us	true	ZHTM,ZHH 
+cpx-hant-mo-us	true	ZHTM,ZHH 
+cpx-hant-mo-x	true	ZHTM,ZHH 
+cpx-hant-mo1	true	ZHT 
+cpx-hant-mox	true	ZHT 
+cpx-hant-us	true	ZHT 
+cpx-hant-x	true	ZHT 
+cpx-hant1	false	
+cpx-hantx	false	
+cpx-x	false	
+cpx-x-	false	
+cpx-x--	false	
+cpx-x-h	false	
+cpx-x-hk	true	ZHH 
+cpx-x-hk--	true	ZHH 
+cpx-x-hk-latn-us	true	ZHH 
+cpx-x-hk-us	true	ZHH 
+cpx-x-hk-x	true	ZHH 
+cpx-x-hk1	false	
+cpx-x-hkx	false	
+cpx-x-latn-us	false	
+cpx-x-m	false	
+cpx-x-mo	true	ZHTM,ZHH 
+cpx-x-mo--	true	ZHTM,ZHH 
+cpx-x-mo-latn-us	true	ZHTM,ZHH 
+cpx-x-mo-us	true	ZHTM,ZHH 
+cpx-x-mo-x	true	ZHTM,ZHH 
+cpx-x-mo1	false	
+cpx-x-mox	false	
+cpx-x-t	false	
+cpx-x-tw	true	ZHT 
+cpx-x-tw--	true	ZHT 
+cpx-x-tw-latn-us	true	ZHT 
+cpx-x-tw-us	true	ZHT 
+cpx-x-tw-x	true	ZHT 
+cpx-x-tw1	false	
+cpx-x-twx	false	
+cpx-x-us	false	
+cpx-x-x	false	
+cpx-x1	false	
+cpx-xx	false	
+cs	false	
+csp	false	
+csp-	false	
+csp--	false	
+csp---	false	
+csp--h	false	
+csp--hk	true	ZHH 
+csp--hk--	true	ZHH 
+csp--hk-latn-us	true	ZHH 
+csp--hk-us	true	ZHH 
+csp--hk-x	true	ZHH 
+csp--hk1	false	
+csp--hkx	false	
+csp--hkx--	false	
+csp--hkx-latn-us	false	
+csp--hkx-us	false	
+csp--hkx-x	false	
+csp--hkx1	false	
+csp--hkxx	false	
+csp--l	false	
+csp--la	false	
+csp--lat	false	
+csp--latn	false	
+csp--latn-	false	
+csp--latn-h	false	
+csp--latn-hk	true	ZHH 
+csp--latn-hk-	true	ZHH 
+csp--latn-hk-x	true	ZHH 
+csp--latn-hk-x--	true	ZHH 
+csp--latn-hk-x-latn-us	true	ZHH 
+csp--latn-hk-x-us	true	ZHH 
+csp--latn-hk-x-x	true	ZHH 
+csp--latn-hk-x1	true	ZHH 
+csp--latn-hk-xx	true	ZHH 
+csp--latn-m	false	
+csp--latn-mo	true	ZHTM,ZHH 
+csp--latn-mo-	true	ZHTM,ZHH 
+csp--latn-mo-x	true	ZHTM,ZHH 
+csp--latn-mo-x--	true	ZHTM,ZHH 
+csp--latn-mo-x-latn-us	true	ZHTM,ZHH 
+csp--latn-mo-x-us	true	ZHTM,ZHH 
+csp--latn-mo-x-x	true	ZHTM,ZHH 
+csp--latn-mo-x1	true	ZHTM,ZHH 
+csp--latn-mo-xx	true	ZHTM,ZHH 
+csp--latn-t	false	
+csp--latn-tw	true	ZHT 
+csp--latn-tw-	true	ZHT 
+csp--latn-tw-x	true	ZHT 
+csp--latn-tw-x--	true	ZHT 
+csp--latn-tw-x-latn-us	true	ZHT 
+csp--latn-tw-x-us	true	ZHT 
+csp--latn-tw-x-x	true	ZHT 
+csp--latn-tw-x1	true	ZHT 
+csp--latn-tw-xx	true	ZHT 
+csp--latn-us	false	
+csp--latn-x	false	
+csp--latn-x-	false	
+csp--latn-x-h	false	
+csp--latn-x-hk	true	ZHH 
+csp--latn-x-hk--	true	ZHH 
+csp--latn-x-hk-latn-us	true	ZHH 
+csp--latn-x-hk-us	true	ZHH 
+csp--latn-x-hk-x	true	ZHH 
+csp--latn-x-hk1	false	
+csp--latn-x-hkx	false	
+csp--latn-x-m	false	
+csp--latn-x-mo	true	ZHTM,ZHH 
+csp--latn-x-mo--	true	ZHTM,ZHH 
+csp--latn-x-mo-latn-us	true	ZHTM,ZHH 
+csp--latn-x-mo-us	true	ZHTM,ZHH 
+csp--latn-x-mo-x	true	ZHTM,ZHH 
+csp--latn-x-mo1	false	
+csp--latn-x-mox	false	
+csp--latn-x-t	false	
+csp--latn-x-tw	true	ZHT 
+csp--latn-x-tw--	true	ZHT 
+csp--latn-x-tw-latn-us	true	ZHT 
+csp--latn-x-tw-us	true	ZHT 
+csp--latn-x-tw-x	true	ZHT 
+csp--latn-x-tw1	false	
+csp--latn-x-twx	false	
+csp--m	false	
+csp--mo	true	ZHTM,ZHH 
+csp--mo--	true	ZHTM,ZHH 
+csp--mo-latn-us	true	ZHTM,ZHH 
+csp--mo-us	true	ZHTM,ZHH 
+csp--mo-x	true	ZHTM,ZHH 
+csp--mo1	false	
+csp--mox	false	
+csp--mox--	false	
+csp--mox-latn-us	false	
+csp--mox-us	false	
+csp--mox-x	false	
+csp--mox1	false	
+csp--moxx	false	
+csp--t	false	
+csp--tw	true	ZHT 
+csp--tw--	true	ZHT 
+csp--tw-latn-us	true	ZHT 
+csp--tw-us	true	ZHT 
+csp--tw-x	true	ZHT 
+csp--tw1	false	
+csp--twx	false	
+csp--twx--	false	
+csp--twx-latn-us	false	
+csp--twx-us	false	
+csp--twx-x	false	
+csp--twx1	false	
+csp--twxx	false	
+csp--us	false	
+csp--x	false	
+csp-1	false	
+csp-h	false	
+csp-ha	false	
+csp-han	false	
+csp-hans	true	ZHS 
+csp-hans-	true	ZHS 
+csp-hans--	true	ZHS 
+csp-hans-f	true	ZHS 
+csp-hans-fo	true	ZHS 
+csp-hans-fon	true	ZHS 
+csp-hans-foni	true	ZHS 
+csp-hans-fonip	true	ZHS 
+csp-hans-fonipa	true	IPPH
+csp-hans-fonipa--	true	IPPH
+csp-hans-fonipa-latn-us	true	IPPH
+csp-hans-fonipa-us	true	IPPH
+csp-hans-fonipa-x	true	IPPH
+csp-hans-fonipa1	true	ZHS 
+csp-hans-fonipax	true	ZHS 
+csp-hans-latn-us	true	ZHS 
+csp-hans-us	true	ZHS 
+csp-hans-x	true	ZHS 
+csp-hans1	false	
+csp-hansx	false	
+csp-hant	true	ZHT 
+csp-hant-	true	ZHT 
+csp-hant--	true	ZHT 
+csp-hant-f	true	ZHT 
+csp-hant-fo	true	ZHT 
+csp-hant-fon	true	ZHT 
+csp-hant-foni	true	ZHT 
+csp-hant-fonip	true	ZHT 
+csp-hant-fonipa	true	IPPH
+csp-hant-fonipa--	true	IPPH
+csp-hant-fonipa-latn-us	true	IPPH
+csp-hant-fonipa-us	true	IPPH
+csp-hant-fonipa-x	true	IPPH
+csp-hant-fonipa1	true	ZHT 
+csp-hant-fonipax	true	ZHT 
+csp-hant-h	true	ZHT 
+csp-hant-hk	true	ZHH 
+csp-hant-hk-	true	ZHH 
+csp-hant-hk--	true	ZHH 
+csp-hant-hk-f	true	ZHH 
+csp-hant-hk-fo	true	ZHH 
+csp-hant-hk-fon	true	ZHH 
+csp-hant-hk-foni	true	ZHH 
+csp-hant-hk-fonip	true	ZHH 
+csp-hant-hk-fonipa	true	IPPH
+csp-hant-hk-fonipa--	true	IPPH
+csp-hant-hk-fonipa-latn-us	true	IPPH
+csp-hant-hk-fonipa-us	true	IPPH
+csp-hant-hk-fonipa-x	true	IPPH
+csp-hant-hk-fonipa1	true	ZHH 
+csp-hant-hk-fonipax	true	ZHH 
+csp-hant-hk-latn-us	true	ZHH 
+csp-hant-hk-us	true	ZHH 
+csp-hant-hk-x	true	ZHH 
+csp-hant-hk1	true	ZHT 
+csp-hant-hkx	true	ZHT 
+csp-hant-latn-us	true	ZHT 
+csp-hant-m	true	ZHT 
+csp-hant-mo	true	ZHTM,ZHH 
+csp-hant-mo-	true	ZHTM,ZHH 
+csp-hant-mo--	true	ZHTM,ZHH 
+csp-hant-mo-f	true	ZHTM,ZHH 
+csp-hant-mo-fo	true	ZHTM,ZHH 
+csp-hant-mo-fon	true	ZHTM,ZHH 
+csp-hant-mo-foni	true	ZHTM,ZHH 
+csp-hant-mo-fonip	true	ZHTM,ZHH 
+csp-hant-mo-fonipa	true	IPPH
+csp-hant-mo-fonipa--	true	IPPH
+csp-hant-mo-fonipa-latn-us	true	IPPH
+csp-hant-mo-fonipa-us	true	IPPH
+csp-hant-mo-fonipa-x	true	IPPH
+csp-hant-mo-fonipa1	true	ZHTM,ZHH 
+csp-hant-mo-fonipax	true	ZHTM,ZHH 
+csp-hant-mo-latn-us	true	ZHTM,ZHH 
+csp-hant-mo-us	true	ZHTM,ZHH 
+csp-hant-mo-x	true	ZHTM,ZHH 
+csp-hant-mo1	true	ZHT 
+csp-hant-mox	true	ZHT 
+csp-hant-us	true	ZHT 
+csp-hant-x	true	ZHT 
+csp-hant1	false	
+csp-hantx	false	
+csp-x	false	
+csp-x-	false	
+csp-x--	false	
+csp-x-h	false	
+csp-x-hk	true	ZHH 
+csp-x-hk--	true	ZHH 
+csp-x-hk-latn-us	true	ZHH 
+csp-x-hk-us	true	ZHH 
+csp-x-hk-x	true	ZHH 
+csp-x-hk1	false	
+csp-x-hkx	false	
+csp-x-latn-us	false	
+csp-x-m	false	
+csp-x-mo	true	ZHTM,ZHH 
+csp-x-mo--	true	ZHTM,ZHH 
+csp-x-mo-latn-us	true	ZHTM,ZHH 
+csp-x-mo-us	true	ZHTM,ZHH 
+csp-x-mo-x	true	ZHTM,ZHH 
+csp-x-mo1	false	
+csp-x-mox	false	
+csp-x-t	false	
+csp-x-tw	true	ZHT 
+csp-x-tw--	true	ZHT 
+csp-x-tw-latn-us	true	ZHT 
+csp-x-tw-us	true	ZHT 
+csp-x-tw-x	true	ZHT 
+csp-x-tw1	false	
+csp-x-twx	false	
+csp-x-us	false	
+csp-x-x	false	
+csp-x1	false	
+csp-xx	false	
+cz	false	
+czh	false	
+czh-	false	
+czh--	false	
+czh---	false	
+czh--h	false	
+czh--hk	true	ZHH 
+czh--hk--	true	ZHH 
+czh--hk-latn-us	true	ZHH 
+czh--hk-us	true	ZHH 
+czh--hk-x	true	ZHH 
+czh--hk1	false	
+czh--hkx	false	
+czh--hkx--	false	
+czh--hkx-latn-us	false	
+czh--hkx-us	false	
+czh--hkx-x	false	
+czh--hkx1	false	
+czh--hkxx	false	
+czh--l	false	
+czh--la	false	
+czh--lat	false	
+czh--latn	false	
+czh--latn-	false	
+czh--latn-h	false	
+czh--latn-hk	true	ZHH 
+czh--latn-hk-	true	ZHH 
+czh--latn-hk-x	true	ZHH 
+czh--latn-hk-x--	true	ZHH 
+czh--latn-hk-x-latn-us	true	ZHH 
+czh--latn-hk-x-us	true	ZHH 
+czh--latn-hk-x-x	true	ZHH 
+czh--latn-hk-x1	true	ZHH 
+czh--latn-hk-xx	true	ZHH 
+czh--latn-m	false	
+czh--latn-mo	true	ZHTM,ZHH 
+czh--latn-mo-	true	ZHTM,ZHH 
+czh--latn-mo-x	true	ZHTM,ZHH 
+czh--latn-mo-x--	true	ZHTM,ZHH 
+czh--latn-mo-x-latn-us	true	ZHTM,ZHH 
+czh--latn-mo-x-us	true	ZHTM,ZHH 
+czh--latn-mo-x-x	true	ZHTM,ZHH 
+czh--latn-mo-x1	true	ZHTM,ZHH 
+czh--latn-mo-xx	true	ZHTM,ZHH 
+czh--latn-t	false	
+czh--latn-tw	true	ZHT 
+czh--latn-tw-	true	ZHT 
+czh--latn-tw-x	true	ZHT 
+czh--latn-tw-x--	true	ZHT 
+czh--latn-tw-x-latn-us	true	ZHT 
+czh--latn-tw-x-us	true	ZHT 
+czh--latn-tw-x-x	true	ZHT 
+czh--latn-tw-x1	true	ZHT 
+czh--latn-tw-xx	true	ZHT 
+czh--latn-us	false	
+czh--latn-x	false	
+czh--latn-x-	false	
+czh--latn-x-h	false	
+czh--latn-x-hk	true	ZHH 
+czh--latn-x-hk--	true	ZHH 
+czh--latn-x-hk-latn-us	true	ZHH 
+czh--latn-x-hk-us	true	ZHH 
+czh--latn-x-hk-x	true	ZHH 
+czh--latn-x-hk1	false	
+czh--latn-x-hkx	false	
+czh--latn-x-m	false	
+czh--latn-x-mo	true	ZHTM,ZHH 
+czh--latn-x-mo--	true	ZHTM,ZHH 
+czh--latn-x-mo-latn-us	true	ZHTM,ZHH 
+czh--latn-x-mo-us	true	ZHTM,ZHH 
+czh--latn-x-mo-x	true	ZHTM,ZHH 
+czh--latn-x-mo1	false	
+czh--latn-x-mox	false	
+czh--latn-x-t	false	
+czh--latn-x-tw	true	ZHT 
+czh--latn-x-tw--	true	ZHT 
+czh--latn-x-tw-latn-us	true	ZHT 
+czh--latn-x-tw-us	true	ZHT 
+czh--latn-x-tw-x	true	ZHT 
+czh--latn-x-tw1	false	
+czh--latn-x-twx	false	
+czh--m	false	
+czh--mo	true	ZHTM,ZHH 
+czh--mo--	true	ZHTM,ZHH 
+czh--mo-latn-us	true	ZHTM,ZHH 
+czh--mo-us	true	ZHTM,ZHH 
+czh--mo-x	true	ZHTM,ZHH 
+czh--mo1	false	
+czh--mox	false	
+czh--mox--	false	
+czh--mox-latn-us	false	
+czh--mox-us	false	
+czh--mox-x	false	
+czh--mox1	false	
+czh--moxx	false	
+czh--t	false	
+czh--tw	true	ZHT 
+czh--tw--	true	ZHT 
+czh--tw-latn-us	true	ZHT 
+czh--tw-us	true	ZHT 
+czh--tw-x	true	ZHT 
+czh--tw1	false	
+czh--twx	false	
+czh--twx--	false	
+czh--twx-latn-us	false	
+czh--twx-us	false	
+czh--twx-x	false	
+czh--twx1	false	
+czh--twxx	false	
+czh--us	false	
+czh--x	false	
+czh-1	false	
+czh-h	false	
+czh-ha	false	
+czh-han	false	
+czh-hans	true	ZHS 
+czh-hans-	true	ZHS 
+czh-hans--	true	ZHS 
+czh-hans-f	true	ZHS 
+czh-hans-fo	true	ZHS 
+czh-hans-fon	true	ZHS 
+czh-hans-foni	true	ZHS 
+czh-hans-fonip	true	ZHS 
+czh-hans-fonipa	true	IPPH
+czh-hans-fonipa--	true	IPPH
+czh-hans-fonipa-latn-us	true	IPPH
+czh-hans-fonipa-us	true	IPPH
+czh-hans-fonipa-x	true	IPPH
+czh-hans-fonipa1	true	ZHS 
+czh-hans-fonipax	true	ZHS 
+czh-hans-latn-us	true	ZHS 
+czh-hans-us	true	ZHS 
+czh-hans-x	true	ZHS 
+czh-hans1	false	
+czh-hansx	false	
+czh-hant	true	ZHT 
+czh-hant-	true	ZHT 
+czh-hant--	true	ZHT 
+czh-hant-f	true	ZHT 
+czh-hant-fo	true	ZHT 
+czh-hant-fon	true	ZHT 
+czh-hant-foni	true	ZHT 
+czh-hant-fonip	true	ZHT 
+czh-hant-fonipa	true	IPPH
+czh-hant-fonipa--	true	IPPH
+czh-hant-fonipa-latn-us	true	IPPH
+czh-hant-fonipa-us	true	IPPH
+czh-hant-fonipa-x	true	IPPH
+czh-hant-fonipa1	true	ZHT 
+czh-hant-fonipax	true	ZHT 
+czh-hant-h	true	ZHT 
+czh-hant-hk	true	ZHH 
+czh-hant-hk-	true	ZHH 
+czh-hant-hk--	true	ZHH 
+czh-hant-hk-f	true	ZHH 
+czh-hant-hk-fo	true	ZHH 
+czh-hant-hk-fon	true	ZHH 
+czh-hant-hk-foni	true	ZHH 
+czh-hant-hk-fonip	true	ZHH 
+czh-hant-hk-fonipa	true	IPPH
+czh-hant-hk-fonipa--	true	IPPH
+czh-hant-hk-fonipa-latn-us	true	IPPH
+czh-hant-hk-fonipa-us	true	IPPH
+czh-hant-hk-fonipa-x	true	IPPH
+czh-hant-hk-fonipa1	true	ZHH 
+czh-hant-hk-fonipax	true	ZHH 
+czh-hant-hk-latn-us	true	ZHH 
+czh-hant-hk-us	true	ZHH 
+czh-hant-hk-x	true	ZHH 
+czh-hant-hk1	true	ZHT 
+czh-hant-hkx	true	ZHT 
+czh-hant-latn-us	true	ZHT 
+czh-hant-m	true	ZHT 
+czh-hant-mo	true	ZHTM,ZHH 
+czh-hant-mo-	true	ZHTM,ZHH 
+czh-hant-mo--	true	ZHTM,ZHH 
+czh-hant-mo-f	true	ZHTM,ZHH 
+czh-hant-mo-fo	true	ZHTM,ZHH 
+czh-hant-mo-fon	true	ZHTM,ZHH 
+czh-hant-mo-foni	true	ZHTM,ZHH 
+czh-hant-mo-fonip	true	ZHTM,ZHH 
+czh-hant-mo-fonipa	true	IPPH
+czh-hant-mo-fonipa--	true	IPPH
+czh-hant-mo-fonipa-latn-us	true	IPPH
+czh-hant-mo-fonipa-us	true	IPPH
+czh-hant-mo-fonipa-x	true	IPPH
+czh-hant-mo-fonipa1	true	ZHTM,ZHH 
+czh-hant-mo-fonipax	true	ZHTM,ZHH 
+czh-hant-mo-latn-us	true	ZHTM,ZHH 
+czh-hant-mo-us	true	ZHTM,ZHH 
+czh-hant-mo-x	true	ZHTM,ZHH 
+czh-hant-mo1	true	ZHT 
+czh-hant-mox	true	ZHT 
+czh-hant-us	true	ZHT 
+czh-hant-x	true	ZHT 
+czh-hant1	false	
+czh-hantx	false	
+czh-x	false	
+czh-x-	false	
+czh-x--	false	
+czh-x-h	false	
+czh-x-hk	true	ZHH 
+czh-x-hk--	true	ZHH 
+czh-x-hk-latn-us	true	ZHH 
+czh-x-hk-us	true	ZHH 
+czh-x-hk-x	true	ZHH 
+czh-x-hk1	false	
+czh-x-hkx	false	
+czh-x-latn-us	false	
+czh-x-m	false	
+czh-x-mo	true	ZHTM,ZHH 
+czh-x-mo--	true	ZHTM,ZHH 
+czh-x-mo-latn-us	true	ZHTM,ZHH 
+czh-x-mo-us	true	ZHTM,ZHH 
+czh-x-mo-x	true	ZHTM,ZHH 
+czh-x-mo1	false	
+czh-x-mox	false	
+czh-x-t	false	
+czh-x-tw	true	ZHT 
+czh-x-tw--	true	ZHT 
+czh-x-tw-latn-us	true	ZHT 
+czh-x-tw-us	true	ZHT 
+czh-x-tw-x	true	ZHT 
+czh-x-tw1	false	
+czh-x-twx	false	
+czh-x-us	false	
+czh-x-x	false	
+czh-x1	false	
+czh-xx	false	
+czo	false	
+czo-	false	
+czo--	false	
+czo---	false	
+czo--h	false	
+czo--hk	true	ZHH 
+czo--hk--	true	ZHH 
+czo--hk-latn-us	true	ZHH 
+czo--hk-us	true	ZHH 
+czo--hk-x	true	ZHH 
+czo--hk1	false	
+czo--hkx	false	
+czo--hkx--	false	
+czo--hkx-latn-us	false	
+czo--hkx-us	false	
+czo--hkx-x	false	
+czo--hkx1	false	
+czo--hkxx	false	
+czo--l	false	
+czo--la	false	
+czo--lat	false	
+czo--latn	false	
+czo--latn-	false	
+czo--latn-h	false	
+czo--latn-hk	true	ZHH 
+czo--latn-hk-	true	ZHH 
+czo--latn-hk-x	true	ZHH 
+czo--latn-hk-x--	true	ZHH 
+czo--latn-hk-x-latn-us	true	ZHH 
+czo--latn-hk-x-us	true	ZHH 
+czo--latn-hk-x-x	true	ZHH 
+czo--latn-hk-x1	true	ZHH 
+czo--latn-hk-xx	true	ZHH 
+czo--latn-m	false	
+czo--latn-mo	true	ZHTM,ZHH 
+czo--latn-mo-	true	ZHTM,ZHH 
+czo--latn-mo-x	true	ZHTM,ZHH 
+czo--latn-mo-x--	true	ZHTM,ZHH 
+czo--latn-mo-x-latn-us	true	ZHTM,ZHH 
+czo--latn-mo-x-us	true	ZHTM,ZHH 
+czo--latn-mo-x-x	true	ZHTM,ZHH 
+czo--latn-mo-x1	true	ZHTM,ZHH 
+czo--latn-mo-xx	true	ZHTM,ZHH 
+czo--latn-t	false	
+czo--latn-tw	true	ZHT 
+czo--latn-tw-	true	ZHT 
+czo--latn-tw-x	true	ZHT 
+czo--latn-tw-x--	true	ZHT 
+czo--latn-tw-x-latn-us	true	ZHT 
+czo--latn-tw-x-us	true	ZHT 
+czo--latn-tw-x-x	true	ZHT 
+czo--latn-tw-x1	true	ZHT 
+czo--latn-tw-xx	true	ZHT 
+czo--latn-us	false	
+czo--latn-x	false	
+czo--latn-x-	false	
+czo--latn-x-h	false	
+czo--latn-x-hk	true	ZHH 
+czo--latn-x-hk--	true	ZHH 
+czo--latn-x-hk-latn-us	true	ZHH 
+czo--latn-x-hk-us	true	ZHH 
+czo--latn-x-hk-x	true	ZHH 
+czo--latn-x-hk1	false	
+czo--latn-x-hkx	false	
+czo--latn-x-m	false	
+czo--latn-x-mo	true	ZHTM,ZHH 
+czo--latn-x-mo--	true	ZHTM,ZHH 
+czo--latn-x-mo-latn-us	true	ZHTM,ZHH 
+czo--latn-x-mo-us	true	ZHTM,ZHH 
+czo--latn-x-mo-x	true	ZHTM,ZHH 
+czo--latn-x-mo1	false	
+czo--latn-x-mox	false	
+czo--latn-x-t	false	
+czo--latn-x-tw	true	ZHT 
+czo--latn-x-tw--	true	ZHT 
+czo--latn-x-tw-latn-us	true	ZHT 
+czo--latn-x-tw-us	true	ZHT 
+czo--latn-x-tw-x	true	ZHT 
+czo--latn-x-tw1	false	
+czo--latn-x-twx	false	
+czo--m	false	
+czo--mo	true	ZHTM,ZHH 
+czo--mo--	true	ZHTM,ZHH 
+czo--mo-latn-us	true	ZHTM,ZHH 
+czo--mo-us	true	ZHTM,ZHH 
+czo--mo-x	true	ZHTM,ZHH 
+czo--mo1	false	
+czo--mox	false	
+czo--mox--	false	
+czo--mox-latn-us	false	
+czo--mox-us	false	
+czo--mox-x	false	
+czo--mox1	false	
+czo--moxx	false	
+czo--t	false	
+czo--tw	true	ZHT 
+czo--tw--	true	ZHT 
+czo--tw-latn-us	true	ZHT 
+czo--tw-us	true	ZHT 
+czo--tw-x	true	ZHT 
+czo--tw1	false	
+czo--twx	false	
+czo--twx--	false	
+czo--twx-latn-us	false	
+czo--twx-us	false	
+czo--twx-x	false	
+czo--twx1	false	
+czo--twxx	false	
+czo--us	false	
+czo--x	false	
+czo-1	false	
+czo-h	false	
+czo-ha	false	
+czo-han	false	
+czo-hans	true	ZHS 
+czo-hans-	true	ZHS 
+czo-hans--	true	ZHS 
+czo-hans-f	true	ZHS 
+czo-hans-fo	true	ZHS 
+czo-hans-fon	true	ZHS 
+czo-hans-foni	true	ZHS 
+czo-hans-fonip	true	ZHS 
+czo-hans-fonipa	true	IPPH
+czo-hans-fonipa--	true	IPPH
+czo-hans-fonipa-latn-us	true	IPPH
+czo-hans-fonipa-us	true	IPPH
+czo-hans-fonipa-x	true	IPPH
+czo-hans-fonipa1	true	ZHS 
+czo-hans-fonipax	true	ZHS 
+czo-hans-latn-us	true	ZHS 
+czo-hans-us	true	ZHS 
+czo-hans-x	true	ZHS 
+czo-hans1	false	
+czo-hansx	false	
+czo-hant	true	ZHT 
+czo-hant-	true	ZHT 
+czo-hant--	true	ZHT 
+czo-hant-f	true	ZHT 
+czo-hant-fo	true	ZHT 
+czo-hant-fon	true	ZHT 
+czo-hant-foni	true	ZHT 
+czo-hant-fonip	true	ZHT 
+czo-hant-fonipa	true	IPPH
+czo-hant-fonipa--	true	IPPH
+czo-hant-fonipa-latn-us	true	IPPH
+czo-hant-fonipa-us	true	IPPH
+czo-hant-fonipa-x	true	IPPH
+czo-hant-fonipa1	true	ZHT 
+czo-hant-fonipax	true	ZHT 
+czo-hant-h	true	ZHT 
+czo-hant-hk	true	ZHH 
+czo-hant-hk-	true	ZHH 
+czo-hant-hk--	true	ZHH 
+czo-hant-hk-f	true	ZHH 
+czo-hant-hk-fo	true	ZHH 
+czo-hant-hk-fon	true	ZHH 
+czo-hant-hk-foni	true	ZHH 
+czo-hant-hk-fonip	true	ZHH 
+czo-hant-hk-fonipa	true	IPPH
+czo-hant-hk-fonipa--	true	IPPH
+czo-hant-hk-fonipa-latn-us	true	IPPH
+czo-hant-hk-fonipa-us	true	IPPH
+czo-hant-hk-fonipa-x	true	IPPH
+czo-hant-hk-fonipa1	true	ZHH 
+czo-hant-hk-fonipax	true	ZHH 
+czo-hant-hk-latn-us	true	ZHH 
+czo-hant-hk-us	true	ZHH 
+czo-hant-hk-x	true	ZHH 
+czo-hant-hk1	true	ZHT 
+czo-hant-hkx	true	ZHT 
+czo-hant-latn-us	true	ZHT 
+czo-hant-m	true	ZHT 
+czo-hant-mo	true	ZHTM,ZHH 
+czo-hant-mo-	true	ZHTM,ZHH 
+czo-hant-mo--	true	ZHTM,ZHH 
+czo-hant-mo-f	true	ZHTM,ZHH 
+czo-hant-mo-fo	true	ZHTM,ZHH 
+czo-hant-mo-fon	true	ZHTM,ZHH 
+czo-hant-mo-foni	true	ZHTM,ZHH 
+czo-hant-mo-fonip	true	ZHTM,ZHH 
+czo-hant-mo-fonipa	true	IPPH
+czo-hant-mo-fonipa--	true	IPPH
+czo-hant-mo-fonipa-latn-us	true	IPPH
+czo-hant-mo-fonipa-us	true	IPPH
+czo-hant-mo-fonipa-x	true	IPPH
+czo-hant-mo-fonipa1	true	ZHTM,ZHH 
+czo-hant-mo-fonipax	true	ZHTM,ZHH 
+czo-hant-mo-latn-us	true	ZHTM,ZHH 
+czo-hant-mo-us	true	ZHTM,ZHH 
+czo-hant-mo-x	true	ZHTM,ZHH 
+czo-hant-mo1	true	ZHT 
+czo-hant-mox	true	ZHT 
+czo-hant-us	true	ZHT 
+czo-hant-x	true	ZHT 
+czo-hant1	false	
+czo-hantx	false	
+czo-x	false	
+czo-x-	false	
+czo-x--	false	
+czo-x-h	false	
+czo-x-hk	true	ZHH 
+czo-x-hk--	true	ZHH 
+czo-x-hk-latn-us	true	ZHH 
+czo-x-hk-us	true	ZHH 
+czo-x-hk-x	true	ZHH 
+czo-x-hk1	false	
+czo-x-hkx	false	
+czo-x-latn-us	false	
+czo-x-m	false	
+czo-x-mo	true	ZHTM,ZHH 
+czo-x-mo--	true	ZHTM,ZHH 
+czo-x-mo-latn-us	true	ZHTM,ZHH 
+czo-x-mo-us	true	ZHTM,ZHH 
+czo-x-mo-x	true	ZHTM,ZHH 
+czo-x-mo1	false	
+czo-x-mox	false	
+czo-x-t	false	
+czo-x-tw	true	ZHT 
+czo-x-tw--	true	ZHT 
+czo-x-tw-latn-us	true	ZHT 
+czo-x-tw-us	true	ZHT 
+czo-x-tw-x	true	ZHT 
+czo-x-tw1	false	
+czo-x-twx	false	
+czo-x-us	false	
+czo-x-x	false	
+czo-x1	false	
+czo-xx	false	
+e	false	
+en	false	
+en-	false	
+en--	false	
+en-_	false	
+en-_t	false	
+en-_tw	false	
+en-_tw--	false	
+en-_tw-latn-us	false	
+en-_tw-us	false	
+en-_tw-x	false	
+en-_tw1	false	
+en-_twx	false	
+en-a	false	
+en-ar	false	
+en-are	false	
+en-arev	false	
+en-arevm	false	
+en-arevmd	false	
+en-arevmda	true	HYE 
+en-arevmda-	true	HYE 
+en-arevmda--	true	HYE 
+en-arevmda-latn-us	true	HYE 
+en-arevmda-us	true	HYE 
+en-arevmda-x	true	HYE 
+en-arevmda-x--	true	HYE 
+en-arevmda-x-latn-us	true	HYE 
+en-arevmda-x-us	true	HYE 
+en-arevmda-x-x	true	HYE 
+en-arevmda-x1	true	HYE 
+en-arevmda-xx	true	HYE 
+en-arevmda1	false	
+en-arevmdax	false	
+en-f	false	
+en-fo	false	
+en-fon	false	
+en-foni	false	
+en-fonip	false	
+en-fonipa	true	IPPH
+en-fonipa-	true	IPPH
+en-fonipa--	true	IPPH
+en-fonipa-latn-us	true	IPPH
+en-fonipa-u	true	IPPH
+en-fonipa-us	true	IPPH
+en-fonipa-us--	true	IPPH
+en-fonipa-us-latn-us	true	IPPH
+en-fonipa-us-us	true	IPPH
+en-fonipa-us-x	true	IPPH
+en-fonipa-us1	true	IPPH
+en-fonipa-usx	true	IPPH
+en-fonipa-x	true	IPPH
+en-fonipa-x--	true	IPPH
+en-fonipa-x-latn-us	true	IPPH
+en-fonipa-x-us	true	IPPH
+en-fonipa-x-x	true	IPPH
+en-fonipa-x1	true	IPPH
+en-fonipa-xx	true	IPPH
+en-fonipa1	false	
+en-fonipax	false	
+en-fonn	false	
+en-fonna	false	
+en-fonnap	false	
+en-fonnapa	true	APPH
+en-fonnapa-	true	APPH
+en-fonnapa--	true	APPH
+en-fonnapa-latn-us	true	APPH
+en-fonnapa-us	true	APPH
+en-fonnapa-x	true	APPH
+en-fonnapa-x--	true	APPH
+en-fonnapa-x-latn-us	true	APPH
+en-fonnapa-x-us	true	APPH
+en-fonnapa-x-x	true	APPH
+en-fonnapa-x1	true	APPH
+en-fonnapa-xx	true	APPH
+en-fonnapa1	false	
+en-fonnapax	false	
+en-fonu	false	
+en-fonup	false	
+en-fonupa	true	UPPH
+en-fonupa-	true	UPPH
+en-fonupa--	true	UPPH
+en-fonupa-latn-us	true	UPPH
+en-fonupa-us	true	UPPH
+en-fonupa-x	true	UPPH
+en-fonupa-x--	true	UPPH
+en-fonupa-x-latn-us	true	UPPH
+en-fonupa-x-us	true	UPPH
+en-fonupa-x-x	true	UPPH
+en-fonupa-x1	true	UPPH
+en-fonupa-xx	true	UPPH
+en-fonupa1	false	
+en-fonupax	false	
+en-g	false	
+en-ge	false	
+en-geo	false	
+en-geok	true	KGE 
+en-geok-	true	KGE 
+en-geok--	true	KGE 
+en-geok-latn-us	true	KGE 
+en-geok-us	true	KGE 
+en-geok-x	true	KGE 
+en-geok-x--	true	KGE 
+en-geok-x-latn-us	true	KGE 
+en-geok-x-us	true	KGE 
+en-geok-x-x	true	KGE 
+en-geok-x1	true	KGE 
+en-geok-xx	true	KGE 
+en-geok1	false	
+en-geokx	false	
+en-l	false	
+en-la	false	
+en-lat	false	
+en-latn	false	
+en-latn-	false	
+en-latn-a	false	
+en-latn-ar	false	
+en-latn-are	false	
+en-latn-arev	false	
+en-latn-arevm	false	
+en-latn-arevmd	false	
+en-latn-arevmda	true	HYE 
+en-latn-arevmda--	true	HYE 
+en-latn-arevmda-latn-us	true	HYE 
+en-latn-arevmda-us	true	HYE 
+en-latn-arevmda-x	true	HYE 
+en-latn-arevmda1	false	
+en-latn-arevmdax	false	
+en-latn-f	false	
+en-latn-fo	false	
+en-latn-fon	false	
+en-latn-foni	false	
+en-latn-fonip	false	
+en-latn-fonipa	true	IPPH
+en-latn-fonipa--	true	IPPH
+en-latn-fonipa-latn-us	true	IPPH
+en-latn-fonipa-us	true	IPPH
+en-latn-fonipa-x	true	IPPH
+en-latn-fonipa1	false	
+en-latn-fonipax	false	
+en-latn-fonn	false	
+en-latn-fonna	false	
+en-latn-fonnap	false	
+en-latn-fonnapa	true	APPH
+en-latn-fonnapa--	true	APPH
+en-latn-fonnapa-latn-us	true	APPH
+en-latn-fonnapa-us	true	APPH
+en-latn-fonnapa-x	true	APPH
+en-latn-fonnapa1	false	
+en-latn-fonnapax	false	
+en-latn-fonu	false	
+en-latn-fonup	false	
+en-latn-fonupa	true	UPPH
+en-latn-fonupa--	true	UPPH
+en-latn-fonupa-latn-us	true	UPPH
+en-latn-fonupa-us	true	UPPH
+en-latn-fonupa-x	true	UPPH
+en-latn-fonupa1	false	
+en-latn-fonupax	false	
+en-latn-g	false	
+en-latn-ge	false	
+en-latn-geo	false	
+en-latn-geok	true	KGE 
+en-latn-geok--	true	KGE 
+en-latn-geok-latn-us	true	KGE 
+en-latn-geok-us	true	KGE 
+en-latn-geok-x	true	KGE 
+en-latn-geok1	false	
+en-latn-geokx	false	
+en-latn-p	false	
+en-latn-po	false	
+en-latn-pol	false	
+en-latn-poly	false	
+en-latn-polyt	false	
+en-latn-polyto	false	
+en-latn-polyton	true	PGR 
+en-latn-polyton--	true	PGR 
+en-latn-polyton-latn-us	true	PGR 
+en-latn-polyton-us	true	PGR 
+en-latn-polyton-x	true	PGR 
+en-latn-polyton1	false	
+en-latn-polytonx	false	
+en-latn-pr	false	
+en-latn-pro	false	
+en-latn-prov	false	
+en-latn-prove	false	
+en-latn-proven	false	
+en-latn-provenc	true	PRO 
+en-latn-provenc--	true	PRO 
+en-latn-provenc-latn-us	true	PRO 
+en-latn-provenc-us	true	PRO 
+en-latn-provenc-x	true	PRO 
+en-latn-provenc1	false	
+en-latn-provencx	false	
+en-latn-s	false	
+en-latn-sy	false	
+en-latn-syr	false	
+en-latn-syre	true	SYRE
+en-latn-syre--	true	SYRE
+en-latn-syre-latn-us	true	SYRE
+en-latn-syre-us	true	SYRE
+en-latn-syre-x	true	SYRE
+en-latn-syre1	false	
+en-latn-syrex	false	
+en-latn-syrj	true	SYRJ
+en-latn-syrj--	true	SYRJ
+en-latn-syrj-latn-us	true	SYRJ
+en-latn-syrj-us	true	SYRJ
+en-latn-syrj-x	true	SYRJ
+en-latn-syrj1	false	
+en-latn-syrjx	false	
+en-latn-syrn	true	SYRN
+en-latn-syrn--	true	SYRN
+en-latn-syrn-latn-us	true	SYRN
+en-latn-syrn-us	true	SYRN
+en-latn-syrn-x	true	SYRN
+en-latn-syrn1	false	
+en-latn-syrnx	false	
+en-latn-us	false	
+en-p	false	
+en-po	false	
+en-pol	false	
+en-poly	false	
+en-polyt	false	
+en-polyto	false	
+en-polyton	true	PGR 
+en-polyton-	true	PGR 
+en-polyton--	true	PGR 
+en-polyton-latn-us	true	PGR 
+en-polyton-us	true	PGR 
+en-polyton-x	true	PGR 
+en-polyton-x--	true	PGR 
+en-polyton-x-latn-us	true	PGR 
+en-polyton-x-us	true	PGR 
+en-polyton-x-x	true	PGR 
+en-polyton-x1	true	PGR 
+en-polyton-xx	true	PGR 
+en-polyton1	false	
+en-polytonx	false	
+en-pr	false	
+en-pro	false	
+en-prov	false	
+en-prove	false	
+en-proven	false	
+en-provenc	true	PRO 
+en-provenc-	true	PRO 
+en-provenc--	true	PRO 
+en-provenc-latn-us	true	PRO 
+en-provenc-us	true	PRO 
+en-provenc-x	true	PRO 
+en-provenc-x--	true	PRO 
+en-provenc-x-latn-us	true	PRO 
+en-provenc-x-us	true	PRO 
+en-provenc-x-x	true	PRO 
+en-provenc-x1	true	PRO 
+en-provenc-xx	true	PRO 
+en-provenc1	false	
+en-provencx	false	
+en-s	false	
+en-sy	false	
+en-syr	false	
+en-syre	true	SYRE
+en-syre-	true	SYRE
+en-syre--	true	SYRE
+en-syre-latn-us	true	SYRE
+en-syre-us	true	SYRE
+en-syre-x	true	SYRE
+en-syre-x--	true	SYRE
+en-syre-x-latn-us	true	SYRE
+en-syre-x-us	true	SYRE
+en-syre-x-x	true	SYRE
+en-syre-x1	true	SYRE
+en-syre-xx	true	SYRE
+en-syre1	false	
+en-syrex	false	
+en-syrj	true	SYRJ
+en-syrj-	true	SYRJ
+en-syrj--	true	SYRJ
+en-syrj-latn-us	true	SYRJ
+en-syrj-us	true	SYRJ
+en-syrj-x	true	SYRJ
+en-syrj-x--	true	SYRJ
+en-syrj-x-latn-us	true	SYRJ
+en-syrj-x-us	true	SYRJ
+en-syrj-x-x	true	SYRJ
+en-syrj-x1	true	SYRJ
+en-syrj-xx	true	SYRJ
+en-syrj1	false	
+en-syrjx	false	
+en-syrn	true	SYRN
+en-syrn-	true	SYRN
+en-syrn--	true	SYRN
+en-syrn-latn-us	true	SYRN
+en-syrn-us	true	SYRN
+en-syrn-x	true	SYRN
+en-syrn-x--	true	SYRN
+en-syrn-x-latn-us	true	SYRN
+en-syrn-x-us	true	SYRN
+en-syrn-x-x	true	SYRN
+en-syrn-x1	true	SYRN
+en-syrn-xx	true	SYRN
+en-syrn1	false	
+en-syrnx	false	
+en-u	false	
+en-us	false	
+en-us--	false	
+en-us-latn-us	false	
+en-us-us	false	
+en-us-x	false	
+en-us1	false	
+en-usx	false	
+en-x	false	
+en1	false	
+enx	false	
+f	false	
+fo	false	
+fon	false	
+foni	false	
+fonip	false	
+fonipa	false	
+fonipa--	false	
+fonipa-latn-us	false	
+fonipa-us	false	
+fonipa-x	false	
+fonipa1	false	
+fonipax	false	
+fonn	false	
+fonna	false	
+fonnap	false	
+fonnapa	false	
+fonnapa--	false	
+fonnapa-latn-us	false	
+fonnapa-us	false	
+fonnapa-x	false	
+fonnapa1	false	
+fonnapax	false	
+fonu	false	
+fonup	false	
+fonupa	false	
+fonupa--	false	
+fonupa-latn-us	false	
+fonupa-us	false	
+fonupa-x	false	
+fonupa1	false	
+fonupax	false	
+g	false	
+ga	false	
+ga-	false	
+ga-l	false	
+ga-la	false	
+ga-lat	false	
+ga-latg	true	IRT 
+ga-latg-	true	IRT 
+ga-latg--	true	IRT 
+ga-latg-f	true	IRT 
+ga-latg-fo	true	IRT 
+ga-latg-fon	true	IRT 
+ga-latg-foni	true	IRT 
+ga-latg-fonip	true	IRT 
+ga-latg-fonipa	true	IPPH
+ga-latg-fonipa--	true	IPPH
+ga-latg-fonipa-latn-us	true	IPPH
+ga-latg-fonipa-us	true	IPPH
+ga-latg-fonipa-x	true	IPPH
+ga-latg-fonipa1	true	IRT 
+ga-latg-fonipax	true	IRT 
+ga-latg-latn-us	true	IRT 
+ga-latg-us	true	IRT 
+ga-latg-x	true	IRT 
+ga-latg1	false	
+ga-latgx	false	
+gan	false	
+gan-	false	
+gan--	false	
+gan---	false	
+gan--h	false	
+gan--hk	true	ZHH 
+gan--hk--	true	ZHH 
+gan--hk-latn-us	true	ZHH 
+gan--hk-us	true	ZHH 
+gan--hk-x	true	ZHH 
+gan--hk1	false	
+gan--hkx	false	
+gan--hkx--	false	
+gan--hkx-latn-us	false	
+gan--hkx-us	false	
+gan--hkx-x	false	
+gan--hkx1	false	
+gan--hkxx	false	
+gan--l	false	
+gan--la	false	
+gan--lat	false	
+gan--latn	false	
+gan--latn-	false	
+gan--latn-h	false	
+gan--latn-hk	true	ZHH 
+gan--latn-hk-	true	ZHH 
+gan--latn-hk-x	true	ZHH 
+gan--latn-hk-x--	true	ZHH 
+gan--latn-hk-x-latn-us	true	ZHH 
+gan--latn-hk-x-us	true	ZHH 
+gan--latn-hk-x-x	true	ZHH 
+gan--latn-hk-x1	true	ZHH 
+gan--latn-hk-xx	true	ZHH 
+gan--latn-m	false	
+gan--latn-mo	true	ZHTM,ZHH 
+gan--latn-mo-	true	ZHTM,ZHH 
+gan--latn-mo-x	true	ZHTM,ZHH 
+gan--latn-mo-x--	true	ZHTM,ZHH 
+gan--latn-mo-x-latn-us	true	ZHTM,ZHH 
+gan--latn-mo-x-us	true	ZHTM,ZHH 
+gan--latn-mo-x-x	true	ZHTM,ZHH 
+gan--latn-mo-x1	true	ZHTM,ZHH 
+gan--latn-mo-xx	true	ZHTM,ZHH 
+gan--latn-t	false	
+gan--latn-tw	true	ZHT 
+gan--latn-tw-	true	ZHT 
+gan--latn-tw-x	true	ZHT 
+gan--latn-tw-x--	true	ZHT 
+gan--latn-tw-x-latn-us	true	ZHT 
+gan--latn-tw-x-us	true	ZHT 
+gan--latn-tw-x-x	true	ZHT 
+gan--latn-tw-x1	true	ZHT 
+gan--latn-tw-xx	true	ZHT 
+gan--latn-us	false	
+gan--latn-x	false	
+gan--latn-x-	false	
+gan--latn-x-h	false	
+gan--latn-x-hk	true	ZHH 
+gan--latn-x-hk--	true	ZHH 
+gan--latn-x-hk-latn-us	true	ZHH 
+gan--latn-x-hk-us	true	ZHH 
+gan--latn-x-hk-x	true	ZHH 
+gan--latn-x-hk1	false	
+gan--latn-x-hkx	false	
+gan--latn-x-m	false	
+gan--latn-x-mo	true	ZHTM,ZHH 
+gan--latn-x-mo--	true	ZHTM,ZHH 
+gan--latn-x-mo-latn-us	true	ZHTM,ZHH 
+gan--latn-x-mo-us	true	ZHTM,ZHH 
+gan--latn-x-mo-x	true	ZHTM,ZHH 
+gan--latn-x-mo1	false	
+gan--latn-x-mox	false	
+gan--latn-x-t	false	
+gan--latn-x-tw	true	ZHT 
+gan--latn-x-tw--	true	ZHT 
+gan--latn-x-tw-latn-us	true	ZHT 
+gan--latn-x-tw-us	true	ZHT 
+gan--latn-x-tw-x	true	ZHT 
+gan--latn-x-tw1	false	
+gan--latn-x-twx	false	
+gan--m	false	
+gan--mo	true	ZHTM,ZHH 
+gan--mo--	true	ZHTM,ZHH 
+gan--mo-latn-us	true	ZHTM,ZHH 
+gan--mo-us	true	ZHTM,ZHH 
+gan--mo-x	true	ZHTM,ZHH 
+gan--mo1	false	
+gan--mox	false	
+gan--mox--	false	
+gan--mox-latn-us	false	
+gan--mox-us	false	
+gan--mox-x	false	
+gan--mox1	false	
+gan--moxx	false	
+gan--t	false	
+gan--tw	true	ZHT 
+gan--tw--	true	ZHT 
+gan--tw-latn-us	true	ZHT 
+gan--tw-us	true	ZHT 
+gan--tw-x	true	ZHT 
+gan--tw1	false	
+gan--twx	false	
+gan--twx--	false	
+gan--twx-latn-us	false	
+gan--twx-us	false	
+gan--twx-x	false	
+gan--twx1	false	
+gan--twxx	false	
+gan--us	false	
+gan--x	false	
+gan-1	false	
+gan-h	false	
+gan-ha	false	
+gan-han	false	
+gan-hans	true	ZHS 
+gan-hans-	true	ZHS 
+gan-hans--	true	ZHS 
+gan-hans-f	true	ZHS 
+gan-hans-fo	true	ZHS 
+gan-hans-fon	true	ZHS 
+gan-hans-foni	true	ZHS 
+gan-hans-fonip	true	ZHS 
+gan-hans-fonipa	true	IPPH
+gan-hans-fonipa--	true	IPPH
+gan-hans-fonipa-latn-us	true	IPPH
+gan-hans-fonipa-us	true	IPPH
+gan-hans-fonipa-x	true	IPPH
+gan-hans-fonipa1	true	ZHS 
+gan-hans-fonipax	true	ZHS 
+gan-hans-latn-us	true	ZHS 
+gan-hans-us	true	ZHS 
+gan-hans-x	true	ZHS 
+gan-hans1	false	
+gan-hansx	false	
+gan-hant	true	ZHT 
+gan-hant-	true	ZHT 
+gan-hant--	true	ZHT 
+gan-hant-f	true	ZHT 
+gan-hant-fo	true	ZHT 
+gan-hant-fon	true	ZHT 
+gan-hant-foni	true	ZHT 
+gan-hant-fonip	true	ZHT 
+gan-hant-fonipa	true	IPPH
+gan-hant-fonipa--	true	IPPH
+gan-hant-fonipa-latn-us	true	IPPH
+gan-hant-fonipa-us	true	IPPH
+gan-hant-fonipa-x	true	IPPH
+gan-hant-fonipa1	true	ZHT 
+gan-hant-fonipax	true	ZHT 
+gan-hant-h	true	ZHT 
+gan-hant-hk	true	ZHH 
+gan-hant-hk-	true	ZHH 
+gan-hant-hk--	true	ZHH 
+gan-hant-hk-f	true	ZHH 
+gan-hant-hk-fo	true	ZHH 
+gan-hant-hk-fon	true	ZHH 
+gan-hant-hk-foni	true	ZHH 
+gan-hant-hk-fonip	true	ZHH 
+gan-hant-hk-fonipa	true	IPPH
+gan-hant-hk-fonipa--	true	IPPH
+gan-hant-hk-fonipa-latn-us	true	IPPH
+gan-hant-hk-fonipa-us	true	IPPH
+gan-hant-hk-fonipa-x	true	IPPH
+gan-hant-hk-fonipa1	true	ZHH 
+gan-hant-hk-fonipax	true	ZHH 
+gan-hant-hk-latn-us	true	ZHH 
+gan-hant-hk-us	true	ZHH 
+gan-hant-hk-x	true	ZHH 
+gan-hant-hk1	true	ZHT 
+gan-hant-hkx	true	ZHT 
+gan-hant-latn-us	true	ZHT 
+gan-hant-m	true	ZHT 
+gan-hant-mo	true	ZHTM,ZHH 
+gan-hant-mo-	true	ZHTM,ZHH 
+gan-hant-mo--	true	ZHTM,ZHH 
+gan-hant-mo-f	true	ZHTM,ZHH 
+gan-hant-mo-fo	true	ZHTM,ZHH 
+gan-hant-mo-fon	true	ZHTM,ZHH 
+gan-hant-mo-foni	true	ZHTM,ZHH 
+gan-hant-mo-fonip	true	ZHTM,ZHH 
+gan-hant-mo-fonipa	true	IPPH
+gan-hant-mo-fonipa--	true	IPPH
+gan-hant-mo-fonipa-latn-us	true	IPPH
+gan-hant-mo-fonipa-us	true	IPPH
+gan-hant-mo-fonipa-x	true	IPPH
+gan-hant-mo-fonipa1	true	ZHTM,ZHH 
+gan-hant-mo-fonipax	true	ZHTM,ZHH 
+gan-hant-mo-latn-us	true	ZHTM,ZHH 
+gan-hant-mo-us	true	ZHTM,ZHH 
+gan-hant-mo-x	true	ZHTM,ZHH 
+gan-hant-mo1	true	ZHT 
+gan-hant-mox	true	ZHT 
+gan-hant-us	true	ZHT 
+gan-hant-x	true	ZHT 
+gan-hant1	false	
+gan-hantx	false	
+gan-x	false	
+gan-x-	false	
+gan-x--	false	
+gan-x-h	false	
+gan-x-hk	true	ZHH 
+gan-x-hk--	true	ZHH 
+gan-x-hk-latn-us	true	ZHH 
+gan-x-hk-us	true	ZHH 
+gan-x-hk-x	true	ZHH 
+gan-x-hk1	false	
+gan-x-hkx	false	
+gan-x-latn-us	false	
+gan-x-m	false	
+gan-x-mo	true	ZHTM,ZHH 
+gan-x-mo--	true	ZHTM,ZHH 
+gan-x-mo-latn-us	true	ZHTM,ZHH 
+gan-x-mo-us	true	ZHTM,ZHH 
+gan-x-mo-x	true	ZHTM,ZHH 
+gan-x-mo1	false	
+gan-x-mox	false	
+gan-x-t	false	
+gan-x-tw	true	ZHT 
+gan-x-tw--	true	ZHT 
+gan-x-tw-latn-us	true	ZHT 
+gan-x-tw-us	true	ZHT 
+gan-x-tw-x	true	ZHT 
+gan-x-tw1	false	
+gan-x-twx	false	
+gan-x-us	false	
+gan-x-x	false	
+gan-x1	false	
+gan-xx	false	
+ge	false	
+geo	false	
+geok	false	
+geok--	false	
+geok-latn-us	false	
+geok-us	false	
+geok-x	false	
+geok1	false	
+geokx	false	
+h	false	
+ha	false	
+hak	false	
+hak-	false	
+hak--	false	
+hak---	false	
+hak--h	false	
+hak--hk	true	ZHH 
+hak--hk--	true	ZHH 
+hak--hk-latn-us	true	ZHH 
+hak--hk-us	true	ZHH 
+hak--hk-x	true	ZHH 
+hak--hk1	false	
+hak--hkx	false	
+hak--hkx--	false	
+hak--hkx-latn-us	false	
+hak--hkx-us	false	
+hak--hkx-x	false	
+hak--hkx1	false	
+hak--hkxx	false	
+hak--l	false	
+hak--la	false	
+hak--lat	false	
+hak--latn	false	
+hak--latn-	false	
+hak--latn-h	false	
+hak--latn-hk	true	ZHH 
+hak--latn-hk-	true	ZHH 
+hak--latn-hk-x	true	ZHH 
+hak--latn-hk-x--	true	ZHH 
+hak--latn-hk-x-latn-us	true	ZHH 
+hak--latn-hk-x-us	true	ZHH 
+hak--latn-hk-x-x	true	ZHH 
+hak--latn-hk-x1	true	ZHH 
+hak--latn-hk-xx	true	ZHH 
+hak--latn-m	false	
+hak--latn-mo	true	ZHTM,ZHH 
+hak--latn-mo-	true	ZHTM,ZHH 
+hak--latn-mo-x	true	ZHTM,ZHH 
+hak--latn-mo-x--	true	ZHTM,ZHH 
+hak--latn-mo-x-latn-us	true	ZHTM,ZHH 
+hak--latn-mo-x-us	true	ZHTM,ZHH 
+hak--latn-mo-x-x	true	ZHTM,ZHH 
+hak--latn-mo-x1	true	ZHTM,ZHH 
+hak--latn-mo-xx	true	ZHTM,ZHH 
+hak--latn-t	false	
+hak--latn-tw	true	ZHT 
+hak--latn-tw-	true	ZHT 
+hak--latn-tw-x	true	ZHT 
+hak--latn-tw-x--	true	ZHT 
+hak--latn-tw-x-latn-us	true	ZHT 
+hak--latn-tw-x-us	true	ZHT 
+hak--latn-tw-x-x	true	ZHT 
+hak--latn-tw-x1	true	ZHT 
+hak--latn-tw-xx	true	ZHT 
+hak--latn-us	false	
+hak--latn-x	false	
+hak--latn-x-	false	
+hak--latn-x-h	false	
+hak--latn-x-hk	true	ZHH 
+hak--latn-x-hk--	true	ZHH 
+hak--latn-x-hk-latn-us	true	ZHH 
+hak--latn-x-hk-us	true	ZHH 
+hak--latn-x-hk-x	true	ZHH 
+hak--latn-x-hk1	false	
+hak--latn-x-hkx	false	
+hak--latn-x-m	false	
+hak--latn-x-mo	true	ZHTM,ZHH 
+hak--latn-x-mo--	true	ZHTM,ZHH 
+hak--latn-x-mo-latn-us	true	ZHTM,ZHH 
+hak--latn-x-mo-us	true	ZHTM,ZHH 
+hak--latn-x-mo-x	true	ZHTM,ZHH 
+hak--latn-x-mo1	false	
+hak--latn-x-mox	false	
+hak--latn-x-t	false	
+hak--latn-x-tw	true	ZHT 
+hak--latn-x-tw--	true	ZHT 
+hak--latn-x-tw-latn-us	true	ZHT 
+hak--latn-x-tw-us	true	ZHT 
+hak--latn-x-tw-x	true	ZHT 
+hak--latn-x-tw1	false	
+hak--latn-x-twx	false	
+hak--m	false	
+hak--mo	true	ZHTM,ZHH 
+hak--mo--	true	ZHTM,ZHH 
+hak--mo-latn-us	true	ZHTM,ZHH 
+hak--mo-us	true	ZHTM,ZHH 
+hak--mo-x	true	ZHTM,ZHH 
+hak--mo1	false	
+hak--mox	false	
+hak--mox--	false	
+hak--mox-latn-us	false	
+hak--mox-us	false	
+hak--mox-x	false	
+hak--mox1	false	
+hak--moxx	false	
+hak--t	false	
+hak--tw	true	ZHT 
+hak--tw--	true	ZHT 
+hak--tw-latn-us	true	ZHT 
+hak--tw-us	true	ZHT 
+hak--tw-x	true	ZHT 
+hak--tw1	false	
+hak--twx	false	
+hak--twx--	false	
+hak--twx-latn-us	false	
+hak--twx-us	false	
+hak--twx-x	false	
+hak--twx1	false	
+hak--twxx	false	
+hak--us	false	
+hak--x	false	
+hak-1	false	
+hak-h	false	
+hak-ha	false	
+hak-han	false	
+hak-hans	true	ZHS 
+hak-hans-	true	ZHS 
+hak-hans--	true	ZHS 
+hak-hans-f	true	ZHS 
+hak-hans-fo	true	ZHS 
+hak-hans-fon	true	ZHS 
+hak-hans-foni	true	ZHS 
+hak-hans-fonip	true	ZHS 
+hak-hans-fonipa	true	IPPH
+hak-hans-fonipa--	true	IPPH
+hak-hans-fonipa-latn-us	true	IPPH
+hak-hans-fonipa-us	true	IPPH
+hak-hans-fonipa-x	true	IPPH
+hak-hans-fonipa1	true	ZHS 
+hak-hans-fonipax	true	ZHS 
+hak-hans-latn-us	true	ZHS 
+hak-hans-us	true	ZHS 
+hak-hans-x	true	ZHS 
+hak-hans1	false	
+hak-hansx	false	
+hak-hant	true	ZHT 
+hak-hant-	true	ZHT 
+hak-hant--	true	ZHT 
+hak-hant-f	true	ZHT 
+hak-hant-fo	true	ZHT 
+hak-hant-fon	true	ZHT 
+hak-hant-foni	true	ZHT 
+hak-hant-fonip	true	ZHT 
+hak-hant-fonipa	true	IPPH
+hak-hant-fonipa--	true	IPPH
+hak-hant-fonipa-latn-us	true	IPPH
+hak-hant-fonipa-us	true	IPPH
+hak-hant-fonipa-x	true	IPPH
+hak-hant-fonipa1	true	ZHT 
+hak-hant-fonipax	true	ZHT 
+hak-hant-h	true	ZHT 
+hak-hant-hk	true	ZHH 
+hak-hant-hk-	true	ZHH 
+hak-hant-hk--	true	ZHH 
+hak-hant-hk-f	true	ZHH 
+hak-hant-hk-fo	true	ZHH 
+hak-hant-hk-fon	true	ZHH 
+hak-hant-hk-foni	true	ZHH 
+hak-hant-hk-fonip	true	ZHH 
+hak-hant-hk-fonipa	true	IPPH
+hak-hant-hk-fonipa--	true	IPPH
+hak-hant-hk-fonipa-latn-us	true	IPPH
+hak-hant-hk-fonipa-us	true	IPPH
+hak-hant-hk-fonipa-x	true	IPPH
+hak-hant-hk-fonipa1	true	ZHH 
+hak-hant-hk-fonipax	true	ZHH 
+hak-hant-hk-latn-us	true	ZHH 
+hak-hant-hk-us	true	ZHH 
+hak-hant-hk-x	true	ZHH 
+hak-hant-hk1	true	ZHT 
+hak-hant-hkx	true	ZHT 
+hak-hant-latn-us	true	ZHT 
+hak-hant-m	true	ZHT 
+hak-hant-mo	true	ZHTM,ZHH 
+hak-hant-mo-	true	ZHTM,ZHH 
+hak-hant-mo--	true	ZHTM,ZHH 
+hak-hant-mo-f	true	ZHTM,ZHH 
+hak-hant-mo-fo	true	ZHTM,ZHH 
+hak-hant-mo-fon	true	ZHTM,ZHH 
+hak-hant-mo-foni	true	ZHTM,ZHH 
+hak-hant-mo-fonip	true	ZHTM,ZHH 
+hak-hant-mo-fonipa	true	IPPH
+hak-hant-mo-fonipa--	true	IPPH
+hak-hant-mo-fonipa-latn-us	true	IPPH
+hak-hant-mo-fonipa-us	true	IPPH
+hak-hant-mo-fonipa-x	true	IPPH
+hak-hant-mo-fonipa1	true	ZHTM,ZHH 
+hak-hant-mo-fonipax	true	ZHTM,ZHH 
+hak-hant-mo-latn-us	true	ZHTM,ZHH 
+hak-hant-mo-us	true	ZHTM,ZHH 
+hak-hant-mo-x	true	ZHTM,ZHH 
+hak-hant-mo1	true	ZHT 
+hak-hant-mox	true	ZHT 
+hak-hant-us	true	ZHT 
+hak-hant-x	true	ZHT 
+hak-hant1	false	
+hak-hantx	false	
+hak-x	false	
+hak-x-	false	
+hak-x--	false	
+hak-x-h	false	
+hak-x-hk	true	ZHH 
+hak-x-hk--	true	ZHH 
+hak-x-hk-latn-us	true	ZHH 
+hak-x-hk-us	true	ZHH 
+hak-x-hk-x	true	ZHH 
+hak-x-hk1	false	
+hak-x-hkx	false	
+hak-x-latn-us	false	
+hak-x-m	false	
+hak-x-mo	true	ZHTM,ZHH 
+hak-x-mo--	true	ZHTM,ZHH 
+hak-x-mo-latn-us	true	ZHTM,ZHH 
+hak-x-mo-us	true	ZHTM,ZHH 
+hak-x-mo-x	true	ZHTM,ZHH 
+hak-x-mo1	false	
+hak-x-mox	false	
+hak-x-t	false	
+hak-x-tw	true	ZHT 
+hak-x-tw--	true	ZHT 
+hak-x-tw-latn-us	true	ZHT 
+hak-x-tw-us	true	ZHT 
+hak-x-tw-x	true	ZHT 
+hak-x-tw1	false	
+hak-x-twx	false	
+hak-x-us	false	
+hak-x-x	false	
+hak-x1	false	
+hak-xx	false	
+hn	false	
+hnm	false	
+hnm-	false	
+hnm--	false	
+hnm---	false	
+hnm--h	false	
+hnm--hk	true	ZHH 
+hnm--hk--	true	ZHH 
+hnm--hk-latn-us	true	ZHH 
+hnm--hk-us	true	ZHH 
+hnm--hk-x	true	ZHH 
+hnm--hk1	false	
+hnm--hkx	false	
+hnm--hkx--	false	
+hnm--hkx-latn-us	false	
+hnm--hkx-us	false	
+hnm--hkx-x	false	
+hnm--hkx1	false	
+hnm--hkxx	false	
+hnm--l	false	
+hnm--la	false	
+hnm--lat	false	
+hnm--latn	false	
+hnm--latn-	false	
+hnm--latn-h	false	
+hnm--latn-hk	true	ZHH 
+hnm--latn-hk-	true	ZHH 
+hnm--latn-hk-x	true	ZHH 
+hnm--latn-hk-x--	true	ZHH 
+hnm--latn-hk-x-latn-us	true	ZHH 
+hnm--latn-hk-x-us	true	ZHH 
+hnm--latn-hk-x-x	true	ZHH 
+hnm--latn-hk-x1	true	ZHH 
+hnm--latn-hk-xx	true	ZHH 
+hnm--latn-m	false	
+hnm--latn-mo	true	ZHTM,ZHH 
+hnm--latn-mo-	true	ZHTM,ZHH 
+hnm--latn-mo-x	true	ZHTM,ZHH 
+hnm--latn-mo-x--	true	ZHTM,ZHH 
+hnm--latn-mo-x-latn-us	true	ZHTM,ZHH 
+hnm--latn-mo-x-us	true	ZHTM,ZHH 
+hnm--latn-mo-x-x	true	ZHTM,ZHH 
+hnm--latn-mo-x1	true	ZHTM,ZHH 
+hnm--latn-mo-xx	true	ZHTM,ZHH 
+hnm--latn-t	false	
+hnm--latn-tw	true	ZHT 
+hnm--latn-tw-	true	ZHT 
+hnm--latn-tw-x	true	ZHT 
+hnm--latn-tw-x--	true	ZHT 
+hnm--latn-tw-x-latn-us	true	ZHT 
+hnm--latn-tw-x-us	true	ZHT 
+hnm--latn-tw-x-x	true	ZHT 
+hnm--latn-tw-x1	true	ZHT 
+hnm--latn-tw-xx	true	ZHT 
+hnm--latn-us	false	
+hnm--latn-x	false	
+hnm--latn-x-	false	
+hnm--latn-x-h	false	
+hnm--latn-x-hk	true	ZHH 
+hnm--latn-x-hk--	true	ZHH 
+hnm--latn-x-hk-latn-us	true	ZHH 
+hnm--latn-x-hk-us	true	ZHH 
+hnm--latn-x-hk-x	true	ZHH 
+hnm--latn-x-hk1	false	
+hnm--latn-x-hkx	false	
+hnm--latn-x-m	false	
+hnm--latn-x-mo	true	ZHTM,ZHH 
+hnm--latn-x-mo--	true	ZHTM,ZHH 
+hnm--latn-x-mo-latn-us	true	ZHTM,ZHH 
+hnm--latn-x-mo-us	true	ZHTM,ZHH 
+hnm--latn-x-mo-x	true	ZHTM,ZHH 
+hnm--latn-x-mo1	false	
+hnm--latn-x-mox	false	
+hnm--latn-x-t	false	
+hnm--latn-x-tw	true	ZHT 
+hnm--latn-x-tw--	true	ZHT 
+hnm--latn-x-tw-latn-us	true	ZHT 
+hnm--latn-x-tw-us	true	ZHT 
+hnm--latn-x-tw-x	true	ZHT 
+hnm--latn-x-tw1	false	
+hnm--latn-x-twx	false	
+hnm--m	false	
+hnm--mo	true	ZHTM,ZHH 
+hnm--mo--	true	ZHTM,ZHH 
+hnm--mo-latn-us	true	ZHTM,ZHH 
+hnm--mo-us	true	ZHTM,ZHH 
+hnm--mo-x	true	ZHTM,ZHH 
+hnm--mo1	false	
+hnm--mox	false	
+hnm--mox--	false	
+hnm--mox-latn-us	false	
+hnm--mox-us	false	
+hnm--mox-x	false	
+hnm--mox1	false	
+hnm--moxx	false	
+hnm--t	false	
+hnm--tw	true	ZHT 
+hnm--tw--	true	ZHT 
+hnm--tw-latn-us	true	ZHT 
+hnm--tw-us	true	ZHT 
+hnm--tw-x	true	ZHT 
+hnm--tw1	false	
+hnm--twx	false	
+hnm--twx--	false	
+hnm--twx-latn-us	false	
+hnm--twx-us	false	
+hnm--twx-x	false	
+hnm--twx1	false	
+hnm--twxx	false	
+hnm--us	false	
+hnm--x	false	
+hnm-1	false	
+hnm-h	false	
+hnm-ha	false	
+hnm-han	false	
+hnm-hans	true	ZHS 
+hnm-hans-	true	ZHS 
+hnm-hans--	true	ZHS 
+hnm-hans-f	true	ZHS 
+hnm-hans-fo	true	ZHS 
+hnm-hans-fon	true	ZHS 
+hnm-hans-foni	true	ZHS 
+hnm-hans-fonip	true	ZHS 
+hnm-hans-fonipa	true	IPPH
+hnm-hans-fonipa--	true	IPPH
+hnm-hans-fonipa-latn-us	true	IPPH
+hnm-hans-fonipa-us	true	IPPH
+hnm-hans-fonipa-x	true	IPPH
+hnm-hans-fonipa1	true	ZHS 
+hnm-hans-fonipax	true	ZHS 
+hnm-hans-latn-us	true	ZHS 
+hnm-hans-us	true	ZHS 
+hnm-hans-x	true	ZHS 
+hnm-hans1	false	
+hnm-hansx	false	
+hnm-hant	true	ZHT 
+hnm-hant-	true	ZHT 
+hnm-hant--	true	ZHT 
+hnm-hant-f	true	ZHT 
+hnm-hant-fo	true	ZHT 
+hnm-hant-fon	true	ZHT 
+hnm-hant-foni	true	ZHT 
+hnm-hant-fonip	true	ZHT 
+hnm-hant-fonipa	true	IPPH
+hnm-hant-fonipa--	true	IPPH
+hnm-hant-fonipa-latn-us	true	IPPH
+hnm-hant-fonipa-us	true	IPPH
+hnm-hant-fonipa-x	true	IPPH
+hnm-hant-fonipa1	true	ZHT 
+hnm-hant-fonipax	true	ZHT 
+hnm-hant-h	true	ZHT 
+hnm-hant-hk	true	ZHH 
+hnm-hant-hk-	true	ZHH 
+hnm-hant-hk--	true	ZHH 
+hnm-hant-hk-f	true	ZHH 
+hnm-hant-hk-fo	true	ZHH 
+hnm-hant-hk-fon	true	ZHH 
+hnm-hant-hk-foni	true	ZHH 
+hnm-hant-hk-fonip	true	ZHH 
+hnm-hant-hk-fonipa	true	IPPH
+hnm-hant-hk-fonipa--	true	IPPH
+hnm-hant-hk-fonipa-latn-us	true	IPPH
+hnm-hant-hk-fonipa-us	true	IPPH
+hnm-hant-hk-fonipa-x	true	IPPH
+hnm-hant-hk-fonipa1	true	ZHH 
+hnm-hant-hk-fonipax	true	ZHH 
+hnm-hant-hk-latn-us	true	ZHH 
+hnm-hant-hk-us	true	ZHH 
+hnm-hant-hk-x	true	ZHH 
+hnm-hant-hk1	true	ZHT 
+hnm-hant-hkx	true	ZHT 
+hnm-hant-latn-us	true	ZHT 
+hnm-hant-m	true	ZHT 
+hnm-hant-mo	true	ZHTM,ZHH 
+hnm-hant-mo-	true	ZHTM,ZHH 
+hnm-hant-mo--	true	ZHTM,ZHH 
+hnm-hant-mo-f	true	ZHTM,ZHH 
+hnm-hant-mo-fo	true	ZHTM,ZHH 
+hnm-hant-mo-fon	true	ZHTM,ZHH 
+hnm-hant-mo-foni	true	ZHTM,ZHH 
+hnm-hant-mo-fonip	true	ZHTM,ZHH 
+hnm-hant-mo-fonipa	true	IPPH
+hnm-hant-mo-fonipa--	true	IPPH
+hnm-hant-mo-fonipa-latn-us	true	IPPH
+hnm-hant-mo-fonipa-us	true	IPPH
+hnm-hant-mo-fonipa-x	true	IPPH
+hnm-hant-mo-fonipa1	true	ZHTM,ZHH 
+hnm-hant-mo-fonipax	true	ZHTM,ZHH 
+hnm-hant-mo-latn-us	true	ZHTM,ZHH 
+hnm-hant-mo-us	true	ZHTM,ZHH 
+hnm-hant-mo-x	true	ZHTM,ZHH 
+hnm-hant-mo1	true	ZHT 
+hnm-hant-mox	true	ZHT 
+hnm-hant-us	true	ZHT 
+hnm-hant-x	true	ZHT 
+hnm-hant1	false	
+hnm-hantx	false	
+hnm-x	false	
+hnm-x-	false	
+hnm-x--	false	
+hnm-x-h	false	
+hnm-x-hk	true	ZHH 
+hnm-x-hk--	true	ZHH 
+hnm-x-hk-latn-us	true	ZHH 
+hnm-x-hk-us	true	ZHH 
+hnm-x-hk-x	true	ZHH 
+hnm-x-hk1	false	
+hnm-x-hkx	false	
+hnm-x-latn-us	false	
+hnm-x-m	false	
+hnm-x-mo	true	ZHTM,ZHH 
+hnm-x-mo--	true	ZHTM,ZHH 
+hnm-x-mo-latn-us	true	ZHTM,ZHH 
+hnm-x-mo-us	true	ZHTM,ZHH 
+hnm-x-mo-x	true	ZHTM,ZHH 
+hnm-x-mo1	false	
+hnm-x-mox	false	
+hnm-x-t	false	
+hnm-x-tw	true	ZHT 
+hnm-x-tw--	true	ZHT 
+hnm-x-tw-latn-us	true	ZHT 
+hnm-x-tw-us	true	ZHT 
+hnm-x-tw-x	true	ZHT 
+hnm-x-tw1	false	
+hnm-x-twx	false	
+hnm-x-us	false	
+hnm-x-x	false	
+hnm-x1	false	
+hnm-xx	false	
+hs	false	
+hsn	false	
+hsn-	false	
+hsn--	false	
+hsn---	false	
+hsn--h	false	
+hsn--hk	true	ZHH 
+hsn--hk--	true	ZHH 
+hsn--hk-latn-us	true	ZHH 
+hsn--hk-us	true	ZHH 
+hsn--hk-x	true	ZHH 
+hsn--hk1	false	
+hsn--hkx	false	
+hsn--hkx--	false	
+hsn--hkx-latn-us	false	
+hsn--hkx-us	false	
+hsn--hkx-x	false	
+hsn--hkx1	false	
+hsn--hkxx	false	
+hsn--l	false	
+hsn--la	false	
+hsn--lat	false	
+hsn--latn	false	
+hsn--latn-	false	
+hsn--latn-h	false	
+hsn--latn-hk	true	ZHH 
+hsn--latn-hk-	true	ZHH 
+hsn--latn-hk-x	true	ZHH 
+hsn--latn-hk-x--	true	ZHH 
+hsn--latn-hk-x-latn-us	true	ZHH 
+hsn--latn-hk-x-us	true	ZHH 
+hsn--latn-hk-x-x	true	ZHH 
+hsn--latn-hk-x1	true	ZHH 
+hsn--latn-hk-xx	true	ZHH 
+hsn--latn-m	false	
+hsn--latn-mo	true	ZHTM,ZHH 
+hsn--latn-mo-	true	ZHTM,ZHH 
+hsn--latn-mo-x	true	ZHTM,ZHH 
+hsn--latn-mo-x--	true	ZHTM,ZHH 
+hsn--latn-mo-x-latn-us	true	ZHTM,ZHH 
+hsn--latn-mo-x-us	true	ZHTM,ZHH 
+hsn--latn-mo-x-x	true	ZHTM,ZHH 
+hsn--latn-mo-x1	true	ZHTM,ZHH 
+hsn--latn-mo-xx	true	ZHTM,ZHH 
+hsn--latn-t	false	
+hsn--latn-tw	true	ZHT 
+hsn--latn-tw-	true	ZHT 
+hsn--latn-tw-x	true	ZHT 
+hsn--latn-tw-x--	true	ZHT 
+hsn--latn-tw-x-latn-us	true	ZHT 
+hsn--latn-tw-x-us	true	ZHT 
+hsn--latn-tw-x-x	true	ZHT 
+hsn--latn-tw-x1	true	ZHT 
+hsn--latn-tw-xx	true	ZHT 
+hsn--latn-us	false	
+hsn--latn-x	false	
+hsn--latn-x-	false	
+hsn--latn-x-h	false	
+hsn--latn-x-hk	true	ZHH 
+hsn--latn-x-hk--	true	ZHH 
+hsn--latn-x-hk-latn-us	true	ZHH 
+hsn--latn-x-hk-us	true	ZHH 
+hsn--latn-x-hk-x	true	ZHH 
+hsn--latn-x-hk1	false	
+hsn--latn-x-hkx	false	
+hsn--latn-x-m	false	
+hsn--latn-x-mo	true	ZHTM,ZHH 
+hsn--latn-x-mo--	true	ZHTM,ZHH 
+hsn--latn-x-mo-latn-us	true	ZHTM,ZHH 
+hsn--latn-x-mo-us	true	ZHTM,ZHH 
+hsn--latn-x-mo-x	true	ZHTM,ZHH 
+hsn--latn-x-mo1	false	
+hsn--latn-x-mox	false	
+hsn--latn-x-t	false	
+hsn--latn-x-tw	true	ZHT 
+hsn--latn-x-tw--	true	ZHT 
+hsn--latn-x-tw-latn-us	true	ZHT 
+hsn--latn-x-tw-us	true	ZHT 
+hsn--latn-x-tw-x	true	ZHT 
+hsn--latn-x-tw1	false	
+hsn--latn-x-twx	false	
+hsn--m	false	
+hsn--mo	true	ZHTM,ZHH 
+hsn--mo--	true	ZHTM,ZHH 
+hsn--mo-latn-us	true	ZHTM,ZHH 
+hsn--mo-us	true	ZHTM,ZHH 
+hsn--mo-x	true	ZHTM,ZHH 
+hsn--mo1	false	
+hsn--mox	false	
+hsn--mox--	false	
+hsn--mox-latn-us	false	
+hsn--mox-us	false	
+hsn--mox-x	false	
+hsn--mox1	false	
+hsn--moxx	false	
+hsn--t	false	
+hsn--tw	true	ZHT 
+hsn--tw--	true	ZHT 
+hsn--tw-latn-us	true	ZHT 
+hsn--tw-us	true	ZHT 
+hsn--tw-x	true	ZHT 
+hsn--tw1	false	
+hsn--twx	false	
+hsn--twx--	false	
+hsn--twx-latn-us	false	
+hsn--twx-us	false	
+hsn--twx-x	false	
+hsn--twx1	false	
+hsn--twxx	false	
+hsn--us	false	
+hsn--x	false	
+hsn-1	false	
+hsn-h	false	
+hsn-ha	false	
+hsn-han	false	
+hsn-hans	true	ZHS 
+hsn-hans-	true	ZHS 
+hsn-hans--	true	ZHS 
+hsn-hans-f	true	ZHS 
+hsn-hans-fo	true	ZHS 
+hsn-hans-fon	true	ZHS 
+hsn-hans-foni	true	ZHS 
+hsn-hans-fonip	true	ZHS 
+hsn-hans-fonipa	true	IPPH
+hsn-hans-fonipa--	true	IPPH
+hsn-hans-fonipa-latn-us	true	IPPH
+hsn-hans-fonipa-us	true	IPPH
+hsn-hans-fonipa-x	true	IPPH
+hsn-hans-fonipa1	true	ZHS 
+hsn-hans-fonipax	true	ZHS 
+hsn-hans-latn-us	true	ZHS 
+hsn-hans-us	true	ZHS 
+hsn-hans-x	true	ZHS 
+hsn-hans1	false	
+hsn-hansx	false	
+hsn-hant	true	ZHT 
+hsn-hant-	true	ZHT 
+hsn-hant--	true	ZHT 
+hsn-hant-f	true	ZHT 
+hsn-hant-fo	true	ZHT 
+hsn-hant-fon	true	ZHT 
+hsn-hant-foni	true	ZHT 
+hsn-hant-fonip	true	ZHT 
+hsn-hant-fonipa	true	IPPH
+hsn-hant-fonipa--	true	IPPH
+hsn-hant-fonipa-latn-us	true	IPPH
+hsn-hant-fonipa-us	true	IPPH
+hsn-hant-fonipa-x	true	IPPH
+hsn-hant-fonipa1	true	ZHT 
+hsn-hant-fonipax	true	ZHT 
+hsn-hant-h	true	ZHT 
+hsn-hant-hk	true	ZHH 
+hsn-hant-hk-	true	ZHH 
+hsn-hant-hk--	true	ZHH 
+hsn-hant-hk-f	true	ZHH 
+hsn-hant-hk-fo	true	ZHH 
+hsn-hant-hk-fon	true	ZHH 
+hsn-hant-hk-foni	true	ZHH 
+hsn-hant-hk-fonip	true	ZHH 
+hsn-hant-hk-fonipa	true	IPPH
+hsn-hant-hk-fonipa--	true	IPPH
+hsn-hant-hk-fonipa-latn-us	true	IPPH
+hsn-hant-hk-fonipa-us	true	IPPH
+hsn-hant-hk-fonipa-x	true	IPPH
+hsn-hant-hk-fonipa1	true	ZHH 
+hsn-hant-hk-fonipax	true	ZHH 
+hsn-hant-hk-latn-us	true	ZHH 
+hsn-hant-hk-us	true	ZHH 
+hsn-hant-hk-x	true	ZHH 
+hsn-hant-hk1	true	ZHT 
+hsn-hant-hkx	true	ZHT 
+hsn-hant-latn-us	true	ZHT 
+hsn-hant-m	true	ZHT 
+hsn-hant-mo	true	ZHTM,ZHH 
+hsn-hant-mo-	true	ZHTM,ZHH 
+hsn-hant-mo--	true	ZHTM,ZHH 
+hsn-hant-mo-f	true	ZHTM,ZHH 
+hsn-hant-mo-fo	true	ZHTM,ZHH 
+hsn-hant-mo-fon	true	ZHTM,ZHH 
+hsn-hant-mo-foni	true	ZHTM,ZHH 
+hsn-hant-mo-fonip	true	ZHTM,ZHH 
+hsn-hant-mo-fonipa	true	IPPH
+hsn-hant-mo-fonipa--	true	IPPH
+hsn-hant-mo-fonipa-latn-us	true	IPPH
+hsn-hant-mo-fonipa-us	true	IPPH
+hsn-hant-mo-fonipa-x	true	IPPH
+hsn-hant-mo-fonipa1	true	ZHTM,ZHH 
+hsn-hant-mo-fonipax	true	ZHTM,ZHH 
+hsn-hant-mo-latn-us	true	ZHTM,ZHH 
+hsn-hant-mo-us	true	ZHTM,ZHH 
+hsn-hant-mo-x	true	ZHTM,ZHH 
+hsn-hant-mo1	true	ZHT 
+hsn-hant-mox	true	ZHT 
+hsn-hant-us	true	ZHT 
+hsn-hant-x	true	ZHT 
+hsn-hant1	false	
+hsn-hantx	false	
+hsn-x	false	
+hsn-x-	false	
+hsn-x--	false	
+hsn-x-h	false	
+hsn-x-hk	true	ZHH 
+hsn-x-hk--	true	ZHH 
+hsn-x-hk-latn-us	true	ZHH 
+hsn-x-hk-us	true	ZHH 
+hsn-x-hk-x	true	ZHH 
+hsn-x-hk1	false	
+hsn-x-hkx	false	
+hsn-x-latn-us	false	
+hsn-x-m	false	
+hsn-x-mo	true	ZHTM,ZHH 
+hsn-x-mo--	true	ZHTM,ZHH 
+hsn-x-mo-latn-us	true	ZHTM,ZHH 
+hsn-x-mo-us	true	ZHTM,ZHH 
+hsn-x-mo-x	true	ZHTM,ZHH 
+hsn-x-mo1	false	
+hsn-x-mox	false	
+hsn-x-t	false	
+hsn-x-tw	true	ZHT 
+hsn-x-tw--	true	ZHT 
+hsn-x-tw-latn-us	true	ZHT 
+hsn-x-tw-us	true	ZHT 
+hsn-x-tw-x	true	ZHT 
+hsn-x-tw1	false	
+hsn-x-twx	false	
+hsn-x-us	false	
+hsn-x-x	false	
+hsn-x1	false	
+hsn-xx	false	
+i	false	
+i-	false	
+i-h	false	
+i-ha	false	
+i-hak	true	ZHS 
+i-hak-	false	
+i-hak--	false	
+i-hak-f	false	
+i-hak-fo	false	
+i-hak-fon	false	
+i-hak-foni	false	
+i-hak-fonip	false	
+i-hak-fonipa	true	IPPH
+i-hak-fonipa--	true	IPPH
+i-hak-fonipa-latn-us	true	IPPH
+i-hak-fonipa-us	true	IPPH
+i-hak-fonipa-x	true	IPPH
+i-hak-fonipa1	false	
+i-hak-fonipax	false	
+i-hak-latn-us	false	
+i-hak-us	false	
+i-hak-x	false	
+i-hak1	false	
+i-hakx	false	
+i-l	false	
+i-lu	false	
+i-lux	true	LTZ 
+i-lux-	false	
+i-lux--	false	
+i-lux-f	false	
+i-lux-fo	false	
+i-lux-fon	false	
+i-lux-foni	false	
+i-lux-fonip	false	
+i-lux-fonipa	true	IPPH
+i-lux-fonipa--	true	IPPH
+i-lux-fonipa-latn-us	true	IPPH
+i-lux-fonipa-us	true	IPPH
+i-lux-fonipa-x	true	IPPH
+i-lux-fonipa1	false	
+i-lux-fonipax	false	
+i-lux-latn-us	false	
+i-lux-us	false	
+i-lux-x	false	
+i-lux1	false	
+i-luxx	false	
+i-n	false	
+i-na	false	
+i-nav	false	
+i-nava	false	
+i-navaj	false	
+i-navajo	true	NAV ,ATH 
+i-navajo-	false	
+i-navajo--	false	
+i-navajo-f	false	
+i-navajo-fo	false	
+i-navajo-fon	false	
+i-navajo-foni	false	
+i-navajo-fonip	false	
+i-navajo-fonipa	true	IPPH
+i-navajo-fonipa--	true	IPPH
+i-navajo-fonipa-latn-us	true	IPPH
+i-navajo-fonipa-us	true	IPPH
+i-navajo-fonipa-x	true	IPPH
+i-navajo-fonipa1	false	
+i-navajo-fonipax	false	
+i-navajo-latn-us	false	
+i-navajo-us	false	
+i-navajo-x	false	
+i-navajo1	false	
+i-navajox	false	
+l	false	
+lu	false	
+luh	false	
+luh-	false	
+luh--	false	
+luh---	false	
+luh--h	false	
+luh--hk	true	ZHH 
+luh--hk--	true	ZHH 
+luh--hk-latn-us	true	ZHH 
+luh--hk-us	true	ZHH 
+luh--hk-x	true	ZHH 
+luh--hk1	false	
+luh--hkx	false	
+luh--hkx--	false	
+luh--hkx-latn-us	false	
+luh--hkx-us	false	
+luh--hkx-x	false	
+luh--hkx1	false	
+luh--hkxx	false	
+luh--l	false	
+luh--la	false	
+luh--lat	false	
+luh--latn	false	
+luh--latn-	false	
+luh--latn-h	false	
+luh--latn-hk	true	ZHH 
+luh--latn-hk-	true	ZHH 
+luh--latn-hk-x	true	ZHH 
+luh--latn-hk-x--	true	ZHH 
+luh--latn-hk-x-latn-us	true	ZHH 
+luh--latn-hk-x-us	true	ZHH 
+luh--latn-hk-x-x	true	ZHH 
+luh--latn-hk-x1	true	ZHH 
+luh--latn-hk-xx	true	ZHH 
+luh--latn-m	false	
+luh--latn-mo	true	ZHTM,ZHH 
+luh--latn-mo-	true	ZHTM,ZHH 
+luh--latn-mo-x	true	ZHTM,ZHH 
+luh--latn-mo-x--	true	ZHTM,ZHH 
+luh--latn-mo-x-latn-us	true	ZHTM,ZHH 
+luh--latn-mo-x-us	true	ZHTM,ZHH 
+luh--latn-mo-x-x	true	ZHTM,ZHH 
+luh--latn-mo-x1	true	ZHTM,ZHH 
+luh--latn-mo-xx	true	ZHTM,ZHH 
+luh--latn-t	false	
+luh--latn-tw	true	ZHT 
+luh--latn-tw-	true	ZHT 
+luh--latn-tw-x	true	ZHT 
+luh--latn-tw-x--	true	ZHT 
+luh--latn-tw-x-latn-us	true	ZHT 
+luh--latn-tw-x-us	true	ZHT 
+luh--latn-tw-x-x	true	ZHT 
+luh--latn-tw-x1	true	ZHT 
+luh--latn-tw-xx	true	ZHT 
+luh--latn-us	false	
+luh--latn-x	false	
+luh--latn-x-	false	
+luh--latn-x-h	false	
+luh--latn-x-hk	true	ZHH 
+luh--latn-x-hk--	true	ZHH 
+luh--latn-x-hk-latn-us	true	ZHH 
+luh--latn-x-hk-us	true	ZHH 
+luh--latn-x-hk-x	true	ZHH 
+luh--latn-x-hk1	false	
+luh--latn-x-hkx	false	
+luh--latn-x-m	false	
+luh--latn-x-mo	true	ZHTM,ZHH 
+luh--latn-x-mo--	true	ZHTM,ZHH 
+luh--latn-x-mo-latn-us	true	ZHTM,ZHH 
+luh--latn-x-mo-us	true	ZHTM,ZHH 
+luh--latn-x-mo-x	true	ZHTM,ZHH 
+luh--latn-x-mo1	false	
+luh--latn-x-mox	false	
+luh--latn-x-t	false	
+luh--latn-x-tw	true	ZHT 
+luh--latn-x-tw--	true	ZHT 
+luh--latn-x-tw-latn-us	true	ZHT 
+luh--latn-x-tw-us	true	ZHT 
+luh--latn-x-tw-x	true	ZHT 
+luh--latn-x-tw1	false	
+luh--latn-x-twx	false	
+luh--m	false	
+luh--mo	true	ZHTM,ZHH 
+luh--mo--	true	ZHTM,ZHH 
+luh--mo-latn-us	true	ZHTM,ZHH 
+luh--mo-us	true	ZHTM,ZHH 
+luh--mo-x	true	ZHTM,ZHH 
+luh--mo1	false	
+luh--mox	false	
+luh--mox--	false	
+luh--mox-latn-us	false	
+luh--mox-us	false	
+luh--mox-x	false	
+luh--mox1	false	
+luh--moxx	false	
+luh--t	false	
+luh--tw	true	ZHT 
+luh--tw--	true	ZHT 
+luh--tw-latn-us	true	ZHT 
+luh--tw-us	true	ZHT 
+luh--tw-x	true	ZHT 
+luh--tw1	false	
+luh--twx	false	
+luh--twx--	false	
+luh--twx-latn-us	false	
+luh--twx-us	false	
+luh--twx-x	false	
+luh--twx1	false	
+luh--twxx	false	
+luh--us	false	
+luh--x	false	
+luh-1	false	
+luh-h	false	
+luh-ha	false	
+luh-han	false	
+luh-hans	true	ZHS 
+luh-hans-	true	ZHS 
+luh-hans--	true	ZHS 
+luh-hans-f	true	ZHS 
+luh-hans-fo	true	ZHS 
+luh-hans-fon	true	ZHS 
+luh-hans-foni	true	ZHS 
+luh-hans-fonip	true	ZHS 
+luh-hans-fonipa	true	IPPH
+luh-hans-fonipa--	true	IPPH
+luh-hans-fonipa-latn-us	true	IPPH
+luh-hans-fonipa-us	true	IPPH
+luh-hans-fonipa-x	true	IPPH
+luh-hans-fonipa1	true	ZHS 
+luh-hans-fonipax	true	ZHS 
+luh-hans-latn-us	true	ZHS 
+luh-hans-us	true	ZHS 
+luh-hans-x	true	ZHS 
+luh-hans1	false	
+luh-hansx	false	
+luh-hant	true	ZHT 
+luh-hant-	true	ZHT 
+luh-hant--	true	ZHT 
+luh-hant-f	true	ZHT 
+luh-hant-fo	true	ZHT 
+luh-hant-fon	true	ZHT 
+luh-hant-foni	true	ZHT 
+luh-hant-fonip	true	ZHT 
+luh-hant-fonipa	true	IPPH
+luh-hant-fonipa--	true	IPPH
+luh-hant-fonipa-latn-us	true	IPPH
+luh-hant-fonipa-us	true	IPPH
+luh-hant-fonipa-x	true	IPPH
+luh-hant-fonipa1	true	ZHT 
+luh-hant-fonipax	true	ZHT 
+luh-hant-h	true	ZHT 
+luh-hant-hk	true	ZHH 
+luh-hant-hk-	true	ZHH 
+luh-hant-hk--	true	ZHH 
+luh-hant-hk-f	true	ZHH 
+luh-hant-hk-fo	true	ZHH 
+luh-hant-hk-fon	true	ZHH 
+luh-hant-hk-foni	true	ZHH 
+luh-hant-hk-fonip	true	ZHH 
+luh-hant-hk-fonipa	true	IPPH
+luh-hant-hk-fonipa--	true	IPPH
+luh-hant-hk-fonipa-latn-us	true	IPPH
+luh-hant-hk-fonipa-us	true	IPPH
+luh-hant-hk-fonipa-x	true	IPPH
+luh-hant-hk-fonipa1	true	ZHH 
+luh-hant-hk-fonipax	true	ZHH 
+luh-hant-hk-latn-us	true	ZHH 
+luh-hant-hk-us	true	ZHH 
+luh-hant-hk-x	true	ZHH 
+luh-hant-hk1	true	ZHT 
+luh-hant-hkx	true	ZHT 
+luh-hant-latn-us	true	ZHT 
+luh-hant-m	true	ZHT 
+luh-hant-mo	true	ZHTM,ZHH 
+luh-hant-mo-	true	ZHTM,ZHH 
+luh-hant-mo--	true	ZHTM,ZHH 
+luh-hant-mo-f	true	ZHTM,ZHH 
+luh-hant-mo-fo	true	ZHTM,ZHH 
+luh-hant-mo-fon	true	ZHTM,ZHH 
+luh-hant-mo-foni	true	ZHTM,ZHH 
+luh-hant-mo-fonip	true	ZHTM,ZHH 
+luh-hant-mo-fonipa	true	IPPH
+luh-hant-mo-fonipa--	true	IPPH
+luh-hant-mo-fonipa-latn-us	true	IPPH
+luh-hant-mo-fonipa-us	true	IPPH
+luh-hant-mo-fonipa-x	true	IPPH
+luh-hant-mo-fonipa1	true	ZHTM,ZHH 
+luh-hant-mo-fonipax	true	ZHTM,ZHH 
+luh-hant-mo-latn-us	true	ZHTM,ZHH 
+luh-hant-mo-us	true	ZHTM,ZHH 
+luh-hant-mo-x	true	ZHTM,ZHH 
+luh-hant-mo1	true	ZHT 
+luh-hant-mox	true	ZHT 
+luh-hant-us	true	ZHT 
+luh-hant-x	true	ZHT 
+luh-hant1	false	
+luh-hantx	false	
+luh-x	false	
+luh-x-	false	
+luh-x--	false	
+luh-x-h	false	
+luh-x-hk	true	ZHH 
+luh-x-hk--	true	ZHH 
+luh-x-hk-latn-us	true	ZHH 
+luh-x-hk-us	true	ZHH 
+luh-x-hk-x	true	ZHH 
+luh-x-hk1	false	
+luh-x-hkx	false	
+luh-x-latn-us	false	
+luh-x-m	false	
+luh-x-mo	true	ZHTM,ZHH 
+luh-x-mo--	true	ZHTM,ZHH 
+luh-x-mo-latn-us	true	ZHTM,ZHH 
+luh-x-mo-us	true	ZHTM,ZHH 
+luh-x-mo-x	true	ZHTM,ZHH 
+luh-x-mo1	false	
+luh-x-mox	false	
+luh-x-t	false	
+luh-x-tw	true	ZHT 
+luh-x-tw--	true	ZHT 
+luh-x-tw-latn-us	true	ZHT 
+luh-x-tw-us	true	ZHT 
+luh-x-tw-x	true	ZHT 
+luh-x-tw1	false	
+luh-x-twx	false	
+luh-x-us	false	
+luh-x-x	false	
+luh-x1	false	
+luh-xx	false	
+lz	false	
+lzh	false	
+lzh-	false	
+lzh-h	false	
+lzh-ha	false	
+lzh-han	false	
+lzh-hans	true	ZHS 
+lzh-hans-	true	ZHS 
+lzh-hans--	true	ZHS 
+lzh-hans-f	true	ZHS 
+lzh-hans-fo	true	ZHS 
+lzh-hans-fon	true	ZHS 
+lzh-hans-foni	true	ZHS 
+lzh-hans-fonip	true	ZHS 
+lzh-hans-fonipa	true	IPPH
+lzh-hans-fonipa--	true	IPPH
+lzh-hans-fonipa-latn-us	true	IPPH
+lzh-hans-fonipa-us	true	IPPH
+lzh-hans-fonipa-x	true	IPPH
+lzh-hans-fonipa1	true	ZHS 
+lzh-hans-fonipax	true	ZHS 
+lzh-hans-latn-us	true	ZHS 
+lzh-hans-us	true	ZHS 
+lzh-hans-x	true	ZHS 
+lzh-hans1	false	
+lzh-hansx	false	
+m	false	
+mn	false	
+mnp	false	
+mnp-	false	
+mnp--	false	
+mnp---	false	
+mnp--h	false	
+mnp--hk	true	ZHH 
+mnp--hk--	true	ZHH 
+mnp--hk-latn-us	true	ZHH 
+mnp--hk-us	true	ZHH 
+mnp--hk-x	true	ZHH 
+mnp--hk1	false	
+mnp--hkx	false	
+mnp--hkx--	false	
+mnp--hkx-latn-us	false	
+mnp--hkx-us	false	
+mnp--hkx-x	false	
+mnp--hkx1	false	
+mnp--hkxx	false	
+mnp--l	false	
+mnp--la	false	
+mnp--lat	false	
+mnp--latn	false	
+mnp--latn-	false	
+mnp--latn-h	false	
+mnp--latn-hk	true	ZHH 
+mnp--latn-hk-	true	ZHH 
+mnp--latn-hk-x	true	ZHH 
+mnp--latn-hk-x--	true	ZHH 
+mnp--latn-hk-x-latn-us	true	ZHH 
+mnp--latn-hk-x-us	true	ZHH 
+mnp--latn-hk-x-x	true	ZHH 
+mnp--latn-hk-x1	true	ZHH 
+mnp--latn-hk-xx	true	ZHH 
+mnp--latn-m	false	
+mnp--latn-mo	true	ZHTM,ZHH 
+mnp--latn-mo-	true	ZHTM,ZHH 
+mnp--latn-mo-x	true	ZHTM,ZHH 
+mnp--latn-mo-x--	true	ZHTM,ZHH 
+mnp--latn-mo-x-latn-us	true	ZHTM,ZHH 
+mnp--latn-mo-x-us	true	ZHTM,ZHH 
+mnp--latn-mo-x-x	true	ZHTM,ZHH 
+mnp--latn-mo-x1	true	ZHTM,ZHH 
+mnp--latn-mo-xx	true	ZHTM,ZHH 
+mnp--latn-t	false	
+mnp--latn-tw	true	ZHT 
+mnp--latn-tw-	true	ZHT 
+mnp--latn-tw-x	true	ZHT 
+mnp--latn-tw-x--	true	ZHT 
+mnp--latn-tw-x-latn-us	true	ZHT 
+mnp--latn-tw-x-us	true	ZHT 
+mnp--latn-tw-x-x	true	ZHT 
+mnp--latn-tw-x1	true	ZHT 
+mnp--latn-tw-xx	true	ZHT 
+mnp--latn-us	false	
+mnp--latn-x	false	
+mnp--latn-x-	false	
+mnp--latn-x-h	false	
+mnp--latn-x-hk	true	ZHH 
+mnp--latn-x-hk--	true	ZHH 
+mnp--latn-x-hk-latn-us	true	ZHH 
+mnp--latn-x-hk-us	true	ZHH 
+mnp--latn-x-hk-x	true	ZHH 
+mnp--latn-x-hk1	false	
+mnp--latn-x-hkx	false	
+mnp--latn-x-m	false	
+mnp--latn-x-mo	true	ZHTM,ZHH 
+mnp--latn-x-mo--	true	ZHTM,ZHH 
+mnp--latn-x-mo-latn-us	true	ZHTM,ZHH 
+mnp--latn-x-mo-us	true	ZHTM,ZHH 
+mnp--latn-x-mo-x	true	ZHTM,ZHH 
+mnp--latn-x-mo1	false	
+mnp--latn-x-mox	false	
+mnp--latn-x-t	false	
+mnp--latn-x-tw	true	ZHT 
+mnp--latn-x-tw--	true	ZHT 
+mnp--latn-x-tw-latn-us	true	ZHT 
+mnp--latn-x-tw-us	true	ZHT 
+mnp--latn-x-tw-x	true	ZHT 
+mnp--latn-x-tw1	false	
+mnp--latn-x-twx	false	
+mnp--m	false	
+mnp--mo	true	ZHTM,ZHH 
+mnp--mo--	true	ZHTM,ZHH 
+mnp--mo-latn-us	true	ZHTM,ZHH 
+mnp--mo-us	true	ZHTM,ZHH 
+mnp--mo-x	true	ZHTM,ZHH 
+mnp--mo1	false	
+mnp--mox	false	
+mnp--mox--	false	
+mnp--mox-latn-us	false	
+mnp--mox-us	false	
+mnp--mox-x	false	
+mnp--mox1	false	
+mnp--moxx	false	
+mnp--t	false	
+mnp--tw	true	ZHT 
+mnp--tw--	true	ZHT 
+mnp--tw-latn-us	true	ZHT 
+mnp--tw-us	true	ZHT 
+mnp--tw-x	true	ZHT 
+mnp--tw1	false	
+mnp--twx	false	
+mnp--twx--	false	
+mnp--twx-latn-us	false	
+mnp--twx-us	false	
+mnp--twx-x	false	
+mnp--twx1	false	
+mnp--twxx	false	
+mnp--us	false	
+mnp--x	false	
+mnp-1	false	
+mnp-h	false	
+mnp-ha	false	
+mnp-han	false	
+mnp-hans	true	ZHS 
+mnp-hans-	true	ZHS 
+mnp-hans--	true	ZHS 
+mnp-hans-f	true	ZHS 
+mnp-hans-fo	true	ZHS 
+mnp-hans-fon	true	ZHS 
+mnp-hans-foni	true	ZHS 
+mnp-hans-fonip	true	ZHS 
+mnp-hans-fonipa	true	IPPH
+mnp-hans-fonipa--	true	IPPH
+mnp-hans-fonipa-latn-us	true	IPPH
+mnp-hans-fonipa-us	true	IPPH
+mnp-hans-fonipa-x	true	IPPH
+mnp-hans-fonipa1	true	ZHS 
+mnp-hans-fonipax	true	ZHS 
+mnp-hans-latn-us	true	ZHS 
+mnp-hans-us	true	ZHS 
+mnp-hans-x	true	ZHS 
+mnp-hans1	false	
+mnp-hansx	false	
+mnp-hant	true	ZHT 
+mnp-hant-	true	ZHT 
+mnp-hant--	true	ZHT 
+mnp-hant-f	true	ZHT 
+mnp-hant-fo	true	ZHT 
+mnp-hant-fon	true	ZHT 
+mnp-hant-foni	true	ZHT 
+mnp-hant-fonip	true	ZHT 
+mnp-hant-fonipa	true	IPPH
+mnp-hant-fonipa--	true	IPPH
+mnp-hant-fonipa-latn-us	true	IPPH
+mnp-hant-fonipa-us	true	IPPH
+mnp-hant-fonipa-x	true	IPPH
+mnp-hant-fonipa1	true	ZHT 
+mnp-hant-fonipax	true	ZHT 
+mnp-hant-h	true	ZHT 
+mnp-hant-hk	true	ZHH 
+mnp-hant-hk-	true	ZHH 
+mnp-hant-hk--	true	ZHH 
+mnp-hant-hk-f	true	ZHH 
+mnp-hant-hk-fo	true	ZHH 
+mnp-hant-hk-fon	true	ZHH 
+mnp-hant-hk-foni	true	ZHH 
+mnp-hant-hk-fonip	true	ZHH 
+mnp-hant-hk-fonipa	true	IPPH
+mnp-hant-hk-fonipa--	true	IPPH
+mnp-hant-hk-fonipa-latn-us	true	IPPH
+mnp-hant-hk-fonipa-us	true	IPPH
+mnp-hant-hk-fonipa-x	true	IPPH
+mnp-hant-hk-fonipa1	true	ZHH 
+mnp-hant-hk-fonipax	true	ZHH 
+mnp-hant-hk-latn-us	true	ZHH 
+mnp-hant-hk-us	true	ZHH 
+mnp-hant-hk-x	true	ZHH 
+mnp-hant-hk1	true	ZHT 
+mnp-hant-hkx	true	ZHT 
+mnp-hant-latn-us	true	ZHT 
+mnp-hant-m	true	ZHT 
+mnp-hant-mo	true	ZHTM,ZHH 
+mnp-hant-mo-	true	ZHTM,ZHH 
+mnp-hant-mo--	true	ZHTM,ZHH 
+mnp-hant-mo-f	true	ZHTM,ZHH 
+mnp-hant-mo-fo	true	ZHTM,ZHH 
+mnp-hant-mo-fon	true	ZHTM,ZHH 
+mnp-hant-mo-foni	true	ZHTM,ZHH 
+mnp-hant-mo-fonip	true	ZHTM,ZHH 
+mnp-hant-mo-fonipa	true	IPPH
+mnp-hant-mo-fonipa--	true	IPPH
+mnp-hant-mo-fonipa-latn-us	true	IPPH
+mnp-hant-mo-fonipa-us	true	IPPH
+mnp-hant-mo-fonipa-x	true	IPPH
+mnp-hant-mo-fonipa1	true	ZHTM,ZHH 
+mnp-hant-mo-fonipax	true	ZHTM,ZHH 
+mnp-hant-mo-latn-us	true	ZHTM,ZHH 
+mnp-hant-mo-us	true	ZHTM,ZHH 
+mnp-hant-mo-x	true	ZHTM,ZHH 
+mnp-hant-mo1	true	ZHT 
+mnp-hant-mox	true	ZHT 
+mnp-hant-us	true	ZHT 
+mnp-hant-x	true	ZHT 
+mnp-hant1	false	
+mnp-hantx	false	
+mnp-x	false	
+mnp-x-	false	
+mnp-x--	false	
+mnp-x-h	false	
+mnp-x-hk	true	ZHH 
+mnp-x-hk--	true	ZHH 
+mnp-x-hk-latn-us	true	ZHH 
+mnp-x-hk-us	true	ZHH 
+mnp-x-hk-x	true	ZHH 
+mnp-x-hk1	false	
+mnp-x-hkx	false	
+mnp-x-latn-us	false	
+mnp-x-m	false	
+mnp-x-mo	true	ZHTM,ZHH 
+mnp-x-mo--	true	ZHTM,ZHH 
+mnp-x-mo-latn-us	true	ZHTM,ZHH 
+mnp-x-mo-us	true	ZHTM,ZHH 
+mnp-x-mo-x	true	ZHTM,ZHH 
+mnp-x-mo1	false	
+mnp-x-mox	false	
+mnp-x-t	false	
+mnp-x-tw	true	ZHT 
+mnp-x-tw--	true	ZHT 
+mnp-x-tw-latn-us	true	ZHT 
+mnp-x-tw-us	true	ZHT 
+mnp-x-tw-x	true	ZHT 
+mnp-x-tw1	false	
+mnp-x-twx	false	
+mnp-x-us	false	
+mnp-x-x	false	
+mnp-x1	false	
+mnp-xx	false	
+mnw	false	
+mnw-	false	
+mnw--	false	
+mnw---	false	
+mnw--l	false	
+mnw--la	false	
+mnw--lat	false	
+mnw--latn	false	
+mnw--latn-	false	
+mnw--latn-t	false	
+mnw--latn-th	true	MONT
+mnw--latn-th-	true	MONT
+mnw--latn-th-x	true	MONT
+mnw--latn-th-x--	true	MONT
+mnw--latn-th-x-latn-us	true	MONT
+mnw--latn-th-x-us	true	MONT
+mnw--latn-th-x-x	true	MONT
+mnw--latn-th-x1	true	MONT
+mnw--latn-th-xx	true	MONT
+mnw--latn-us	false	
+mnw--latn-x	false	
+mnw--latn-x-	false	
+mnw--latn-x-t	false	
+mnw--latn-x-th	true	MONT
+mnw--latn-x-th--	true	MONT
+mnw--latn-x-th-latn-us	true	MONT
+mnw--latn-x-th-us	true	MONT
+mnw--latn-x-th-x	true	MONT
+mnw--latn-x-th1	false	
+mnw--latn-x-thx	false	
+mnw--t	false	
+mnw--th	true	MONT
+mnw--th--	true	MONT
+mnw--th-latn-us	true	MONT
+mnw--th-us	true	MONT
+mnw--th-x	true	MONT
+mnw--th1	false	
+mnw--thx	false	
+mnw--thx--	false	
+mnw--thx-latn-us	false	
+mnw--thx-us	false	
+mnw--thx-x	false	
+mnw--thx1	false	
+mnw--thxx	false	
+mnw--us	false	
+mnw--x	false	
+mnw-1	false	
+mnw-x	false	
+mnw-x-	false	
+mnw-x--	false	
+mnw-x-latn-us	false	
+mnw-x-t	false	
+mnw-x-th	true	MONT
+mnw-x-th--	true	MONT
+mnw-x-th-latn-us	true	MONT
+mnw-x-th-us	true	MONT
+mnw-x-th-x	true	MONT
+mnw-x-th1	false	
+mnw-x-thx	false	
+mnw-x-us	false	
+mnw-x-x	false	
+mnw-x1	false	
+mnw-xx	false	
+n	false	
+na	false	
+nan	false	
+nan-	false	
+nan--	false	
+nan---	false	
+nan--h	false	
+nan--hk	true	ZHH 
+nan--hk--	true	ZHH 
+nan--hk-latn-us	true	ZHH 
+nan--hk-us	true	ZHH 
+nan--hk-x	true	ZHH 
+nan--hk1	false	
+nan--hkx	false	
+nan--hkx--	false	
+nan--hkx-latn-us	false	
+nan--hkx-us	false	
+nan--hkx-x	false	
+nan--hkx1	false	
+nan--hkxx	false	
+nan--l	false	
+nan--la	false	
+nan--lat	false	
+nan--latn	false	
+nan--latn-	false	
+nan--latn-h	false	
+nan--latn-hk	true	ZHH 
+nan--latn-hk-	true	ZHH 
+nan--latn-hk-x	true	ZHH 
+nan--latn-hk-x--	true	ZHH 
+nan--latn-hk-x-latn-us	true	ZHH 
+nan--latn-hk-x-us	true	ZHH 
+nan--latn-hk-x-x	true	ZHH 
+nan--latn-hk-x1	true	ZHH 
+nan--latn-hk-xx	true	ZHH 
+nan--latn-m	false	
+nan--latn-mo	true	ZHTM,ZHH 
+nan--latn-mo-	true	ZHTM,ZHH 
+nan--latn-mo-x	true	ZHTM,ZHH 
+nan--latn-mo-x--	true	ZHTM,ZHH 
+nan--latn-mo-x-latn-us	true	ZHTM,ZHH 
+nan--latn-mo-x-us	true	ZHTM,ZHH 
+nan--latn-mo-x-x	true	ZHTM,ZHH 
+nan--latn-mo-x1	true	ZHTM,ZHH 
+nan--latn-mo-xx	true	ZHTM,ZHH 
+nan--latn-t	false	
+nan--latn-tw	true	ZHT 
+nan--latn-tw-	true	ZHT 
+nan--latn-tw-x	true	ZHT 
+nan--latn-tw-x--	true	ZHT 
+nan--latn-tw-x-latn-us	true	ZHT 
+nan--latn-tw-x-us	true	ZHT 
+nan--latn-tw-x-x	true	ZHT 
+nan--latn-tw-x1	true	ZHT 
+nan--latn-tw-xx	true	ZHT 
+nan--latn-us	false	
+nan--latn-x	false	
+nan--latn-x-	false	
+nan--latn-x-h	false	
+nan--latn-x-hk	true	ZHH 
+nan--latn-x-hk--	true	ZHH 
+nan--latn-x-hk-latn-us	true	ZHH 
+nan--latn-x-hk-us	true	ZHH 
+nan--latn-x-hk-x	true	ZHH 
+nan--latn-x-hk1	false	
+nan--latn-x-hkx	false	
+nan--latn-x-m	false	
+nan--latn-x-mo	true	ZHTM,ZHH 
+nan--latn-x-mo--	true	ZHTM,ZHH 
+nan--latn-x-mo-latn-us	true	ZHTM,ZHH 
+nan--latn-x-mo-us	true	ZHTM,ZHH 
+nan--latn-x-mo-x	true	ZHTM,ZHH 
+nan--latn-x-mo1	false	
+nan--latn-x-mox	false	
+nan--latn-x-t	false	
+nan--latn-x-tw	true	ZHT 
+nan--latn-x-tw--	true	ZHT 
+nan--latn-x-tw-latn-us	true	ZHT 
+nan--latn-x-tw-us	true	ZHT 
+nan--latn-x-tw-x	true	ZHT 
+nan--latn-x-tw1	false	
+nan--latn-x-twx	false	
+nan--m	false	
+nan--mo	true	ZHTM,ZHH 
+nan--mo--	true	ZHTM,ZHH 
+nan--mo-latn-us	true	ZHTM,ZHH 
+nan--mo-us	true	ZHTM,ZHH 
+nan--mo-x	true	ZHTM,ZHH 
+nan--mo1	false	
+nan--mox	false	
+nan--mox--	false	
+nan--mox-latn-us	false	
+nan--mox-us	false	
+nan--mox-x	false	
+nan--mox1	false	
+nan--moxx	false	
+nan--t	false	
+nan--tw	true	ZHT 
+nan--tw--	true	ZHT 
+nan--tw-latn-us	true	ZHT 
+nan--tw-us	true	ZHT 
+nan--tw-x	true	ZHT 
+nan--tw1	false	
+nan--twx	false	
+nan--twx--	false	
+nan--twx-latn-us	false	
+nan--twx-us	false	
+nan--twx-x	false	
+nan--twx1	false	
+nan--twxx	false	
+nan--us	false	
+nan--x	false	
+nan-1	false	
+nan-h	false	
+nan-ha	false	
+nan-han	false	
+nan-hans	true	ZHS 
+nan-hans-	true	ZHS 
+nan-hans--	true	ZHS 
+nan-hans-f	true	ZHS 
+nan-hans-fo	true	ZHS 
+nan-hans-fon	true	ZHS 
+nan-hans-foni	true	ZHS 
+nan-hans-fonip	true	ZHS 
+nan-hans-fonipa	true	IPPH
+nan-hans-fonipa--	true	IPPH
+nan-hans-fonipa-latn-us	true	IPPH
+nan-hans-fonipa-us	true	IPPH
+nan-hans-fonipa-x	true	IPPH
+nan-hans-fonipa1	true	ZHS 
+nan-hans-fonipax	true	ZHS 
+nan-hans-latn-us	true	ZHS 
+nan-hans-us	true	ZHS 
+nan-hans-x	true	ZHS 
+nan-hans1	false	
+nan-hansx	false	
+nan-hant	true	ZHT 
+nan-hant-	true	ZHT 
+nan-hant--	true	ZHT 
+nan-hant-f	true	ZHT 
+nan-hant-fo	true	ZHT 
+nan-hant-fon	true	ZHT 
+nan-hant-foni	true	ZHT 
+nan-hant-fonip	true	ZHT 
+nan-hant-fonipa	true	IPPH
+nan-hant-fonipa--	true	IPPH
+nan-hant-fonipa-latn-us	true	IPPH
+nan-hant-fonipa-us	true	IPPH
+nan-hant-fonipa-x	true	IPPH
+nan-hant-fonipa1	true	ZHT 
+nan-hant-fonipax	true	ZHT 
+nan-hant-h	true	ZHT 
+nan-hant-hk	true	ZHH 
+nan-hant-hk-	true	ZHH 
+nan-hant-hk--	true	ZHH 
+nan-hant-hk-f	true	ZHH 
+nan-hant-hk-fo	true	ZHH 
+nan-hant-hk-fon	true	ZHH 
+nan-hant-hk-foni	true	ZHH 
+nan-hant-hk-fonip	true	ZHH 
+nan-hant-hk-fonipa	true	IPPH
+nan-hant-hk-fonipa--	true	IPPH
+nan-hant-hk-fonipa-latn-us	true	IPPH
+nan-hant-hk-fonipa-us	true	IPPH
+nan-hant-hk-fonipa-x	true	IPPH
+nan-hant-hk-fonipa1	true	ZHH 
+nan-hant-hk-fonipax	true	ZHH 
+nan-hant-hk-latn-us	true	ZHH 
+nan-hant-hk-us	true	ZHH 
+nan-hant-hk-x	true	ZHH 
+nan-hant-hk1	true	ZHT 
+nan-hant-hkx	true	ZHT 
+nan-hant-latn-us	true	ZHT 
+nan-hant-m	true	ZHT 
+nan-hant-mo	true	ZHTM,ZHH 
+nan-hant-mo-	true	ZHTM,ZHH 
+nan-hant-mo--	true	ZHTM,ZHH 
+nan-hant-mo-f	true	ZHTM,ZHH 
+nan-hant-mo-fo	true	ZHTM,ZHH 
+nan-hant-mo-fon	true	ZHTM,ZHH 
+nan-hant-mo-foni	true	ZHTM,ZHH 
+nan-hant-mo-fonip	true	ZHTM,ZHH 
+nan-hant-mo-fonipa	true	IPPH
+nan-hant-mo-fonipa--	true	IPPH
+nan-hant-mo-fonipa-latn-us	true	IPPH
+nan-hant-mo-fonipa-us	true	IPPH
+nan-hant-mo-fonipa-x	true	IPPH
+nan-hant-mo-fonipa1	true	ZHTM,ZHH 
+nan-hant-mo-fonipax	true	ZHTM,ZHH 
+nan-hant-mo-latn-us	true	ZHTM,ZHH 
+nan-hant-mo-us	true	ZHTM,ZHH 
+nan-hant-mo-x	true	ZHTM,ZHH 
+nan-hant-mo1	true	ZHT 
+nan-hant-mox	true	ZHT 
+nan-hant-us	true	ZHT 
+nan-hant-x	true	ZHT 
+nan-hant1	false	
+nan-hantx	false	
+nan-x	false	
+nan-x-	false	
+nan-x--	false	
+nan-x-h	false	
+nan-x-hk	true	ZHH 
+nan-x-hk--	true	ZHH 
+nan-x-hk-latn-us	true	ZHH 
+nan-x-hk-us	true	ZHH 
+nan-x-hk-x	true	ZHH 
+nan-x-hk1	false	
+nan-x-hkx	false	
+nan-x-latn-us	false	
+nan-x-m	false	
+nan-x-mo	true	ZHTM,ZHH 
+nan-x-mo--	true	ZHTM,ZHH 
+nan-x-mo-latn-us	true	ZHTM,ZHH 
+nan-x-mo-us	true	ZHTM,ZHH 
+nan-x-mo-x	true	ZHTM,ZHH 
+nan-x-mo1	false	
+nan-x-mox	false	
+nan-x-t	false	
+nan-x-tw	true	ZHT 
+nan-x-tw--	true	ZHT 
+nan-x-tw-latn-us	true	ZHT 
+nan-x-tw-us	true	ZHT 
+nan-x-tw-x	true	ZHT 
+nan-x-tw1	false	
+nan-x-twx	false	
+nan-x-us	false	
+nan-x-x	false	
+nan-x1	false	
+nan-xx	false	
+no	false	
+no-	false	
+no-b	false	
+no-bo	false	
+no-bok	true	NOR 
+no-bok-	false	
+no-bok--	false	
+no-bok-f	false	
+no-bok-fo	false	
+no-bok-fon	false	
+no-bok-foni	false	
+no-bok-fonip	false	
+no-bok-fonipa	true	IPPH
+no-bok-fonipa--	true	IPPH
+no-bok-fonipa-latn-us	true	IPPH
+no-bok-fonipa-us	true	IPPH
+no-bok-fonipa-x	true	IPPH
+no-bok-fonipa1	false	
+no-bok-fonipax	false	
+no-bok-latn-us	false	
+no-bok-us	false	
+no-bok-x	false	
+no-bok1	false	
+no-bokx	false	
+no-n	false	
+no-ny	false	
+no-nyn	true	NYN 
+no-nyn-	false	
+no-nyn--	false	
+no-nyn-f	false	
+no-nyn-fo	false	
+no-nyn-fon	false	
+no-nyn-foni	false	
+no-nyn-fonip	false	
+no-nyn-fonipa	true	IPPH
+no-nyn-fonipa--	true	IPPH
+no-nyn-fonipa-latn-us	true	IPPH
+no-nyn-fonipa-us	true	IPPH
+no-nyn-fonipa-x	true	IPPH
+no-nyn-fonipa1	false	
+no-nyn-fonipax	false	
+no-nyn-latn-us	false	
+no-nyn-us	false	
+no-nyn-x	false	
+no-nyn1	false	
+no-nynx	false	
+p	false	
+po	false	
+pol	false	
+poly	false	
+polyt	false	
+polyto	false	
+polyton	false	
+polyton--	false	
+polyton-latn-us	false	
+polyton-us	false	
+polyton-x	false	
+polyton1	false	
+polytonx	false	
+pr	false	
+pro	false	
+prov	false	
+prove	false	
+proven	false	
+provenc	false	
+provenc--	false	
+provenc-latn-us	false	
+provenc-us	false	
+provenc-x	false	
+provenc1	false	
+provencx	false	
+r	false	
+ro	false	
+ro-	false	
+ro--	false	
+ro---	false	
+ro--l	false	
+ro--la	false	
+ro--lat	false	
+ro--latn	false	
+ro--latn-	false	
+ro--latn-m	false	
+ro--latn-md	true	MOL ,ROM 
+ro--latn-md-	true	MOL ,ROM 
+ro--latn-md-x	true	MOL ,ROM 
+ro--latn-md-x--	true	MOL ,ROM 
+ro--latn-md-x-latn-us	true	MOL ,ROM 
+ro--latn-md-x-us	true	MOL ,ROM 
+ro--latn-md-x-x	true	MOL ,ROM 
+ro--latn-md-x1	true	MOL ,ROM 
+ro--latn-md-xx	true	MOL ,ROM 
+ro--latn-us	false	
+ro--latn-x	false	
+ro--latn-x-	false	
+ro--latn-x-m	false	
+ro--latn-x-md	true	MOL ,ROM 
+ro--latn-x-md--	true	MOL ,ROM 
+ro--latn-x-md-latn-us	true	MOL ,ROM 
+ro--latn-x-md-us	true	MOL ,ROM 
+ro--latn-x-md-x	true	MOL ,ROM 
+ro--latn-x-md1	false	
+ro--latn-x-mdx	false	
+ro--m	false	
+ro--md	true	MOL ,ROM 
+ro--md--	true	MOL ,ROM 
+ro--md-latn-us	true	MOL ,ROM 
+ro--md-us	true	MOL ,ROM 
+ro--md-x	true	MOL ,ROM 
+ro--md1	false	
+ro--mdx	false	
+ro--mdx--	false	
+ro--mdx-latn-us	false	
+ro--mdx-us	false	
+ro--mdx-x	false	
+ro--mdx1	false	
+ro--mdxx	false	
+ro--us	false	
+ro--x	false	
+ro-1	false	
+ro-x	false	
+ro-x-	false	
+ro-x--	false	
+ro-x-latn-us	false	
+ro-x-m	false	
+ro-x-md	true	MOL ,ROM 
+ro-x-md--	true	MOL ,ROM 
+ro-x-md-latn-us	true	MOL ,ROM 
+ro-x-md-us	true	MOL ,ROM 
+ro-x-md-x	true	MOL ,ROM 
+ro-x-md1	false	
+ro-x-mdx	false	
+ro-x-us	false	
+ro-x-x	false	
+ro-x1	false	
+ro-xx	false	
+s	false	
+sj	false	
+sjc	false	
+sjc-	false	
+sjc--	false	
+sjc---	false	
+sjc--h	false	
+sjc--hk	true	ZHH 
+sjc--hk--	true	ZHH 
+sjc--hk-latn-us	true	ZHH 
+sjc--hk-us	true	ZHH 
+sjc--hk-x	true	ZHH 
+sjc--hk1	false	
+sjc--hkx	false	
+sjc--hkx--	false	
+sjc--hkx-latn-us	false	
+sjc--hkx-us	false	
+sjc--hkx-x	false	
+sjc--hkx1	false	
+sjc--hkxx	false	
+sjc--l	false	
+sjc--la	false	
+sjc--lat	false	
+sjc--latn	false	
+sjc--latn-	false	
+sjc--latn-h	false	
+sjc--latn-hk	true	ZHH 
+sjc--latn-hk-	true	ZHH 
+sjc--latn-hk-x	true	ZHH 
+sjc--latn-hk-x--	true	ZHH 
+sjc--latn-hk-x-latn-us	true	ZHH 
+sjc--latn-hk-x-us	true	ZHH 
+sjc--latn-hk-x-x	true	ZHH 
+sjc--latn-hk-x1	true	ZHH 
+sjc--latn-hk-xx	true	ZHH 
+sjc--latn-m	false	
+sjc--latn-mo	true	ZHTM,ZHH 
+sjc--latn-mo-	true	ZHTM,ZHH 
+sjc--latn-mo-x	true	ZHTM,ZHH 
+sjc--latn-mo-x--	true	ZHTM,ZHH 
+sjc--latn-mo-x-latn-us	true	ZHTM,ZHH 
+sjc--latn-mo-x-us	true	ZHTM,ZHH 
+sjc--latn-mo-x-x	true	ZHTM,ZHH 
+sjc--latn-mo-x1	true	ZHTM,ZHH 
+sjc--latn-mo-xx	true	ZHTM,ZHH 
+sjc--latn-t	false	
+sjc--latn-tw	true	ZHT 
+sjc--latn-tw-	true	ZHT 
+sjc--latn-tw-x	true	ZHT 
+sjc--latn-tw-x--	true	ZHT 
+sjc--latn-tw-x-latn-us	true	ZHT 
+sjc--latn-tw-x-us	true	ZHT 
+sjc--latn-tw-x-x	true	ZHT 
+sjc--latn-tw-x1	true	ZHT 
+sjc--latn-tw-xx	true	ZHT 
+sjc--latn-us	false	
+sjc--latn-x	false	
+sjc--latn-x-	false	
+sjc--latn-x-h	false	
+sjc--latn-x-hk	true	ZHH 
+sjc--latn-x-hk--	true	ZHH 
+sjc--latn-x-hk-latn-us	true	ZHH 
+sjc--latn-x-hk-us	true	ZHH 
+sjc--latn-x-hk-x	true	ZHH 
+sjc--latn-x-hk1	false	
+sjc--latn-x-hkx	false	
+sjc--latn-x-m	false	
+sjc--latn-x-mo	true	ZHTM,ZHH 
+sjc--latn-x-mo--	true	ZHTM,ZHH 
+sjc--latn-x-mo-latn-us	true	ZHTM,ZHH 
+sjc--latn-x-mo-us	true	ZHTM,ZHH 
+sjc--latn-x-mo-x	true	ZHTM,ZHH 
+sjc--latn-x-mo1	false	
+sjc--latn-x-mox	false	
+sjc--latn-x-t	false	
+sjc--latn-x-tw	true	ZHT 
+sjc--latn-x-tw--	true	ZHT 
+sjc--latn-x-tw-latn-us	true	ZHT 
+sjc--latn-x-tw-us	true	ZHT 
+sjc--latn-x-tw-x	true	ZHT 
+sjc--latn-x-tw1	false	
+sjc--latn-x-twx	false	
+sjc--m	false	
+sjc--mo	true	ZHTM,ZHH 
+sjc--mo--	true	ZHTM,ZHH 
+sjc--mo-latn-us	true	ZHTM,ZHH 
+sjc--mo-us	true	ZHTM,ZHH 
+sjc--mo-x	true	ZHTM,ZHH 
+sjc--mo1	false	
+sjc--mox	false	
+sjc--mox--	false	
+sjc--mox-latn-us	false	
+sjc--mox-us	false	
+sjc--mox-x	false	
+sjc--mox1	false	
+sjc--moxx	false	
+sjc--t	false	
+sjc--tw	true	ZHT 
+sjc--tw--	true	ZHT 
+sjc--tw-latn-us	true	ZHT 
+sjc--tw-us	true	ZHT 
+sjc--tw-x	true	ZHT 
+sjc--tw1	false	
+sjc--twx	false	
+sjc--twx--	false	
+sjc--twx-latn-us	false	
+sjc--twx-us	false	
+sjc--twx-x	false	
+sjc--twx1	false	
+sjc--twxx	false	
+sjc--us	false	
+sjc--x	false	
+sjc-1	false	
+sjc-h	false	
+sjc-ha	false	
+sjc-han	false	
+sjc-hans	true	ZHS 
+sjc-hans-	true	ZHS 
+sjc-hans--	true	ZHS 
+sjc-hans-f	true	ZHS 
+sjc-hans-fo	true	ZHS 
+sjc-hans-fon	true	ZHS 
+sjc-hans-foni	true	ZHS 
+sjc-hans-fonip	true	ZHS 
+sjc-hans-fonipa	true	IPPH
+sjc-hans-fonipa--	true	IPPH
+sjc-hans-fonipa-latn-us	true	IPPH
+sjc-hans-fonipa-us	true	IPPH
+sjc-hans-fonipa-x	true	IPPH
+sjc-hans-fonipa1	true	ZHS 
+sjc-hans-fonipax	true	ZHS 
+sjc-hans-latn-us	true	ZHS 
+sjc-hans-us	true	ZHS 
+sjc-hans-x	true	ZHS 
+sjc-hans1	false	
+sjc-hansx	false	
+sjc-hant	true	ZHT 
+sjc-hant-	true	ZHT 
+sjc-hant--	true	ZHT 
+sjc-hant-f	true	ZHT 
+sjc-hant-fo	true	ZHT 
+sjc-hant-fon	true	ZHT 
+sjc-hant-foni	true	ZHT 
+sjc-hant-fonip	true	ZHT 
+sjc-hant-fonipa	true	IPPH
+sjc-hant-fonipa--	true	IPPH
+sjc-hant-fonipa-latn-us	true	IPPH
+sjc-hant-fonipa-us	true	IPPH
+sjc-hant-fonipa-x	true	IPPH
+sjc-hant-fonipa1	true	ZHT 
+sjc-hant-fonipax	true	ZHT 
+sjc-hant-h	true	ZHT 
+sjc-hant-hk	true	ZHH 
+sjc-hant-hk-	true	ZHH 
+sjc-hant-hk--	true	ZHH 
+sjc-hant-hk-f	true	ZHH 
+sjc-hant-hk-fo	true	ZHH 
+sjc-hant-hk-fon	true	ZHH 
+sjc-hant-hk-foni	true	ZHH 
+sjc-hant-hk-fonip	true	ZHH 
+sjc-hant-hk-fonipa	true	IPPH
+sjc-hant-hk-fonipa--	true	IPPH
+sjc-hant-hk-fonipa-latn-us	true	IPPH
+sjc-hant-hk-fonipa-us	true	IPPH
+sjc-hant-hk-fonipa-x	true	IPPH
+sjc-hant-hk-fonipa1	true	ZHH 
+sjc-hant-hk-fonipax	true	ZHH 
+sjc-hant-hk-latn-us	true	ZHH 
+sjc-hant-hk-us	true	ZHH 
+sjc-hant-hk-x	true	ZHH 
+sjc-hant-hk1	true	ZHT 
+sjc-hant-hkx	true	ZHT 
+sjc-hant-latn-us	true	ZHT 
+sjc-hant-m	true	ZHT 
+sjc-hant-mo	true	ZHTM,ZHH 
+sjc-hant-mo-	true	ZHTM,ZHH 
+sjc-hant-mo--	true	ZHTM,ZHH 
+sjc-hant-mo-f	true	ZHTM,ZHH 
+sjc-hant-mo-fo	true	ZHTM,ZHH 
+sjc-hant-mo-fon	true	ZHTM,ZHH 
+sjc-hant-mo-foni	true	ZHTM,ZHH 
+sjc-hant-mo-fonip	true	ZHTM,ZHH 
+sjc-hant-mo-fonipa	true	IPPH
+sjc-hant-mo-fonipa--	true	IPPH
+sjc-hant-mo-fonipa-latn-us	true	IPPH
+sjc-hant-mo-fonipa-us	true	IPPH
+sjc-hant-mo-fonipa-x	true	IPPH
+sjc-hant-mo-fonipa1	true	ZHTM,ZHH 
+sjc-hant-mo-fonipax	true	ZHTM,ZHH 
+sjc-hant-mo-latn-us	true	ZHTM,ZHH 
+sjc-hant-mo-us	true	ZHTM,ZHH 
+sjc-hant-mo-x	true	ZHTM,ZHH 
+sjc-hant-mo1	true	ZHT 
+sjc-hant-mox	true	ZHT 
+sjc-hant-us	true	ZHT 
+sjc-hant-x	true	ZHT 
+sjc-hant1	false	
+sjc-hantx	false	
+sjc-x	false	
+sjc-x-	false	
+sjc-x--	false	
+sjc-x-h	false	
+sjc-x-hk	true	ZHH 
+sjc-x-hk--	true	ZHH 
+sjc-x-hk-latn-us	true	ZHH 
+sjc-x-hk-us	true	ZHH 
+sjc-x-hk-x	true	ZHH 
+sjc-x-hk1	false	
+sjc-x-hkx	false	
+sjc-x-latn-us	false	
+sjc-x-m	false	
+sjc-x-mo	true	ZHTM,ZHH 
+sjc-x-mo--	true	ZHTM,ZHH 
+sjc-x-mo-latn-us	true	ZHTM,ZHH 
+sjc-x-mo-us	true	ZHTM,ZHH 
+sjc-x-mo-x	true	ZHTM,ZHH 
+sjc-x-mo1	false	
+sjc-x-mox	false	
+sjc-x-t	false	
+sjc-x-tw	true	ZHT 
+sjc-x-tw--	true	ZHT 
+sjc-x-tw-latn-us	true	ZHT 
+sjc-x-tw-us	true	ZHT 
+sjc-x-tw-x	true	ZHT 
+sjc-x-tw1	false	
+sjc-x-twx	false	
+sjc-x-us	false	
+sjc-x-x	false	
+sjc-x1	false	
+sjc-xx	false	
+sr	false	
+sr-	false	
+sr-l	false	
+sr-la	false	
+sr-lat	false	
+sr-latn	false	
+sr-latn--	false	
+sr-latn-latn-us	false	
+sr-latn-us	false	
+sr-latn-x	false	
+sr-latn1	false	
+sr-latnx	false	
+sy	false	
+syr	false	
+syre	false	
+syre--	false	
+syre-latn-us	false	
+syre-us	false	
+syre-x	false	
+syre1	false	
+syrex	false	
+syrj	false	
+syrj--	false	
+syrj-latn-us	false	
+syrj-us	false	
+syrj-x	false	
+syrj1	false	
+syrjx	false	
+syrn	false	
+syrn--	false	
+syrn-latn-us	false	
+syrn-us	false	
+syrn-x	false	
+syrn1	false	
+syrnx	false	
+w	false	
+wu	false	
+wuu	false	
+wuu-	false	
+wuu--	false	
+wuu---	false	
+wuu--h	false	
+wuu--hk	true	ZHH 
+wuu--hk--	true	ZHH 
+wuu--hk-latn-us	true	ZHH 
+wuu--hk-us	true	ZHH 
+wuu--hk-x	true	ZHH 
+wuu--hk1	false	
+wuu--hkx	false	
+wuu--hkx--	false	
+wuu--hkx-latn-us	false	
+wuu--hkx-us	false	
+wuu--hkx-x	false	
+wuu--hkx1	false	
+wuu--hkxx	false	
+wuu--l	false	
+wuu--la	false	
+wuu--lat	false	
+wuu--latn	false	
+wuu--latn-	false	
+wuu--latn-h	false	
+wuu--latn-hk	true	ZHH 
+wuu--latn-hk-	true	ZHH 
+wuu--latn-hk-x	true	ZHH 
+wuu--latn-hk-x--	true	ZHH 
+wuu--latn-hk-x-latn-us	true	ZHH 
+wuu--latn-hk-x-us	true	ZHH 
+wuu--latn-hk-x-x	true	ZHH 
+wuu--latn-hk-x1	true	ZHH 
+wuu--latn-hk-xx	true	ZHH 
+wuu--latn-m	false	
+wuu--latn-mo	true	ZHTM,ZHH 
+wuu--latn-mo-	true	ZHTM,ZHH 
+wuu--latn-mo-x	true	ZHTM,ZHH 
+wuu--latn-mo-x--	true	ZHTM,ZHH 
+wuu--latn-mo-x-latn-us	true	ZHTM,ZHH 
+wuu--latn-mo-x-us	true	ZHTM,ZHH 
+wuu--latn-mo-x-x	true	ZHTM,ZHH 
+wuu--latn-mo-x1	true	ZHTM,ZHH 
+wuu--latn-mo-xx	true	ZHTM,ZHH 
+wuu--latn-t	false	
+wuu--latn-tw	true	ZHT 
+wuu--latn-tw-	true	ZHT 
+wuu--latn-tw-x	true	ZHT 
+wuu--latn-tw-x--	true	ZHT 
+wuu--latn-tw-x-latn-us	true	ZHT 
+wuu--latn-tw-x-us	true	ZHT 
+wuu--latn-tw-x-x	true	ZHT 
+wuu--latn-tw-x1	true	ZHT 
+wuu--latn-tw-xx	true	ZHT 
+wuu--latn-us	false	
+wuu--latn-x	false	
+wuu--latn-x-	false	
+wuu--latn-x-h	false	
+wuu--latn-x-hk	true	ZHH 
+wuu--latn-x-hk--	true	ZHH 
+wuu--latn-x-hk-latn-us	true	ZHH 
+wuu--latn-x-hk-us	true	ZHH 
+wuu--latn-x-hk-x	true	ZHH 
+wuu--latn-x-hk1	false	
+wuu--latn-x-hkx	false	
+wuu--latn-x-m	false	
+wuu--latn-x-mo	true	ZHTM,ZHH 
+wuu--latn-x-mo--	true	ZHTM,ZHH 
+wuu--latn-x-mo-latn-us	true	ZHTM,ZHH 
+wuu--latn-x-mo-us	true	ZHTM,ZHH 
+wuu--latn-x-mo-x	true	ZHTM,ZHH 
+wuu--latn-x-mo1	false	
+wuu--latn-x-mox	false	
+wuu--latn-x-t	false	
+wuu--latn-x-tw	true	ZHT 
+wuu--latn-x-tw--	true	ZHT 
+wuu--latn-x-tw-latn-us	true	ZHT 
+wuu--latn-x-tw-us	true	ZHT 
+wuu--latn-x-tw-x	true	ZHT 
+wuu--latn-x-tw1	false	
+wuu--latn-x-twx	false	
+wuu--m	false	
+wuu--mo	true	ZHTM,ZHH 
+wuu--mo--	true	ZHTM,ZHH 
+wuu--mo-latn-us	true	ZHTM,ZHH 
+wuu--mo-us	true	ZHTM,ZHH 
+wuu--mo-x	true	ZHTM,ZHH 
+wuu--mo1	false	
+wuu--mox	false	
+wuu--mox--	false	
+wuu--mox-latn-us	false	
+wuu--mox-us	false	
+wuu--mox-x	false	
+wuu--mox1	false	
+wuu--moxx	false	
+wuu--t	false	
+wuu--tw	true	ZHT 
+wuu--tw--	true	ZHT 
+wuu--tw-latn-us	true	ZHT 
+wuu--tw-us	true	ZHT 
+wuu--tw-x	true	ZHT 
+wuu--tw1	false	
+wuu--twx	false	
+wuu--twx--	false	
+wuu--twx-latn-us	false	
+wuu--twx-us	false	
+wuu--twx-x	false	
+wuu--twx1	false	
+wuu--twxx	false	
+wuu--us	false	
+wuu--x	false	
+wuu-1	false	
+wuu-h	false	
+wuu-ha	false	
+wuu-han	false	
+wuu-hans	true	ZHS 
+wuu-hans-	true	ZHS 
+wuu-hans--	true	ZHS 
+wuu-hans-f	true	ZHS 
+wuu-hans-fo	true	ZHS 
+wuu-hans-fon	true	ZHS 
+wuu-hans-foni	true	ZHS 
+wuu-hans-fonip	true	ZHS 
+wuu-hans-fonipa	true	IPPH
+wuu-hans-fonipa--	true	IPPH
+wuu-hans-fonipa-latn-us	true	IPPH
+wuu-hans-fonipa-us	true	IPPH
+wuu-hans-fonipa-x	true	IPPH
+wuu-hans-fonipa1	true	ZHS 
+wuu-hans-fonipax	true	ZHS 
+wuu-hans-latn-us	true	ZHS 
+wuu-hans-us	true	ZHS 
+wuu-hans-x	true	ZHS 
+wuu-hans1	false	
+wuu-hansx	false	
+wuu-hant	true	ZHT 
+wuu-hant-	true	ZHT 
+wuu-hant--	true	ZHT 
+wuu-hant-f	true	ZHT 
+wuu-hant-fo	true	ZHT 
+wuu-hant-fon	true	ZHT 
+wuu-hant-foni	true	ZHT 
+wuu-hant-fonip	true	ZHT 
+wuu-hant-fonipa	true	IPPH
+wuu-hant-fonipa--	true	IPPH
+wuu-hant-fonipa-latn-us	true	IPPH
+wuu-hant-fonipa-us	true	IPPH
+wuu-hant-fonipa-x	true	IPPH
+wuu-hant-fonipa1	true	ZHT 
+wuu-hant-fonipax	true	ZHT 
+wuu-hant-h	true	ZHT 
+wuu-hant-hk	true	ZHH 
+wuu-hant-hk-	true	ZHH 
+wuu-hant-hk--	true	ZHH 
+wuu-hant-hk-f	true	ZHH 
+wuu-hant-hk-fo	true	ZHH 
+wuu-hant-hk-fon	true	ZHH 
+wuu-hant-hk-foni	true	ZHH 
+wuu-hant-hk-fonip	true	ZHH 
+wuu-hant-hk-fonipa	true	IPPH
+wuu-hant-hk-fonipa--	true	IPPH
+wuu-hant-hk-fonipa-latn-us	true	IPPH
+wuu-hant-hk-fonipa-us	true	IPPH
+wuu-hant-hk-fonipa-x	true	IPPH
+wuu-hant-hk-fonipa1	true	ZHH 
+wuu-hant-hk-fonipax	true	ZHH 
+wuu-hant-hk-latn-us	true	ZHH 
+wuu-hant-hk-us	true	ZHH 
+wuu-hant-hk-x	true	ZHH 
+wuu-hant-hk1	true	ZHT 
+wuu-hant-hkx	true	ZHT 
+wuu-hant-latn-us	true	ZHT 
+wuu-hant-m	true	ZHT 
+wuu-hant-mo	true	ZHTM,ZHH 
+wuu-hant-mo-	true	ZHTM,ZHH 
+wuu-hant-mo--	true	ZHTM,ZHH 
+wuu-hant-mo-f	true	ZHTM,ZHH 
+wuu-hant-mo-fo	true	ZHTM,ZHH 
+wuu-hant-mo-fon	true	ZHTM,ZHH 
+wuu-hant-mo-foni	true	ZHTM,ZHH 
+wuu-hant-mo-fonip	true	ZHTM,ZHH 
+wuu-hant-mo-fonipa	true	IPPH
+wuu-hant-mo-fonipa--	true	IPPH
+wuu-hant-mo-fonipa-latn-us	true	IPPH
+wuu-hant-mo-fonipa-us	true	IPPH
+wuu-hant-mo-fonipa-x	true	IPPH
+wuu-hant-mo-fonipa1	true	ZHTM,ZHH 
+wuu-hant-mo-fonipax	true	ZHTM,ZHH 
+wuu-hant-mo-latn-us	true	ZHTM,ZHH 
+wuu-hant-mo-us	true	ZHTM,ZHH 
+wuu-hant-mo-x	true	ZHTM,ZHH 
+wuu-hant-mo1	true	ZHT 
+wuu-hant-mox	true	ZHT 
+wuu-hant-us	true	ZHT 
+wuu-hant-x	true	ZHT 
+wuu-hant1	false	
+wuu-hantx	false	
+wuu-x	false	
+wuu-x-	false	
+wuu-x--	false	
+wuu-x-h	false	
+wuu-x-hk	true	ZHH 
+wuu-x-hk--	true	ZHH 
+wuu-x-hk-latn-us	true	ZHH 
+wuu-x-hk-us	true	ZHH 
+wuu-x-hk-x	true	ZHH 
+wuu-x-hk1	false	
+wuu-x-hkx	false	
+wuu-x-latn-us	false	
+wuu-x-m	false	
+wuu-x-mo	true	ZHTM,ZHH 
+wuu-x-mo--	true	ZHTM,ZHH 
+wuu-x-mo-latn-us	true	ZHTM,ZHH 
+wuu-x-mo-us	true	ZHTM,ZHH 
+wuu-x-mo-x	true	ZHTM,ZHH 
+wuu-x-mo1	false	
+wuu-x-mox	false	
+wuu-x-t	false	
+wuu-x-tw	true	ZHT 
+wuu-x-tw--	true	ZHT 
+wuu-x-tw-latn-us	true	ZHT 
+wuu-x-tw-us	true	ZHT 
+wuu-x-tw-x	true	ZHT 
+wuu-x-tw1	false	
+wuu-x-twx	false	
+wuu-x-us	false	
+wuu-x-x	false	
+wuu-x1	false	
+wuu-xx	false	
+x	false	
+x-	false	
+x-arevmda	true	HYE 
+x-f	false	
+x-fo	false	
+x-fon	false	
+x-foni	false	
+x-fonip	false	
+x-fonipa	true	IPPH
+x-fonipa--	true	IPPH
+x-fonipa-latn-us	true	IPPH
+x-fonipa-us	true	IPPH
+x-fonipa-x	true	IPPH
+x-fonipa1	false	
+x-fonipax	false	
+x-fonnapa	true	APPH
+x-fonupa	true	UPPH
+x-geok	true	KGE 
+x-polyton	true	PGR 
+x-provenc	true	PRO 
+x-syre	true	SYRE
+x-syrj	true	SYRJ
+x-syrn	true	SYRN
+xa	false	
+xa-é	false	
+xar	false	
+xarevmda	false	
+xart	false	
+xart-	false	
+xart-l	false	
+xart-lo	false	
+xart-loj	false	
+xart-lojb	false	
+xart-lojba	false	
+xart-lojban	false	
+xart-lojban--	false	
+xart-lojban-fonipa	true	IPPH
+xart-lojban-latn-us	false	
+xart-lojban-us	false	
+xart-lojban-x	false	
+xart-lojban1	false	
+xart-lojbanx	false	
+xc	false	
+xcd	false	
+xcdo	false	
+xcdo-	false	
+xcdo--hk	false	
+xcdo--hkx	false	
+xcdo--latn-hk-x	false	
+xcdo--latn-mo-x	false	
+xcdo--latn-tw-x	false	
+xcdo--latn-x-hk	false	
+xcdo--latn-x-mo	false	
+xcdo--latn-x-tw	false	
+xcdo--mo	false	
+xcdo--mox	false	
+xcdo--tw	false	
+xcdo--twx	false	
+xcdo-h	false	
+xcdo-ha	false	
+xcdo-han	false	
+xcdo-hans	false	
+xcdo-hans--	false	
+xcdo-hans-fonipa	true	IPPH
+xcdo-hans-latn-us	false	
+xcdo-hans-us	false	
+xcdo-hans-x	false	
+xcdo-hans1	false	
+xcdo-hansx	false	
+xcdo-hant	false	
+xcdo-hant-	false	
+xcdo-hant--	false	
+xcdo-hant-fonipa	true	IPPH
+xcdo-hant-h	false	
+xcdo-hant-hk	false	
+xcdo-hant-hk--	false	
+xcdo-hant-hk-fonipa	true	IPPH
+xcdo-hant-hk-latn-us	false	
+xcdo-hant-hk-us	false	
+xcdo-hant-hk-x	false	
+xcdo-hant-hk1	false	
+xcdo-hant-hkx	false	
+xcdo-hant-latn-us	false	
+xcdo-hant-m	false	
+xcdo-hant-mo	false	
+xcdo-hant-mo--	false	
+xcdo-hant-mo-fonipa	true	IPPH
+xcdo-hant-mo-latn-us	false	
+xcdo-hant-mo-us	false	
+xcdo-hant-mo-x	false	
+xcdo-hant-mo1	false	
+xcdo-hant-mox	false	
+xcdo-hant-us	false	
+xcdo-hant-x	false	
+xcdo-hant1	false	
+xcdo-hantx	false	
+xcdo-x	false	
+xcdo-x-hk	false	
+xcdo-x-mo	false	
+xcdo-x-tw	false	
+xcj	false	
+xcjy	false	
+xcjy-	false	
+xcjy--hk	false	
+xcjy--hkx	false	
+xcjy--latn-hk-x	false	
+xcjy--latn-mo-x	false	
+xcjy--latn-tw-x	false	
+xcjy--latn-x-hk	false	
+xcjy--latn-x-mo	false	
+xcjy--latn-x-tw	false	
+xcjy--mo	false	
+xcjy--mox	false	
+xcjy--tw	false	
+xcjy--twx	false	
+xcjy-h	false	
+xcjy-ha	false	
+xcjy-han	false	
+xcjy-hans	false	
+xcjy-hans--	false	
+xcjy-hans-fonipa	true	IPPH
+xcjy-hans-latn-us	false	
+xcjy-hans-us	false	
+xcjy-hans-x	false	
+xcjy-hans1	false	
+xcjy-hansx	false	
+xcjy-hant	false	
+xcjy-hant-	false	
+xcjy-hant--	false	
+xcjy-hant-fonipa	true	IPPH
+xcjy-hant-h	false	
+xcjy-hant-hk	false	
+xcjy-hant-hk--	false	
+xcjy-hant-hk-fonipa	true	IPPH
+xcjy-hant-hk-latn-us	false	
+xcjy-hant-hk-us	false	
+xcjy-hant-hk-x	false	
+xcjy-hant-hk1	false	
+xcjy-hant-hkx	false	
+xcjy-hant-latn-us	false	
+xcjy-hant-m	false	
+xcjy-hant-mo	false	
+xcjy-hant-mo--	false	
+xcjy-hant-mo-fonipa	true	IPPH
+xcjy-hant-mo-latn-us	false	
+xcjy-hant-mo-us	false	
+xcjy-hant-mo-x	false	
+xcjy-hant-mo1	false	
+xcjy-hant-mox	false	
+xcjy-hant-us	false	
+xcjy-hant-x	false	
+xcjy-hant1	false	
+xcjy-hantx	false	
+xcjy-x	false	
+xcjy-x-hk	false	
+xcjy-x-mo	false	
+xcjy-x-tw	false	
+xcm	false	
+xcmn	false	
+xcmn-	false	
+xcmn--hk	false	
+xcmn--hkx	false	
+xcmn--latn-hk-x	false	
+xcmn--latn-mo-x	false	
+xcmn--latn-tw-x	false	
+xcmn--latn-x-hk	false	
+xcmn--latn-x-mo	false	
+xcmn--latn-x-tw	false	
+xcmn--mo	false	
+xcmn--mox	false	
+xcmn--tw	false	
+xcmn--twx	false	
+xcmn-h	false	
+xcmn-ha	false	
+xcmn-han	false	
+xcmn-hans	false	
+xcmn-hans--	false	
+xcmn-hans-fonipa	true	IPPH
+xcmn-hans-latn-us	false	
+xcmn-hans-us	false	
+xcmn-hans-x	false	
+xcmn-hans1	false	
+xcmn-hansx	false	
+xcmn-hant	false	
+xcmn-hant-	false	
+xcmn-hant--	false	
+xcmn-hant-fonipa	true	IPPH
+xcmn-hant-h	false	
+xcmn-hant-hk	false	
+xcmn-hant-hk--	false	
+xcmn-hant-hk-fonipa	true	IPPH
+xcmn-hant-hk-latn-us	false	
+xcmn-hant-hk-us	false	
+xcmn-hant-hk-x	false	
+xcmn-hant-hk1	false	
+xcmn-hant-hkx	false	
+xcmn-hant-latn-us	false	
+xcmn-hant-m	false	
+xcmn-hant-mo	false	
+xcmn-hant-mo--	false	
+xcmn-hant-mo-fonipa	true	IPPH
+xcmn-hant-mo-latn-us	false	
+xcmn-hant-mo-us	false	
+xcmn-hant-mo-x	false	
+xcmn-hant-mo1	false	
+xcmn-hant-mox	false	
+xcmn-hant-us	false	
+xcmn-hant-x	false	
+xcmn-hant1	false	
+xcmn-hantx	false	
+xcmn-x	false	
+xcmn-x-hk	false	
+xcmn-x-mo	false	
+xcmn-x-tw	false	
+xcn	false	
+xcnp	false	
+xcnp-	false	
+xcnp--hk	false	
+xcnp--hkx	false	
+xcnp--latn-hk-x	false	
+xcnp--latn-mo-x	false	
+xcnp--latn-tw-x	false	
+xcnp--latn-x-hk	false	
+xcnp--latn-x-mo	false	
+xcnp--latn-x-tw	false	
+xcnp--mo	false	
+xcnp--mox	false	
+xcnp--tw	false	
+xcnp--twx	false	
+xcnp-h	false	
+xcnp-ha	false	
+xcnp-han	false	
+xcnp-hans	false	
+xcnp-hans--	false	
+xcnp-hans-fonipa	true	IPPH
+xcnp-hans-latn-us	false	
+xcnp-hans-us	false	
+xcnp-hans-x	false	
+xcnp-hans1	false	
+xcnp-hansx	false	
+xcnp-hant	false	
+xcnp-hant-	false	
+xcnp-hant--	false	
+xcnp-hant-fonipa	true	IPPH
+xcnp-hant-h	false	
+xcnp-hant-hk	false	
+xcnp-hant-hk--	false	
+xcnp-hant-hk-fonipa	true	IPPH
+xcnp-hant-hk-latn-us	false	
+xcnp-hant-hk-us	false	
+xcnp-hant-hk-x	false	
+xcnp-hant-hk1	false	
+xcnp-hant-hkx	false	
+xcnp-hant-latn-us	false	
+xcnp-hant-m	false	
+xcnp-hant-mo	false	
+xcnp-hant-mo--	false	
+xcnp-hant-mo-fonipa	true	IPPH
+xcnp-hant-mo-latn-us	false	
+xcnp-hant-mo-us	false	
+xcnp-hant-mo-x	false	
+xcnp-hant-mo1	false	
+xcnp-hant-mox	false	
+xcnp-hant-us	false	
+xcnp-hant-x	false	
+xcnp-hant1	false	
+xcnp-hantx	false	
+xcnp-x	false	
+xcnp-x-hk	false	
+xcnp-x-mo	false	
+xcnp-x-tw	false	
+xcp	false	
+xcpx	false	
+xcpx-	false	
+xcpx--hk	false	
+xcpx--hkx	false	
+xcpx--latn-hk-x	false	
+xcpx--latn-mo-x	false	
+xcpx--latn-tw-x	false	
+xcpx--latn-x-hk	false	
+xcpx--latn-x-mo	false	
+xcpx--latn-x-tw	false	
+xcpx--mo	false	
+xcpx--mox	false	
+xcpx--tw	false	
+xcpx--twx	false	
+xcpx-h	false	
+xcpx-ha	false	
+xcpx-han	false	
+xcpx-hans	false	
+xcpx-hans--	false	
+xcpx-hans-fonipa	true	IPPH
+xcpx-hans-latn-us	false	
+xcpx-hans-us	false	
+xcpx-hans-x	false	
+xcpx-hans1	false	
+xcpx-hansx	false	
+xcpx-hant	false	
+xcpx-hant-	false	
+xcpx-hant--	false	
+xcpx-hant-fonipa	true	IPPH
+xcpx-hant-h	false	
+xcpx-hant-hk	false	
+xcpx-hant-hk--	false	
+xcpx-hant-hk-fonipa	true	IPPH
+xcpx-hant-hk-latn-us	false	
+xcpx-hant-hk-us	false	
+xcpx-hant-hk-x	false	
+xcpx-hant-hk1	false	
+xcpx-hant-hkx	false	
+xcpx-hant-latn-us	false	
+xcpx-hant-m	false	
+xcpx-hant-mo	false	
+xcpx-hant-mo--	false	
+xcpx-hant-mo-fonipa	true	IPPH
+xcpx-hant-mo-latn-us	false	
+xcpx-hant-mo-us	false	
+xcpx-hant-mo-x	false	
+xcpx-hant-mo1	false	
+xcpx-hant-mox	false	
+xcpx-hant-us	false	
+xcpx-hant-x	false	
+xcpx-hant1	false	
+xcpx-hantx	false	
+xcpx-x	false	
+xcpx-x-hk	false	
+xcpx-x-mo	false	
+xcpx-x-tw	false	
+xcs	false	
+xcsp	false	
+xcsp-	false	
+xcsp--hk	false	
+xcsp--hkx	false	
+xcsp--latn-hk-x	false	
+xcsp--latn-mo-x	false	
+xcsp--latn-tw-x	false	
+xcsp--latn-x-hk	false	
+xcsp--latn-x-mo	false	
+xcsp--latn-x-tw	false	
+xcsp--mo	false	
+xcsp--mox	false	
+xcsp--tw	false	
+xcsp--twx	false	
+xcsp-h	false	
+xcsp-ha	false	
+xcsp-han	false	
+xcsp-hans	false	
+xcsp-hans--	false	
+xcsp-hans-fonipa	true	IPPH
+xcsp-hans-latn-us	false	
+xcsp-hans-us	false	
+xcsp-hans-x	false	
+xcsp-hans1	false	
+xcsp-hansx	false	
+xcsp-hant	false	
+xcsp-hant-	false	
+xcsp-hant--	false	
+xcsp-hant-fonipa	true	IPPH
+xcsp-hant-h	false	
+xcsp-hant-hk	false	
+xcsp-hant-hk--	false	
+xcsp-hant-hk-fonipa	true	IPPH
+xcsp-hant-hk-latn-us	false	
+xcsp-hant-hk-us	false	
+xcsp-hant-hk-x	false	
+xcsp-hant-hk1	false	
+xcsp-hant-hkx	false	
+xcsp-hant-latn-us	false	
+xcsp-hant-m	false	
+xcsp-hant-mo	false	
+xcsp-hant-mo--	false	
+xcsp-hant-mo-fonipa	true	IPPH
+xcsp-hant-mo-latn-us	false	
+xcsp-hant-mo-us	false	
+xcsp-hant-mo-x	false	
+xcsp-hant-mo1	false	
+xcsp-hant-mox	false	
+xcsp-hant-us	false	
+xcsp-hant-x	false	
+xcsp-hant1	false	
+xcsp-hantx	false	
+xcsp-x	false	
+xcsp-x-hk	false	
+xcsp-x-mo	false	
+xcsp-x-tw	false	
+xcz	false	
+xczh	false	
+xczh-	false	
+xczh--hk	false	
+xczh--hkx	false	
+xczh--latn-hk-x	false	
+xczh--latn-mo-x	false	
+xczh--latn-tw-x	false	
+xczh--latn-x-hk	false	
+xczh--latn-x-mo	false	
+xczh--latn-x-tw	false	
+xczh--mo	false	
+xczh--mox	false	
+xczh--tw	false	
+xczh--twx	false	
+xczh-h	false	
+xczh-ha	false	
+xczh-han	false	
+xczh-hans	false	
+xczh-hans--	false	
+xczh-hans-fonipa	true	IPPH
+xczh-hans-latn-us	false	
+xczh-hans-us	false	
+xczh-hans-x	false	
+xczh-hans1	false	
+xczh-hansx	false	
+xczh-hant	false	
+xczh-hant-	false	
+xczh-hant--	false	
+xczh-hant-fonipa	true	IPPH
+xczh-hant-h	false	
+xczh-hant-hk	false	
+xczh-hant-hk--	false	
+xczh-hant-hk-fonipa	true	IPPH
+xczh-hant-hk-latn-us	false	
+xczh-hant-hk-us	false	
+xczh-hant-hk-x	false	
+xczh-hant-hk1	false	
+xczh-hant-hkx	false	
+xczh-hant-latn-us	false	
+xczh-hant-m	false	
+xczh-hant-mo	false	
+xczh-hant-mo--	false	
+xczh-hant-mo-fonipa	true	IPPH
+xczh-hant-mo-latn-us	false	
+xczh-hant-mo-us	false	
+xczh-hant-mo-x	false	
+xczh-hant-mo1	false	
+xczh-hant-mox	false	
+xczh-hant-us	false	
+xczh-hant-x	false	
+xczh-hant1	false	
+xczh-hantx	false	
+xczh-x	false	
+xczh-x-hk	false	
+xczh-x-mo	false	
+xczh-x-tw	false	
+xczo	false	
+xczo-	false	
+xczo--hk	false	
+xczo--hkx	false	
+xczo--latn-hk-x	false	
+xczo--latn-mo-x	false	
+xczo--latn-tw-x	false	
+xczo--latn-x-hk	false	
+xczo--latn-x-mo	false	
+xczo--latn-x-tw	false	
+xczo--mo	false	
+xczo--mox	false	
+xczo--tw	false	
+xczo--twx	false	
+xczo-h	false	
+xczo-ha	false	
+xczo-han	false	
+xczo-hans	false	
+xczo-hans--	false	
+xczo-hans-fonipa	true	IPPH
+xczo-hans-latn-us	false	
+xczo-hans-us	false	
+xczo-hans-x	false	
+xczo-hans1	false	
+xczo-hansx	false	
+xczo-hant	false	
+xczo-hant-	false	
+xczo-hant--	false	
+xczo-hant-fonipa	true	IPPH
+xczo-hant-h	false	
+xczo-hant-hk	false	
+xczo-hant-hk--	false	
+xczo-hant-hk-fonipa	true	IPPH
+xczo-hant-hk-latn-us	false	
+xczo-hant-hk-us	false	
+xczo-hant-hk-x	false	
+xczo-hant-hk1	false	
+xczo-hant-hkx	false	
+xczo-hant-latn-us	false	
+xczo-hant-m	false	
+xczo-hant-mo	false	
+xczo-hant-mo--	false	
+xczo-hant-mo-fonipa	true	IPPH
+xczo-hant-mo-latn-us	false	
+xczo-hant-mo-us	false	
+xczo-hant-mo-x	false	
+xczo-hant-mo1	false	
+xczo-hant-mox	false	
+xczo-hant-us	false	
+xczo-hant-x	false	
+xczo-hant1	false	
+xczo-hantx	false	
+xczo-x	false	
+xczo-x-hk	false	
+xczo-x-mo	false	
+xczo-x-tw	false	
+xen	false	
+xen-_tw	false	
+xen-arevmda	true	HYE 
+xen-arevmda-x	true	HYE 
+xen-fonipa	true	IPPH
+xen-fonipa-us	true	IPPH
+xen-fonipa-x	true	IPPH
+xen-fonnapa	true	APPH
+xen-fonnapa-x	true	APPH
+xen-fonupa	true	UPPH
+xen-fonupa-x	true	UPPH
+xen-geok	true	KGE 
+xen-geok-x	true	KGE 
+xen-latn-arevmda	true	HYE 
+xen-latn-fonipa	true	IPPH
+xen-latn-fonnapa	true	APPH
+xen-latn-fonupa	true	UPPH
+xen-latn-geok	true	KGE 
+xen-latn-polyton	true	PGR 
+xen-latn-provenc	true	PRO 
+xen-latn-syre	true	SYRE
+xen-latn-syrj	true	SYRJ
+xen-latn-syrn	true	SYRN
+xen-polyton	true	PGR 
+xen-polyton-x	true	PGR 
+xen-provenc	true	PRO 
+xen-provenc-x	true	PRO 
+xen-syre	true	SYRE
+xen-syre-x	true	SYRE
+xen-syrj	true	SYRJ
+xen-syrj-x	true	SYRJ
+xen-syrn	true	SYRN
+xen-syrn-x	true	SYRN
+xen-us	false	
+xfonipa	false	
+xfonnapa	false	
+xfonupa	false	
+xg	false	
+xga	false	
+xga-	false	
+xga-l	false	
+xga-la	false	
+xga-lat	false	
+xga-latg	false	
+xga-latg--	false	
+xga-latg-fonipa	true	IPPH
+xga-latg-latn-us	false	
+xga-latg-us	false	
+xga-latg-x	false	
+xga-latg1	false	
+xga-latgx	false	
+xgan	false	
+xgan-	false	
+xgan--hk	false	
+xgan--hkx	false	
+xgan--latn-hk-x	false	
+xgan--latn-mo-x	false	
+xgan--latn-tw-x	false	
+xgan--latn-x-hk	false	
+xgan--latn-x-mo	false	
+xgan--latn-x-tw	false	
+xgan--mo	false	
+xgan--mox	false	
+xgan--tw	false	
+xgan--twx	false	
+xgan-h	false	
+xgan-ha	false	
+xgan-han	false	
+xgan-hans	false	
+xgan-hans--	false	
+xgan-hans-fonipa	true	IPPH
+xgan-hans-latn-us	false	
+xgan-hans-us	false	
+xgan-hans-x	false	
+xgan-hans1	false	
+xgan-hansx	false	
+xgan-hant	false	
+xgan-hant-	false	
+xgan-hant--	false	
+xgan-hant-fonipa	true	IPPH
+xgan-hant-h	false	
+xgan-hant-hk	false	
+xgan-hant-hk--	false	
+xgan-hant-hk-fonipa	true	IPPH
+xgan-hant-hk-latn-us	false	
+xgan-hant-hk-us	false	
+xgan-hant-hk-x	false	
+xgan-hant-hk1	false	
+xgan-hant-hkx	false	
+xgan-hant-latn-us	false	
+xgan-hant-m	false	
+xgan-hant-mo	false	
+xgan-hant-mo--	false	
+xgan-hant-mo-fonipa	true	IPPH
+xgan-hant-mo-latn-us	false	
+xgan-hant-mo-us	false	
+xgan-hant-mo-x	false	
+xgan-hant-mo1	false	
+xgan-hant-mox	false	
+xgan-hant-us	false	
+xgan-hant-x	false	
+xgan-hant1	false	
+xgan-hantx	false	
+xgan-x	false	
+xgan-x-hk	false	
+xgan-x-mo	false	
+xgan-x-tw	false	
+xgeok	false	
+xh	false	
+xha	false	
+xhak	false	
+xhak-	false	
+xhak--hk	false	
+xhak--hkx	false	
+xhak--latn-hk-x	false	
+xhak--latn-mo-x	false	
+xhak--latn-tw-x	false	
+xhak--latn-x-hk	false	
+xhak--latn-x-mo	false	
+xhak--latn-x-tw	false	
+xhak--mo	false	
+xhak--mox	false	
+xhak--tw	false	
+xhak--twx	false	
+xhak-h	false	
+xhak-ha	false	
+xhak-han	false	
+xhak-hans	false	
+xhak-hans--	false	
+xhak-hans-fonipa	true	IPPH
+xhak-hans-latn-us	false	
+xhak-hans-us	false	
+xhak-hans-x	false	
+xhak-hans1	false	
+xhak-hansx	false	
+xhak-hant	false	
+xhak-hant-	false	
+xhak-hant--	false	
+xhak-hant-fonipa	true	IPPH
+xhak-hant-h	false	
+xhak-hant-hk	false	
+xhak-hant-hk--	false	
+xhak-hant-hk-fonipa	true	IPPH
+xhak-hant-hk-latn-us	false	
+xhak-hant-hk-us	false	
+xhak-hant-hk-x	false	
+xhak-hant-hk1	false	
+xhak-hant-hkx	false	
+xhak-hant-latn-us	false	
+xhak-hant-m	false	
+xhak-hant-mo	false	
+xhak-hant-mo--	false	
+xhak-hant-mo-fonipa	true	IPPH
+xhak-hant-mo-latn-us	false	
+xhak-hant-mo-us	false	
+xhak-hant-mo-x	false	
+xhak-hant-mo1	false	
+xhak-hant-mox	false	
+xhak-hant-us	false	
+xhak-hant-x	false	
+xhak-hant1	false	
+xhak-hantx	false	
+xhak-x	false	
+xhak-x-hk	false	
+xhak-x-mo	false	
+xhak-x-tw	false	
+xhn	false	
+xhnm	false	
+xhnm-	false	
+xhnm--hk	false	
+xhnm--hkx	false	
+xhnm--latn-hk-x	false	
+xhnm--latn-mo-x	false	
+xhnm--latn-tw-x	false	
+xhnm--latn-x-hk	false	
+xhnm--latn-x-mo	false	
+xhnm--latn-x-tw	false	
+xhnm--mo	false	
+xhnm--mox	false	
+xhnm--tw	false	
+xhnm--twx	false	
+xhnm-h	false	
+xhnm-ha	false	
+xhnm-han	false	
+xhnm-hans	false	
+xhnm-hans--	false	
+xhnm-hans-fonipa	true	IPPH
+xhnm-hans-latn-us	false	
+xhnm-hans-us	false	
+xhnm-hans-x	false	
+xhnm-hans1	false	
+xhnm-hansx	false	
+xhnm-hant	false	
+xhnm-hant-	false	
+xhnm-hant--	false	
+xhnm-hant-fonipa	true	IPPH
+xhnm-hant-h	false	
+xhnm-hant-hk	false	
+xhnm-hant-hk--	false	
+xhnm-hant-hk-fonipa	true	IPPH
+xhnm-hant-hk-latn-us	false	
+xhnm-hant-hk-us	false	
+xhnm-hant-hk-x	false	
+xhnm-hant-hk1	false	
+xhnm-hant-hkx	false	
+xhnm-hant-latn-us	false	
+xhnm-hant-m	false	
+xhnm-hant-mo	false	
+xhnm-hant-mo--	false	
+xhnm-hant-mo-fonipa	true	IPPH
+xhnm-hant-mo-latn-us	false	
+xhnm-hant-mo-us	false	
+xhnm-hant-mo-x	false	
+xhnm-hant-mo1	false	
+xhnm-hant-mox	false	
+xhnm-hant-us	false	
+xhnm-hant-x	false	
+xhnm-hant1	false	
+xhnm-hantx	false	
+xhnm-x	false	
+xhnm-x-hk	false	
+xhnm-x-mo	false	
+xhnm-x-tw	false	
+xhs	false	
+xhsn	false	
+xhsn-	false	
+xhsn--hk	false	
+xhsn--hkx	false	
+xhsn--latn-hk-x	false	
+xhsn--latn-mo-x	false	
+xhsn--latn-tw-x	false	
+xhsn--latn-x-hk	false	
+xhsn--latn-x-mo	false	
+xhsn--latn-x-tw	false	
+xhsn--mo	false	
+xhsn--mox	false	
+xhsn--tw	false	
+xhsn--twx	false	
+xhsn-h	false	
+xhsn-ha	false	
+xhsn-han	false	
+xhsn-hans	false	
+xhsn-hans--	false	
+xhsn-hans-fonipa	true	IPPH
+xhsn-hans-latn-us	false	
+xhsn-hans-us	false	
+xhsn-hans-x	false	
+xhsn-hans1	false	
+xhsn-hansx	false	
+xhsn-hant	false	
+xhsn-hant-	false	
+xhsn-hant--	false	
+xhsn-hant-fonipa	true	IPPH
+xhsn-hant-h	false	
+xhsn-hant-hk	false	
+xhsn-hant-hk--	false	
+xhsn-hant-hk-fonipa	true	IPPH
+xhsn-hant-hk-latn-us	false	
+xhsn-hant-hk-us	false	
+xhsn-hant-hk-x	false	
+xhsn-hant-hk1	false	
+xhsn-hant-hkx	false	
+xhsn-hant-latn-us	false	
+xhsn-hant-m	false	
+xhsn-hant-mo	false	
+xhsn-hant-mo--	false	
+xhsn-hant-mo-fonipa	true	IPPH
+xhsn-hant-mo-latn-us	false	
+xhsn-hant-mo-us	false	
+xhsn-hant-mo-x	false	
+xhsn-hant-mo1	false	
+xhsn-hant-mox	false	
+xhsn-hant-us	false	
+xhsn-hant-x	false	
+xhsn-hant1	false	
+xhsn-hantx	false	
+xhsn-x	false	
+xhsn-x-hk	false	
+xhsn-x-mo	false	
+xhsn-x-tw	false	
+xi	false	
+xi-	false	
+xi-h	false	
+xi-ha	false	
+xi-hak	false	
+xi-hak--	false	
+xi-hak-fonipa	true	IPPH
+xi-hak-latn-us	false	
+xi-hak-us	false	
+xi-hak-x	false	
+xi-hak1	false	
+xi-hakx	false	
+xi-l	false	
+xi-lu	false	
+xi-lux	false	
+xi-lux--	false	
+xi-lux-fonipa	true	IPPH
+xi-lux-latn-us	false	
+xi-lux-us	false	
+xi-lux-x	false	
+xi-lux1	false	
+xi-luxx	false	
+xi-n	false	
+xi-na	false	
+xi-nav	false	
+xi-nava	false	
+xi-navaj	false	
+xi-navajo	false	
+xi-navajo--	false	
+xi-navajo-fonipa	true	IPPH
+xi-navajo-latn-us	false	
+xi-navajo-us	false	
+xi-navajo-x	false	
+xi-navajo1	false	
+xi-navajox	false	
+xl	false	
+xlu	false	
+xluh	false	
+xluh-	false	
+xluh--hk	false	
+xluh--hkx	false	
+xluh--latn-hk-x	false	
+xluh--latn-mo-x	false	
+xluh--latn-tw-x	false	
+xluh--latn-x-hk	false	
+xluh--latn-x-mo	false	
+xluh--latn-x-tw	false	
+xluh--mo	false	
+xluh--mox	false	
+xluh--tw	false	
+xluh--twx	false	
+xluh-h	false	
+xluh-ha	false	
+xluh-han	false	
+xluh-hans	false	
+xluh-hans--	false	
+xluh-hans-fonipa	true	IPPH
+xluh-hans-latn-us	false	
+xluh-hans-us	false	
+xluh-hans-x	false	
+xluh-hans1	false	
+xluh-hansx	false	
+xluh-hant	false	
+xluh-hant-	false	
+xluh-hant--	false	
+xluh-hant-fonipa	true	IPPH
+xluh-hant-h	false	
+xluh-hant-hk	false	
+xluh-hant-hk--	false	
+xluh-hant-hk-fonipa	true	IPPH
+xluh-hant-hk-latn-us	false	
+xluh-hant-hk-us	false	
+xluh-hant-hk-x	false	
+xluh-hant-hk1	false	
+xluh-hant-hkx	false	
+xluh-hant-latn-us	false	
+xluh-hant-m	false	
+xluh-hant-mo	false	
+xluh-hant-mo--	false	
+xluh-hant-mo-fonipa	true	IPPH
+xluh-hant-mo-latn-us	false	
+xluh-hant-mo-us	false	
+xluh-hant-mo-x	false	
+xluh-hant-mo1	false	
+xluh-hant-mox	false	
+xluh-hant-us	false	
+xluh-hant-x	false	
+xluh-hant1	false	
+xluh-hantx	false	
+xluh-x	false	
+xluh-x-hk	false	
+xluh-x-mo	false	
+xluh-x-tw	false	
+xlz	false	
+xlzh	false	
+xlzh-	false	
+xlzh-h	false	
+xlzh-ha	false	
+xlzh-han	false	
+xlzh-hans	false	
+xlzh-hans--	false	
+xlzh-hans-fonipa	true	IPPH
+xlzh-hans-latn-us	false	
+xlzh-hans-us	false	
+xlzh-hans-x	false	
+xlzh-hans1	false	
+xlzh-hansx	false	
+xm	false	
+xmn	false	
+xmnp	false	
+xmnp-	false	
+xmnp--hk	false	
+xmnp--hkx	false	
+xmnp--latn-hk-x	false	
+xmnp--latn-mo-x	false	
+xmnp--latn-tw-x	false	
+xmnp--latn-x-hk	false	
+xmnp--latn-x-mo	false	
+xmnp--latn-x-tw	false	
+xmnp--mo	false	
+xmnp--mox	false	
+xmnp--tw	false	
+xmnp--twx	false	
+xmnp-h	false	
+xmnp-ha	false	
+xmnp-han	false	
+xmnp-hans	false	
+xmnp-hans--	false	
+xmnp-hans-fonipa	true	IPPH
+xmnp-hans-latn-us	false	
+xmnp-hans-us	false	
+xmnp-hans-x	false	
+xmnp-hans1	false	
+xmnp-hansx	false	
+xmnp-hant	false	
+xmnp-hant-	false	
+xmnp-hant--	false	
+xmnp-hant-fonipa	true	IPPH
+xmnp-hant-h	false	
+xmnp-hant-hk	false	
+xmnp-hant-hk--	false	
+xmnp-hant-hk-fonipa	true	IPPH
+xmnp-hant-hk-latn-us	false	
+xmnp-hant-hk-us	false	
+xmnp-hant-hk-x	false	
+xmnp-hant-hk1	false	
+xmnp-hant-hkx	false	
+xmnp-hant-latn-us	false	
+xmnp-hant-m	false	
+xmnp-hant-mo	false	
+xmnp-hant-mo--	false	
+xmnp-hant-mo-fonipa	true	IPPH
+xmnp-hant-mo-latn-us	false	
+xmnp-hant-mo-us	false	
+xmnp-hant-mo-x	false	
+xmnp-hant-mo1	false	
+xmnp-hant-mox	false	
+xmnp-hant-us	false	
+xmnp-hant-x	false	
+xmnp-hant1	false	
+xmnp-hantx	false	
+xmnp-x	false	
+xmnp-x-hk	false	
+xmnp-x-mo	false	
+xmnp-x-tw	false	
+xmnw-	false	
+xmnw--latn-th-x	false	
+xmnw--latn-x-th	false	
+xmnw--th	false	
+xmnw--thx	false	
+xmnw-x	false	
+xmnw-x-th	false	
+xn	false	
+xna	false	
+xnan	false	
+xnan-	false	
+xnan--hk	false	
+xnan--hkx	false	
+xnan--latn-hk-x	false	
+xnan--latn-mo-x	false	
+xnan--latn-tw-x	false	
+xnan--latn-x-hk	false	
+xnan--latn-x-mo	false	
+xnan--latn-x-tw	false	
+xnan--mo	false	
+xnan--mox	false	
+xnan--tw	false	
+xnan--twx	false	
+xnan-h	false	
+xnan-ha	false	
+xnan-han	false	
+xnan-hans	false	
+xnan-hans--	false	
+xnan-hans-fonipa	true	IPPH
+xnan-hans-latn-us	false	
+xnan-hans-us	false	
+xnan-hans-x	false	
+xnan-hans1	false	
+xnan-hansx	false	
+xnan-hant	false	
+xnan-hant-	false	
+xnan-hant--	false	
+xnan-hant-fonipa	true	IPPH
+xnan-hant-h	false	
+xnan-hant-hk	false	
+xnan-hant-hk--	false	
+xnan-hant-hk-fonipa	true	IPPH
+xnan-hant-hk-latn-us	false	
+xnan-hant-hk-us	false	
+xnan-hant-hk-x	false	
+xnan-hant-hk1	false	
+xnan-hant-hkx	false	
+xnan-hant-latn-us	false	
+xnan-hant-m	false	
+xnan-hant-mo	false	
+xnan-hant-mo--	false	
+xnan-hant-mo-fonipa	true	IPPH
+xnan-hant-mo-latn-us	false	
+xnan-hant-mo-us	false	
+xnan-hant-mo-x	false	
+xnan-hant-mo1	false	
+xnan-hant-mox	false	
+xnan-hant-us	false	
+xnan-hant-x	false	
+xnan-hant1	false	
+xnan-hantx	false	
+xnan-x	false	
+xnan-x-hk	false	
+xnan-x-mo	false	
+xnan-x-tw	false	
+xno	false	
+xno-	false	
+xno-b	false	
+xno-bo	false	
+xno-bok	false	
+xno-bok--	false	
+xno-bok-fonipa	true	IPPH
+xno-bok-latn-us	false	
+xno-bok-us	false	
+xno-bok-x	false	
+xno-bok1	false	
+xno-bokx	false	
+xno-n	false	
+xno-ny	false	
+xno-nyn	false	
+xno-nyn--	false	
+xno-nyn-fonipa	true	IPPH
+xno-nyn-latn-us	false	
+xno-nyn-us	false	
+xno-nyn-x	false	
+xno-nyn1	false	
+xno-nynx	false	
+xpolyton	false	
+xprovenc	false	
+xro-	false	
+xro--latn-md-x	false	
+xro--latn-x-md	false	
+xro--md	false	
+xro--mdx	false	
+xro-x	false	
+xro-x-md	false	
+xs	false	
+xsj	false	
+xsjc	false	
+xsjc-	false	
+xsjc--hk	false	
+xsjc--hkx	false	
+xsjc--latn-hk-x	false	
+xsjc--latn-mo-x	false	
+xsjc--latn-tw-x	false	
+xsjc--latn-x-hk	false	
+xsjc--latn-x-mo	false	
+xsjc--latn-x-tw	false	
+xsjc--mo	false	
+xsjc--mox	false	
+xsjc--tw	false	
+xsjc--twx	false	
+xsjc-h	false	
+xsjc-ha	false	
+xsjc-han	false	
+xsjc-hans	false	
+xsjc-hans--	false	
+xsjc-hans-fonipa	true	IPPH
+xsjc-hans-latn-us	false	
+xsjc-hans-us	false	
+xsjc-hans-x	false	
+xsjc-hans1	false	
+xsjc-hansx	false	
+xsjc-hant	false	
+xsjc-hant-	false	
+xsjc-hant--	false	
+xsjc-hant-fonipa	true	IPPH
+xsjc-hant-h	false	
+xsjc-hant-hk	false	
+xsjc-hant-hk--	false	
+xsjc-hant-hk-fonipa	true	IPPH
+xsjc-hant-hk-latn-us	false	
+xsjc-hant-hk-us	false	
+xsjc-hant-hk-x	false	
+xsjc-hant-hk1	false	
+xsjc-hant-hkx	false	
+xsjc-hant-latn-us	false	
+xsjc-hant-m	false	
+xsjc-hant-mo	false	
+xsjc-hant-mo--	false	
+xsjc-hant-mo-fonipa	true	IPPH
+xsjc-hant-mo-latn-us	false	
+xsjc-hant-mo-us	false	
+xsjc-hant-mo-x	false	
+xsjc-hant-mo1	false	
+xsjc-hant-mox	false	
+xsjc-hant-us	false	
+xsjc-hant-x	false	
+xsjc-hant1	false	
+xsjc-hantx	false	
+xsjc-x	false	
+xsjc-x-hk	false	
+xsjc-x-mo	false	
+xsjc-x-tw	false	
+xsr-latn	false	
+xsyre	false	
+xsyrj	false	
+xsyrn	false	
+xw	false	
+xwu	false	
+xwuu	false	
+xwuu-	false	
+xwuu--hk	false	
+xwuu--hkx	false	
+xwuu--latn-hk-x	false	
+xwuu--latn-mo-x	false	
+xwuu--latn-tw-x	false	
+xwuu--latn-x-hk	false	
+xwuu--latn-x-mo	false	
+xwuu--latn-x-tw	false	
+xwuu--mo	false	
+xwuu--mox	false	
+xwuu--tw	false	
+xwuu--twx	false	
+xwuu-h	false	
+xwuu-ha	false	
+xwuu-han	false	
+xwuu-hans	false	
+xwuu-hans--	false	
+xwuu-hans-fonipa	true	IPPH
+xwuu-hans-latn-us	false	
+xwuu-hans-us	false	
+xwuu-hans-x	false	
+xwuu-hans1	false	
+xwuu-hansx	false	
+xwuu-hant	false	
+xwuu-hant-	false	
+xwuu-hant--	false	
+xwuu-hant-fonipa	true	IPPH
+xwuu-hant-h	false	
+xwuu-hant-hk	false	
+xwuu-hant-hk--	false	
+xwuu-hant-hk-fonipa	true	IPPH
+xwuu-hant-hk-latn-us	false	
+xwuu-hant-hk-us	false	
+xwuu-hant-hk-x	false	
+xwuu-hant-hk1	false	
+xwuu-hant-hkx	false	
+xwuu-hant-latn-us	false	
+xwuu-hant-m	false	
+xwuu-hant-mo	false	
+xwuu-hant-mo--	false	
+xwuu-hant-mo-fonipa	true	IPPH
+xwuu-hant-mo-latn-us	false	
+xwuu-hant-mo-us	false	
+xwuu-hant-mo-x	false	
+xwuu-hant-mo1	false	
+xwuu-hant-mox	false	
+xwuu-hant-us	false	
+xwuu-hant-x	false	
+xwuu-hant1	false	
+xwuu-hantx	false	
+xwuu-x	false	
+xwuu-x-hk	false	
+xwuu-x-mo	false	
+xwuu-x-tw	false	
+xx-fonipa	true	IPPH
+xxart-lojban	false	
+xxcdo-hans	false	
+xxcdo-hant	false	
+xxcdo-hant-hk	false	
+xxcdo-hant-mo	false	
+xxcjy-hans	false	
+xxcjy-hant	false	
+xxcjy-hant-hk	false	
+xxcjy-hant-mo	false	
+xxcmn-hans	false	
+xxcmn-hant	false	
+xxcmn-hant-hk	false	
+xxcmn-hant-mo	false	
+xxcnp-hans	false	
+xxcnp-hant	false	
+xxcnp-hant-hk	false	
+xxcnp-hant-mo	false	
+xxcpx-hans	false	
+xxcpx-hant	false	
+xxcpx-hant-hk	false	
+xxcpx-hant-mo	false	
+xxcsp-hans	false	
+xxcsp-hant	false	
+xxcsp-hant-hk	false	
+xxcsp-hant-mo	false	
+xxczh-hans	false	
+xxczh-hant	false	
+xxczh-hant-hk	false	
+xxczh-hant-mo	false	
+xxczo-hans	false	
+xxczo-hant	false	
+xxczo-hant-hk	false	
+xxczo-hant-mo	false	
+xxga-latg	false	
+xxgan-hans	false	
+xxgan-hant	false	
+xxgan-hant-hk	false	
+xxgan-hant-mo	false	
+xxhak-hans	false	
+xxhak-hant	false	
+xxhak-hant-hk	false	
+xxhak-hant-mo	false	
+xxhnm-hans	false	
+xxhnm-hant	false	
+xxhnm-hant-hk	false	
+xxhnm-hant-mo	false	
+xxhsn-hans	false	
+xxhsn-hant	false	
+xxhsn-hant-hk	false	
+xxhsn-hant-mo	false	
+xxi-hak	false	
+xxi-lux	false	
+xxi-navajo	false	
+xxluh-hans	false	
+xxluh-hant	false	
+xxluh-hant-hk	false	
+xxluh-hant-mo	false	
+xxlzh-hans	false	
+xxmnp-hans	false	
+xxmnp-hant	false	
+xxmnp-hant-hk	false	
+xxmnp-hant-mo	false	
+xxnan-hans	false	
+xxnan-hant	false	
+xxnan-hant-hk	false	
+xxnan-hant-mo	false	
+xxno-bok	false	
+xxno-nyn	false	
+xxsjc-hans	false	
+xxsjc-hant	false	
+xxsjc-hant-hk	false	
+xxsjc-hant-mo	false	
+xxwuu-hans	false	
+xxwuu-hant	false	
+xxwuu-hant-hk	false	
+xxwuu-hant-mo	false	
+xxyue-hans	false	
+xxzh-hans	false	
+xxzh-hant	false	
+xxzh-hant-hk	false	
+xxzh-hant-mo	false	
+xxzh-min	false	
+xxzh-min-nan	false	
+xy	false	
+xyu	false	
+xyue	false	
+xyue-	false	
+xyue-h	false	
+xyue-ha	false	
+xyue-han	false	
+xyue-hans	false	
+xyue-hans--	false	
+xyue-hans-fonipa	true	IPPH
+xyue-hans-latn-us	false	
+xyue-hans-us	false	
+xyue-hans-x	false	
+xyue-hans1	false	
+xyue-hansx	false	
+xz	false	
+xzh	false	
+xzh-	false	
+xzh--hk	false	
+xzh--hkx	false	
+xzh--latn-hk-x	false	
+xzh--latn-mo-x	false	
+xzh--latn-tw-x	false	
+xzh--latn-x-hk	false	
+xzh--latn-x-mo	false	
+xzh--latn-x-tw	false	
+xzh--mo	false	
+xzh--mox	false	
+xzh--tw	false	
+xzh--twx	false	
+xzh-arevmda-hk	true	HYE 
+xzh-cn	false	
+xzh-fonipa-hk	true	IPPH
+xzh-fonnapa-hk	true	APPH
+xzh-fonupa-hk	true	UPPH
+xzh-geok-hk	true	KGE 
+xzh-h	false	
+xzh-ha	false	
+xzh-han	false	
+xzh-hans	false	
+xzh-hans--	false	
+xzh-hans-fonipa	true	IPPH
+xzh-hans-latn-us	false	
+xzh-hans-us	false	
+xzh-hans-x	false	
+xzh-hans1	false	
+xzh-hansx	false	
+xzh-hant	false	
+xzh-hant-	false	
+xzh-hant--	false	
+xzh-hant-arevmda	true	HYE 
+xzh-hant-fonipa	true	IPPH
+xzh-hant-fonnapa	true	APPH
+xzh-hant-fonupa	true	UPPH
+xzh-hant-geok	true	KGE 
+xzh-hant-h	false	
+xzh-hant-hk	false	
+xzh-hant-hk--	false	
+xzh-hant-hk-fonipa	true	IPPH
+xzh-hant-hk-latn-us	false	
+xzh-hant-hk-us	false	
+xzh-hant-hk-x	false	
+xzh-hant-hk1	false	
+xzh-hant-hkx	false	
+xzh-hant-latn-us	false	
+xzh-hant-m	false	
+xzh-hant-mo	false	
+xzh-hant-mo--	false	
+xzh-hant-mo-fonipa	true	IPPH
+xzh-hant-mo-latn-us	false	
+xzh-hant-mo-us	false	
+xzh-hant-mo-x	false	
+xzh-hant-mo1	false	
+xzh-hant-mox	false	
+xzh-hant-polyton	true	PGR 
+xzh-hant-provenc	true	PRO 
+xzh-hant-syre	true	SYRE
+xzh-hant-syrj	true	SYRJ
+xzh-hant-syrn	true	SYRN
+xzh-hant-tw	false	
+xzh-hant-us	false	
+xzh-hant-x	false	
+xzh-hant1	false	
+xzh-hantx	false	
+xzh-hk	false	
+xzh-m	false	
+xzh-mi	false	
+xzh-min	false	
+xzh-min-	false	
+xzh-min--	false	
+xzh-min-fonipa	true	IPPH
+xzh-min-latn-us	false	
+xzh-min-n	false	
+xzh-min-na	false	
+xzh-min-nan	false	
+xzh-min-nan--	false	
+xzh-min-nan-fonipa	true	IPPH
+xzh-min-nan-latn-us	false	
+xzh-min-nan-us	false	
+xzh-min-nan-x	false	
+xzh-min-nan1	false	
+xzh-min-nanx	false	
+xzh-min-us	false	
+xzh-min-x	false	
+xzh-min1	false	
+xzh-minx	false	
+xzh-mo	false	
+xzh-polyton-hk	true	PGR 
+xzh-provenc-hk	true	PRO 
+xzh-syre-hk	true	SYRE
+xzh-syrj-hk	true	SYRJ
+xzh-syrn-hk	true	SYRN
+xzh-tw	false	
+xzh-x	false	
+xzh-x-hk	false	
+xzh-x-mo	false	
+xzh-x-tw	false	
+xé	false	
+xéa-b	false	
+x日本語	false	
+y	false	
+yu	false	
+yue	false	
+yue-	false	
+yue-h	false	
+yue-ha	false	
+yue-han	false	
+yue-hans	true	ZHS 
+yue-hans-	true	ZHS 
+yue-hans--	true	ZHS 
+yue-hans-f	true	ZHS 
+yue-hans-fo	true	ZHS 
+yue-hans-fon	true	ZHS 
+yue-hans-foni	true	ZHS 
+yue-hans-fonip	true	ZHS 
+yue-hans-fonipa	true	IPPH
+yue-hans-fonipa--	true	IPPH
+yue-hans-fonipa-latn-us	true	IPPH
+yue-hans-fonipa-us	true	IPPH
+yue-hans-fonipa-x	true	IPPH
+yue-hans-fonipa1	true	ZHS 
+yue-hans-fonipax	true	ZHS 
+yue-hans-latn-us	true	ZHS 
+yue-hans-us	true	ZHS 
+yue-hans-x	true	ZHS 
+yue-hans1	false	
+yue-hansx	false	
+z	false	
+zh	false	
+zh-	false	
+zh--	false	
+zh---	false	
+zh--h	false	
+zh--hk	true	ZHH 
+zh--hk--	true	ZHH 
+zh--hk-latn-us	true	ZHH 
+zh--hk-us	true	ZHH 
+zh--hk-x	true	ZHH 
+zh--hk1	false	
+zh--hkx	false	
+zh--hkx--	false	
+zh--hkx-latn-us	false	
+zh--hkx-us	false	
+zh--hkx-x	false	
+zh--hkx1	false	
+zh--hkxx	false	
+zh--l	false	
+zh--la	false	
+zh--lat	false	
+zh--latn	false	
+zh--latn-	false	
+zh--latn-h	false	
+zh--latn-hk	true	ZHH 
+zh--latn-hk-	true	ZHH 
+zh--latn-hk-x	true	ZHH 
+zh--latn-hk-x--	true	ZHH 
+zh--latn-hk-x-latn-us	true	ZHH 
+zh--latn-hk-x-us	true	ZHH 
+zh--latn-hk-x-x	true	ZHH 
+zh--latn-hk-x1	true	ZHH 
+zh--latn-hk-xx	true	ZHH 
+zh--latn-m	false	
+zh--latn-mo	true	ZHTM,ZHH 
+zh--latn-mo-	true	ZHTM,ZHH 
+zh--latn-mo-x	true	ZHTM,ZHH 
+zh--latn-mo-x--	true	ZHTM,ZHH 
+zh--latn-mo-x-latn-us	true	ZHTM,ZHH 
+zh--latn-mo-x-us	true	ZHTM,ZHH 
+zh--latn-mo-x-x	true	ZHTM,ZHH 
+zh--latn-mo-x1	true	ZHTM,ZHH 
+zh--latn-mo-xx	true	ZHTM,ZHH 
+zh--latn-t	false	
+zh--latn-tw	true	ZHT 
+zh--latn-tw-	true	ZHT 
+zh--latn-tw-x	true	ZHT 
+zh--latn-tw-x--	true	ZHT 
+zh--latn-tw-x-latn-us	true	ZHT 
+zh--latn-tw-x-us	true	ZHT 
+zh--latn-tw-x-x	true	ZHT 
+zh--latn-tw-x1	true	ZHT 
+zh--latn-tw-xx	true	ZHT 
+zh--latn-us	false	
+zh--latn-x	false	
+zh--latn-x-	false	
+zh--latn-x-h	false	
+zh--latn-x-hk	true	ZHH 
+zh--latn-x-hk--	true	ZHH 
+zh--latn-x-hk-latn-us	true	ZHH 
+zh--latn-x-hk-us	true	ZHH 
+zh--latn-x-hk-x	true	ZHH 
+zh--latn-x-hk1	false	
+zh--latn-x-hkx	false	
+zh--latn-x-m	false	
+zh--latn-x-mo	true	ZHTM,ZHH 
+zh--latn-x-mo--	true	ZHTM,ZHH 
+zh--latn-x-mo-latn-us	true	ZHTM,ZHH 
+zh--latn-x-mo-us	true	ZHTM,ZHH 
+zh--latn-x-mo-x	true	ZHTM,ZHH 
+zh--latn-x-mo1	false	
+zh--latn-x-mox	false	
+zh--latn-x-t	false	
+zh--latn-x-tw	true	ZHT 
+zh--latn-x-tw--	true	ZHT 
+zh--latn-x-tw-latn-us	true	ZHT 
+zh--latn-x-tw-us	true	ZHT 
+zh--latn-x-tw-x	true	ZHT 
+zh--latn-x-tw1	false	
+zh--latn-x-twx	false	
+zh--m	false	
+zh--mo	true	ZHTM,ZHH 
+zh--mo--	true	ZHTM,ZHH 
+zh--mo-latn-us	true	ZHTM,ZHH 
+zh--mo-us	true	ZHTM,ZHH 
+zh--mo-x	true	ZHTM,ZHH 
+zh--mo1	false	
+zh--mox	false	
+zh--mox--	false	
+zh--mox-latn-us	false	
+zh--mox-us	false	
+zh--mox-x	false	
+zh--mox1	false	
+zh--moxx	false	
+zh--t	false	
+zh--tw	true	ZHT 
+zh--tw--	true	ZHT 
+zh--tw-latn-us	true	ZHT 
+zh--tw-us	true	ZHT 
+zh--tw-x	true	ZHT 
+zh--tw1	false	
+zh--twx	false	
+zh--twx--	false	
+zh--twx-latn-us	false	
+zh--twx-us	false	
+zh--twx-x	false	
+zh--twx1	false	
+zh--twxx	false	
+zh--us	false	
+zh--x	false	
+zh-1	false	
+zh-a	false	
+zh-ar	false	
+zh-are	false	
+zh-arev	false	
+zh-arevm	false	
+zh-arevmd	false	
+zh-arevmda	true	HYE 
+zh-arevmda-	true	HYE 
+zh-arevmda-h	true	HYE 
+zh-arevmda-hk	true	HYE 
+zh-arevmda-hk--	true	HYE 
+zh-arevmda-hk-latn-us	true	HYE 
+zh-arevmda-hk-us	true	HYE 
+zh-arevmda-hk-x	true	HYE 
+zh-arevmda-hk1	true	HYE 
+zh-arevmda-hkx	true	HYE 
+zh-c	false	
+zh-cn	false	
+zh-cn--	false	
+zh-cn-latn-us	false	
+zh-cn-us	false	
+zh-cn-x	false	
+zh-cn1	false	
+zh-cnx	false	
+zh-f	false	
+zh-fo	false	
+zh-fon	false	
+zh-foni	false	
+zh-fonip	false	
+zh-fonipa	true	IPPH
+zh-fonipa-	true	IPPH
+zh-fonipa-h	true	IPPH
+zh-fonipa-hk	true	IPPH
+zh-fonipa-hk--	true	IPPH
+zh-fonipa-hk-latn-us	true	IPPH
+zh-fonipa-hk-us	true	IPPH
+zh-fonipa-hk-x	true	IPPH
+zh-fonipa-hk1	true	IPPH
+zh-fonipa-hkx	true	IPPH
+zh-fonn	false	
+zh-fonna	false	
+zh-fonnap	false	
+zh-fonnapa	true	APPH
+zh-fonnapa-	true	APPH
+zh-fonnapa-h	true	APPH
+zh-fonnapa-hk	true	APPH
+zh-fonnapa-hk--	true	APPH
+zh-fonnapa-hk-latn-us	true	APPH
+zh-fonnapa-hk-us	true	APPH
+zh-fonnapa-hk-x	true	APPH
+zh-fonnapa-hk1	true	APPH
+zh-fonnapa-hkx	true	APPH
+zh-fonu	false	
+zh-fonup	false	
+zh-fonupa	true	UPPH
+zh-fonupa-	true	UPPH
+zh-fonupa-h	true	UPPH
+zh-fonupa-hk	true	UPPH
+zh-fonupa-hk--	true	UPPH
+zh-fonupa-hk-latn-us	true	UPPH
+zh-fonupa-hk-us	true	UPPH
+zh-fonupa-hk-x	true	UPPH
+zh-fonupa-hk1	true	UPPH
+zh-fonupa-hkx	true	UPPH
+zh-g	false	
+zh-ge	false	
+zh-geo	false	
+zh-geok	true	KGE 
+zh-geok-	true	KGE 
+zh-geok-h	true	KGE 
+zh-geok-hk	true	KGE 
+zh-geok-hk--	true	KGE 
+zh-geok-hk-latn-us	true	KGE 
+zh-geok-hk-us	true	KGE 
+zh-geok-hk-x	true	KGE 
+zh-geok-hk1	true	KGE 
+zh-geok-hkx	true	KGE 
+zh-h	false	
+zh-ha	false	
+zh-han	false	
+zh-hans	true	ZHS 
+zh-hans-	true	ZHS 
+zh-hans--	true	ZHS 
+zh-hans-f	true	ZHS 
+zh-hans-fo	true	ZHS 
+zh-hans-fon	true	ZHS 
+zh-hans-foni	true	ZHS 
+zh-hans-fonip	true	ZHS 
+zh-hans-fonipa	true	IPPH
+zh-hans-fonipa--	true	IPPH
+zh-hans-fonipa-latn-us	true	IPPH
+zh-hans-fonipa-us	true	IPPH
+zh-hans-fonipa-x	true	IPPH
+zh-hans-fonipa1	true	ZHS 
+zh-hans-fonipax	true	ZHS 
+zh-hans-latn-us	true	ZHS 
+zh-hans-us	true	ZHS 
+zh-hans-x	true	ZHS 
+zh-hans1	false	
+zh-hansx	false	
+zh-hant	true	ZHT 
+zh-hant-	true	ZHT 
+zh-hant--	true	ZHT 
+zh-hant-a	true	ZHT 
+zh-hant-ar	true	ZHT 
+zh-hant-are	true	ZHT 
+zh-hant-arev	true	ZHT 
+zh-hant-arevm	true	ZHT 
+zh-hant-arevmd	true	ZHT 
+zh-hant-arevmda	true	HYE 
+zh-hant-arevmda--	true	HYE 
+zh-hant-arevmda-latn-us	true	HYE 
+zh-hant-arevmda-us	true	HYE 
+zh-hant-arevmda-x	true	HYE 
+zh-hant-arevmda1	true	ZHT 
+zh-hant-arevmdax	true	ZHT 
+zh-hant-f	true	ZHT 
+zh-hant-fo	true	ZHT 
+zh-hant-fon	true	ZHT 
+zh-hant-foni	true	ZHT 
+zh-hant-fonip	true	ZHT 
+zh-hant-fonipa	true	IPPH
+zh-hant-fonipa--	true	IPPH
+zh-hant-fonipa-latn-us	true	IPPH
+zh-hant-fonipa-us	true	IPPH
+zh-hant-fonipa-x	true	IPPH
+zh-hant-fonipa1	true	ZHT 
+zh-hant-fonipax	true	ZHT 
+zh-hant-fonn	true	ZHT 
+zh-hant-fonna	true	ZHT 
+zh-hant-fonnap	true	ZHT 
+zh-hant-fonnapa	true	APPH
+zh-hant-fonnapa--	true	APPH
+zh-hant-fonnapa-latn-us	true	APPH
+zh-hant-fonnapa-us	true	APPH
+zh-hant-fonnapa-x	true	APPH
+zh-hant-fonnapa1	true	ZHT 
+zh-hant-fonnapax	true	ZHT 
+zh-hant-fonu	true	ZHT 
+zh-hant-fonup	true	ZHT 
+zh-hant-fonupa	true	UPPH
+zh-hant-fonupa--	true	UPPH
+zh-hant-fonupa-latn-us	true	UPPH
+zh-hant-fonupa-us	true	UPPH
+zh-hant-fonupa-x	true	UPPH
+zh-hant-fonupa1	true	ZHT 
+zh-hant-fonupax	true	ZHT 
+zh-hant-g	true	ZHT 
+zh-hant-ge	true	ZHT 
+zh-hant-geo	true	ZHT 
+zh-hant-geok	true	KGE 
+zh-hant-geok--	true	KGE 
+zh-hant-geok-latn-us	true	KGE 
+zh-hant-geok-us	true	KGE 
+zh-hant-geok-x	true	KGE 
+zh-hant-geok1	true	ZHT 
+zh-hant-geokx	true	ZHT 
+zh-hant-h	true	ZHT 
+zh-hant-hk	true	ZHH 
+zh-hant-hk-	true	ZHH 
+zh-hant-hk--	true	ZHH 
+zh-hant-hk-f	true	ZHH 
+zh-hant-hk-fo	true	ZHH 
+zh-hant-hk-fon	true	ZHH 
+zh-hant-hk-foni	true	ZHH 
+zh-hant-hk-fonip	true	ZHH 
+zh-hant-hk-fonipa	true	IPPH
+zh-hant-hk-fonipa--	true	IPPH
+zh-hant-hk-fonipa-latn-us	true	IPPH
+zh-hant-hk-fonipa-us	true	IPPH
+zh-hant-hk-fonipa-x	true	IPPH
+zh-hant-hk-fonipa1	true	ZHH 
+zh-hant-hk-fonipax	true	ZHH 
+zh-hant-hk-latn-us	true	ZHH 
+zh-hant-hk-us	true	ZHH 
+zh-hant-hk-x	true	ZHH 
+zh-hant-hk-x--	true	ZHH 
+zh-hant-hk-x-latn-us	true	ZHH 
+zh-hant-hk-x-us	true	ZHH 
+zh-hant-hk-x-x	true	ZHH 
+zh-hant-hk-x1	true	ZHH 
+zh-hant-hk-xx	true	ZHH 
+zh-hant-hk1	true	ZHT 
+zh-hant-hkx	true	ZHT 
+zh-hant-latn-us	true	ZHT 
+zh-hant-m	true	ZHT 
+zh-hant-mo	true	ZHTM,ZHH 
+zh-hant-mo-	true	ZHTM,ZHH 
+zh-hant-mo--	true	ZHTM,ZHH 
+zh-hant-mo-f	true	ZHTM,ZHH 
+zh-hant-mo-fo	true	ZHTM,ZHH 
+zh-hant-mo-fon	true	ZHTM,ZHH 
+zh-hant-mo-foni	true	ZHTM,ZHH 
+zh-hant-mo-fonip	true	ZHTM,ZHH 
+zh-hant-mo-fonipa	true	IPPH
+zh-hant-mo-fonipa--	true	IPPH
+zh-hant-mo-fonipa-latn-us	true	IPPH
+zh-hant-mo-fonipa-us	true	IPPH
+zh-hant-mo-fonipa-x	true	IPPH
+zh-hant-mo-fonipa1	true	ZHTM,ZHH 
+zh-hant-mo-fonipax	true	ZHTM,ZHH 
+zh-hant-mo-latn-us	true	ZHTM,ZHH 
+zh-hant-mo-us	true	ZHTM,ZHH 
+zh-hant-mo-x	true	ZHTM,ZHH 
+zh-hant-mo1	true	ZHT 
+zh-hant-mox	true	ZHT 
+zh-hant-p	true	ZHT 
+zh-hant-po	true	ZHT 
+zh-hant-pol	true	ZHT 
+zh-hant-poly	true	ZHT 
+zh-hant-polyt	true	ZHT 
+zh-hant-polyto	true	ZHT 
+zh-hant-polyton	true	PGR 
+zh-hant-polyton--	true	PGR 
+zh-hant-polyton-latn-us	true	PGR 
+zh-hant-polyton-us	true	PGR 
+zh-hant-polyton-x	true	PGR 
+zh-hant-polyton1	true	ZHT 
+zh-hant-polytonx	true	ZHT 
+zh-hant-pr	true	ZHT 
+zh-hant-pro	true	ZHT 
+zh-hant-prov	true	ZHT 
+zh-hant-prove	true	ZHT 
+zh-hant-proven	true	ZHT 
+zh-hant-provenc	true	PRO 
+zh-hant-provenc--	true	PRO 
+zh-hant-provenc-latn-us	true	PRO 
+zh-hant-provenc-us	true	PRO 
+zh-hant-provenc-x	true	PRO 
+zh-hant-provenc1	true	ZHT 
+zh-hant-provencx	true	ZHT 
+zh-hant-s	true	ZHT 
+zh-hant-sy	true	ZHT 
+zh-hant-syr	true	ZHT 
+zh-hant-syre	true	SYRE
+zh-hant-syre--	true	SYRE
+zh-hant-syre-latn-us	true	SYRE
+zh-hant-syre-us	true	SYRE
+zh-hant-syre-x	true	SYRE
+zh-hant-syre1	true	ZHT 
+zh-hant-syrex	true	ZHT 
+zh-hant-syrj	true	SYRJ
+zh-hant-syrj--	true	SYRJ
+zh-hant-syrj-latn-us	true	SYRJ
+zh-hant-syrj-us	true	SYRJ
+zh-hant-syrj-x	true	SYRJ
+zh-hant-syrj1	true	ZHT 
+zh-hant-syrjx	true	ZHT 
+zh-hant-syrn	true	SYRN
+zh-hant-syrn--	true	SYRN
+zh-hant-syrn-latn-us	true	SYRN
+zh-hant-syrn-us	true	SYRN
+zh-hant-syrn-x	true	SYRN
+zh-hant-syrn1	true	ZHT 
+zh-hant-syrnx	true	ZHT 
+zh-hant-t	true	ZHT 
+zh-hant-tw	true	ZHT 
+zh-hant-tw--	true	ZHT 
+zh-hant-tw-latn-us	true	ZHT 
+zh-hant-tw-us	true	ZHT 
+zh-hant-tw-x	true	ZHT 
+zh-hant-tw1	true	ZHT 
+zh-hant-twx	true	ZHT 
+zh-hant-us	true	ZHT 
+zh-hant-x	true	ZHT 
+zh-hant1	false	
+zh-hantx	false	
+zh-hk	true	ZHH 
+zh-hk--	true	ZHH 
+zh-hk-latn-us	true	ZHH 
+zh-hk-us	true	ZHH 
+zh-hk-x	true	ZHH 
+zh-hk1	false	
+zh-hkx	false	
+zh-m	false	
+zh-mi	false	
+zh-min	true	ZHS 
+zh-min-	false	
+zh-min--	false	
+zh-min-f	false	
+zh-min-fo	false	
+zh-min-fon	false	
+zh-min-foni	false	
+zh-min-fonip	false	
+zh-min-fonipa	true	IPPH
+zh-min-fonipa--	true	IPPH
+zh-min-fonipa-latn-us	true	IPPH
+zh-min-fonipa-us	true	IPPH
+zh-min-fonipa-x	true	IPPH
+zh-min-fonipa1	false	
+zh-min-fonipax	false	
+zh-min-latn-us	false	
+zh-min-n	false	
+zh-min-na	false	
+zh-min-nan	true	ZHS 
+zh-min-nan-	false	
+zh-min-nan--	false	
+zh-min-nan-f	false	
+zh-min-nan-fo	false	
+zh-min-nan-fon	false	
+zh-min-nan-foni	false	
+zh-min-nan-fonip	false	
+zh-min-nan-fonipa	true	IPPH
+zh-min-nan-fonipa--	true	IPPH
+zh-min-nan-fonipa-latn-us	true	IPPH
+zh-min-nan-fonipa-us	true	IPPH
+zh-min-nan-fonipa-x	true	IPPH
+zh-min-nan-fonipa1	false	
+zh-min-nan-fonipax	false	
+zh-min-nan-latn-us	false	
+zh-min-nan-us	false	
+zh-min-nan-x	false	
+zh-min-nan1	false	
+zh-min-nanx	false	
+zh-min-us	false	
+zh-min-x	false	
+zh-min1	false	
+zh-minx	false	
+zh-mo	true	ZHTM,ZHH 
+zh-mo--	true	ZHTM,ZHH 
+zh-mo-latn-us	true	ZHTM,ZHH 
+zh-mo-us	true	ZHTM,ZHH 
+zh-mo-x	true	ZHTM,ZHH 
+zh-mo1	false	
+zh-mox	false	
+zh-p	false	
+zh-po	false	
+zh-pol	false	
+zh-poly	false	
+zh-polyt	false	
+zh-polyto	false	
+zh-polyton	true	PGR 
+zh-polyton-	true	PGR 
+zh-polyton-h	true	PGR 
+zh-polyton-hk	true	PGR 
+zh-polyton-hk--	true	PGR 
+zh-polyton-hk-latn-us	true	PGR 
+zh-polyton-hk-us	true	PGR 
+zh-polyton-hk-x	true	PGR 
+zh-polyton-hk1	true	PGR 
+zh-polyton-hkx	true	PGR 
+zh-pr	false	
+zh-pro	false	
+zh-prov	false	
+zh-prove	false	
+zh-proven	false	
+zh-provenc	true	PRO 
+zh-provenc-	true	PRO 
+zh-provenc-h	true	PRO 
+zh-provenc-hk	true	PRO 
+zh-provenc-hk--	true	PRO 
+zh-provenc-hk-latn-us	true	PRO 
+zh-provenc-hk-us	true	PRO 
+zh-provenc-hk-x	true	PRO 
+zh-provenc-hk1	true	PRO 
+zh-provenc-hkx	true	PRO 
+zh-s	false	
+zh-sy	false	
+zh-syr	false	
+zh-syre	true	SYRE
+zh-syre-	true	SYRE
+zh-syre-h	true	SYRE
+zh-syre-hk	true	SYRE
+zh-syre-hk--	true	SYRE
+zh-syre-hk-latn-us	true	SYRE
+zh-syre-hk-us	true	SYRE
+zh-syre-hk-x	true	SYRE
+zh-syre-hk1	true	SYRE
+zh-syre-hkx	true	SYRE
+zh-syrj	true	SYRJ
+zh-syrj-	true	SYRJ
+zh-syrj-h	true	SYRJ
+zh-syrj-hk	true	SYRJ
+zh-syrj-hk--	true	SYRJ
+zh-syrj-hk-latn-us	true	SYRJ
+zh-syrj-hk-us	true	SYRJ
+zh-syrj-hk-x	true	SYRJ
+zh-syrj-hk1	true	SYRJ
+zh-syrj-hkx	true	SYRJ
+zh-syrn	true	SYRN
+zh-syrn-	true	SYRN
+zh-syrn-h	true	SYRN
+zh-syrn-hk	true	SYRN
+zh-syrn-hk--	true	SYRN
+zh-syrn-hk-latn-us	true	SYRN
+zh-syrn-hk-us	true	SYRN
+zh-syrn-hk-x	true	SYRN
+zh-syrn-hk1	true	SYRN
+zh-syrn-hkx	true	SYRN
+zh-t	false	
+zh-tw	true	ZHT 
+zh-tw--	true	ZHT 
+zh-tw-latn-us	true	ZHT 
+zh-tw-us	true	ZHT 
+zh-tw-x	true	ZHT 
+zh-tw1	false	
+zh-twx	false	
+zh-x	false	
+zh-x-	false	
+zh-x--	false	
+zh-x-h	false	
+zh-x-hk	true	ZHH 
+zh-x-hk--	true	ZHH 
+zh-x-hk-latn-us	true	ZHH 
+zh-x-hk-us	true	ZHH 
+zh-x-hk-x	true	ZHH 
+zh-x-hk1	false	
+zh-x-hkx	false	
+zh-x-latn-us	false	
+zh-x-m	false	
+zh-x-mo	true	ZHTM,ZHH 
+zh-x-mo--	true	ZHTM,ZHH 
+zh-x-mo-latn-us	true	ZHTM,ZHH 
+zh-x-mo-us	true	ZHTM,ZHH 
+zh-x-mo-x	true	ZHTM,ZHH 
+zh-x-mo1	false	
+zh-x-mox	false	
+zh-x-t	false	
+zh-x-tw	true	ZHT 
+zh-x-tw--	true	ZHT 
+zh-x-tw-latn-us	true	ZHT 
+zh-x-tw-us	true	ZHT 
+zh-x-tw-x	true	ZHT 
+zh-x-tw1	false	
+zh-x-twx	false	
+zh-x-us	false	
+zh-x-x	false	
+zh-x1	false	
+zh-xx	false	
+É	false	
+ÉA-B	false	
+Éa-B	false	
+é	false	
+é--	false	
+é-latn-us	false	
+é-us	false	
+é-x	false	
+é1	false	
+éa	false	
+éa-	false	
+éa-b	false	
+éa-b--	false	
+éa-b-latn-us	false	
+éa-b-us	false	
+éa-b-x	false	
+éa-b1	false	
+éa-bx	false	
+éx	false	
+日	false	
+日本	false	
+日本語	false	
+日本語--	false	
+日本語-latn-us	false	
+日本語-us	false	
+日本語-x	false	
+日本語1	false	
+日本語x	false	

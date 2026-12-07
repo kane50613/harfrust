@@ -19,7 +19,7 @@ const fn lang(language: &[u8]) -> [u8; 4] {
     bytes
 }
 
-use super::tag::{lang_matches, strncmp, subtag_matches};
+use super::tag::{lang_matches, subtag_matches};
 
 #[rustfmt::skip]
 pub(crate) static OPEN_TYPE_LANGUAGES: &[LangTag] = &[
@@ -1686,933 +1686,231 @@ pub(crate) static OPEN_TYPE_LANGUAGES: &[LangTag] = &[
     LangTag { language: lang(b"zzj"), 	tag: Tag::new(b"ZHA ") }, // Zuojiang Zhuang -> Zhuang
 ];
 
+/// How a [`ComplexLanguage`] selects a language tag.
+enum Pattern {
+    /// The language contains this subtag, delimited by a non-alphanumeric byte or the end.
+    Subtag(&'static str),
+    /// The language equals this string.
+    Exact(&'static str),
+    /// The language equals this string or continues it with a `-` subtag.
+    Lang(&'static str),
+    /// The language starts with the prefix and contains the subtag.
+    PrefixSubtag(&'static str, &'static str),
+}
+
+impl Pattern {
+    fn matches(&self, language: &str) -> bool {
+        match *self {
+            Pattern::Subtag(subtag) => subtag_matches(language, subtag),
+            Pattern::Exact(exact) => language == exact,
+            Pattern::Lang(spec) => lang_matches(language, spec),
+            Pattern::PrefixSubtag(prefix, subtag) => {
+                language.starts_with(prefix) && subtag_matches(language, subtag)
+            }
+        }
+    }
+}
+
+struct ComplexLanguage {
+    pattern: Pattern,
+    tags: &'static [Tag],
+}
+
+/// Multi-subtag BCP 47 matches in priority order, the first match wins.
+#[rustfmt::skip]
+static COMPLEX_LANGUAGES: &[ComplexLanguage] = &[
+    ComplexLanguage { pattern: Pattern::Subtag("-fonnapa"), tags: &[Tag::new(b"APPH")] }, // Undetermined; North American Phonetic Alphabet
+    ComplexLanguage { pattern: Pattern::Subtag("-polyton"), tags: &[Tag::new(b"PGR ")] }, // Modern Greek (1453-); Polytonic Greek
+    ComplexLanguage { pattern: Pattern::Subtag("-arevmda"), tags: &[Tag::new(b"HYE ")] }, // Armenian; Western Armenian (retired code)
+    ComplexLanguage { pattern: Pattern::Subtag("-provenc"), tags: &[Tag::new(b"PRO ")] }, // Occitan (post 1500); Provençal
+    ComplexLanguage { pattern: Pattern::Subtag("-fonipa"), tags: &[Tag::new(b"IPPH")] }, // Undetermined; International Phonetic Alphabet
+    ComplexLanguage { pattern: Pattern::Subtag("-fonupa"), tags: &[Tag::new(b"UPPH")] }, // Undetermined; Uralic Phonetic Alphabet
+    ComplexLanguage { pattern: Pattern::Subtag("-geok"), tags: &[Tag::new(b"KGE ")] }, // Undetermined; Khutsuri (Asomtavruli and Nuskhuri)
+    ComplexLanguage { pattern: Pattern::Subtag("-syre"), tags: &[Tag::new(b"SYRE")] }, // Undetermined; Syriac (Estrangelo variant)
+    ComplexLanguage { pattern: Pattern::Subtag("-syrj"), tags: &[Tag::new(b"SYRJ")] }, // Undetermined; Syriac (Western variant)
+    ComplexLanguage { pattern: Pattern::Subtag("-syrn"), tags: &[Tag::new(b"SYRN")] }, // Undetermined; Syriac (Eastern variant)
+    ComplexLanguage { pattern: Pattern::Exact("art-lojban"), tags: &[Tag::new(b"JBO ")] }, // Lojban (retired code)
+    ComplexLanguage { pattern: Pattern::Lang("cdo-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Dong Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("cdo-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Dong Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("cjy-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Jinyu Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("cjy-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Jinyu Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("cmn-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Mandarin Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("cmn-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Mandarin Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("cnp-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Northern Ping Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("cnp-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Northern Ping Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("cpx-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Pu-Xian Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("cpx-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Pu-Xian Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("csp-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Southern Ping Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("csp-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Southern Ping Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("czh-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Huizhou Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("czh-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Huizhou Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("czo-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Zhong Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("czo-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Zhong Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("cdo-hans"), tags: &[Tag::new(b"ZHS ")] }, // Min Dong Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("cdo-hant"), tags: &[Tag::new(b"ZHT ")] }, // Min Dong Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("cjy-hans"), tags: &[Tag::new(b"ZHS ")] }, // Jinyu Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("cjy-hant"), tags: &[Tag::new(b"ZHT ")] }, // Jinyu Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("cmn-hans"), tags: &[Tag::new(b"ZHS ")] }, // Mandarin Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("cmn-hant"), tags: &[Tag::new(b"ZHT ")] }, // Mandarin Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("cnp-hans"), tags: &[Tag::new(b"ZHS ")] }, // Northern Ping Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("cnp-hant"), tags: &[Tag::new(b"ZHT ")] }, // Northern Ping Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("cpx-hans"), tags: &[Tag::new(b"ZHS ")] }, // Pu-Xian Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("cpx-hant"), tags: &[Tag::new(b"ZHT ")] }, // Pu-Xian Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("csp-hans"), tags: &[Tag::new(b"ZHS ")] }, // Southern Ping Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("csp-hant"), tags: &[Tag::new(b"ZHT ")] }, // Southern Ping Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("czh-hans"), tags: &[Tag::new(b"ZHS ")] }, // Huizhou Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("czh-hant"), tags: &[Tag::new(b"ZHT ")] }, // Huizhou Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("czo-hans"), tags: &[Tag::new(b"ZHS ")] }, // Min Zhong Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("czo-hant"), tags: &[Tag::new(b"ZHT ")] }, // Min Zhong Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cdo-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Dong Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cdo-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Dong Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cdo-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Min Dong Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cjy-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Jinyu Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cjy-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Jinyu Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cjy-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Jinyu Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cmn-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Mandarin Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cmn-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Mandarin Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cmn-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Mandarin Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cnp-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Northern Ping Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cnp-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Northern Ping Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cnp-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Northern Ping Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cpx-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Pu-Xian Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cpx-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Pu-Xian Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("cpx-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Pu-Xian Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("csp-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Southern Ping Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("csp-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Southern Ping Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("csp-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Southern Ping Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czh-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Huizhou Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czh-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Huizhou Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czh-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Huizhou Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czo-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Zhong Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czo-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Zhong Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("czo-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Min Zhong Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Lang("gan-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Gan Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("gan-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Gan Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("gan-hans"), tags: &[Tag::new(b"ZHS ")] }, // Gan Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("gan-hant"), tags: &[Tag::new(b"ZHT ")] }, // Gan Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("ga-latg"), tags: &[Tag::new(b"IRT ")] }, // Irish; Latin (Gaelic variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("gan-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Gan Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("gan-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Gan Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("gan-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Gan Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Lang("hak-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Hakka Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("hak-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Hakka Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("hnm-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Hainanese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("hnm-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Hainanese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("hsn-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Xiang Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("hsn-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Xiang Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("hak-hans"), tags: &[Tag::new(b"ZHS ")] }, // Hakka Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("hak-hant"), tags: &[Tag::new(b"ZHT ")] }, // Hakka Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("hnm-hans"), tags: &[Tag::new(b"ZHS ")] }, // Hainanese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("hnm-hant"), tags: &[Tag::new(b"ZHT ")] }, // Hainanese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("hsn-hans"), tags: &[Tag::new(b"ZHS ")] }, // Xiang Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("hsn-hant"), tags: &[Tag::new(b"ZHT ")] }, // Xiang Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hak-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Hakka Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hak-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Hakka Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hak-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Hakka Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hnm-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Hainanese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hnm-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Hainanese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hnm-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Hainanese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hsn-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Xiang Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hsn-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Xiang Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("hsn-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Xiang Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Exact("i-navajo"), tags: &[Tag::new(b"NAV "), Tag::new(b"ATH ")] }, // Navajo (retired code)
+    ComplexLanguage { pattern: Pattern::Exact("i-hak"), tags: &[Tag::new(b"ZHS ")] }, // Hakka (retired code)
+    ComplexLanguage { pattern: Pattern::Exact("i-lux"), tags: &[Tag::new(b"LTZ ")] }, // Luxembourgish (retired code)
+    ComplexLanguage { pattern: Pattern::Lang("luh-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Leizhou Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("luh-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Leizhou Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("luh-hans"), tags: &[Tag::new(b"ZHS ")] }, // Leizhou Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("luh-hant"), tags: &[Tag::new(b"ZHT ")] }, // Leizhou Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Lang("lzh-hans"), tags: &[Tag::new(b"ZHS ")] }, // Literary Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("luh-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Leizhou Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("luh-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Leizhou Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("luh-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Leizhou Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Lang("mnp-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Bei Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("mnp-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Bei Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("mnp-hans"), tags: &[Tag::new(b"ZHS ")] }, // Min Bei Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("mnp-hant"), tags: &[Tag::new(b"ZHT ")] }, // Min Bei Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("mnp-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Bei Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("mnp-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Bei Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("mnp-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Min Bei Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("mnw-", "-th"), tags: &[Tag::new(b"MONT")] }, // Mon; Thailand
+    ComplexLanguage { pattern: Pattern::Lang("nan-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Nan Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("nan-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Nan Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("nan-hans"), tags: &[Tag::new(b"ZHS ")] }, // Min Nan Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("nan-hant"), tags: &[Tag::new(b"ZHT ")] }, // Min Nan Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("nan-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Min Nan Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("nan-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Min Nan Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("nan-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Min Nan Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Exact("no-bok"), tags: &[Tag::new(b"NOR ")] }, // Norwegian Bokmal (retired code)
+    ComplexLanguage { pattern: Pattern::Exact("no-nyn"), tags: &[Tag::new(b"NYN ")] }, // Norwegian Nynorsk (retired code)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("ro-", "-md"), tags: &[Tag::new(b"MOL "), Tag::new(b"ROM ")] }, // Romanian; Moldova
+    ComplexLanguage { pattern: Pattern::Lang("sjc-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Shaojiang Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("sjc-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Shaojiang Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("sjc-hans"), tags: &[Tag::new(b"ZHS ")] }, // Shaojiang Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("sjc-hant"), tags: &[Tag::new(b"ZHT ")] }, // Shaojiang Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("sjc-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Shaojiang Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("sjc-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Shaojiang Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("sjc-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Shaojiang Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Lang("wuu-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Wu Chinese; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("wuu-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Wu Chinese; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Lang("wuu-hans"), tags: &[Tag::new(b"ZHS ")] }, // Wu Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("wuu-hant"), tags: &[Tag::new(b"ZHT ")] }, // Wu Chinese; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("wuu-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Wu Chinese; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("wuu-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Wu Chinese; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("wuu-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Wu Chinese; Taiwan, Province of China
+    ComplexLanguage { pattern: Pattern::Lang("yue-hans"), tags: &[Tag::new(b"ZHS ")] }, // Yue Chinese; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("zh-hant-hk"), tags: &[Tag::new(b"ZHH ")] }, // Chinese [macrolanguage]; Han (Traditional variant); Hong Kong
+    ComplexLanguage { pattern: Pattern::Lang("zh-hant-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Chinese [macrolanguage]; Han (Traditional variant); Macao
+    ComplexLanguage { pattern: Pattern::Exact("zh-min-nan"), tags: &[Tag::new(b"ZHS ")] }, // Minnan, Hokkien, Amoy, Taiwanese, Southern Min, Southern Fujian, Hoklo, Southern Fukien, Ho-lo (retired code)
+    ComplexLanguage { pattern: Pattern::Lang("zh-hans"), tags: &[Tag::new(b"ZHS ")] }, // Chinese [macrolanguage]; Han (Simplified variant)
+    ComplexLanguage { pattern: Pattern::Lang("zh-hant"), tags: &[Tag::new(b"ZHT ")] }, // Chinese [macrolanguage]; Han (Traditional variant)
+    ComplexLanguage { pattern: Pattern::Exact("zh-min"), tags: &[Tag::new(b"ZHS ")] }, // Min, Fuzhou, Hokkien, Amoy, or Taiwanese (retired code)
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("zh-", "-hk"), tags: &[Tag::new(b"ZHH ")] }, // Chinese [macrolanguage]; Hong Kong
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("zh-", "-mo"), tags: &[Tag::new(b"ZHTM"), Tag::new(b"ZHH ")] }, // Chinese [macrolanguage]; Macao
+    ComplexLanguage { pattern: Pattern::PrefixSubtag("zh-", "-tw"), tags: &[Tag::new(b"ZHT ")] }, // Chinese [macrolanguage]; Taiwan, Province of China
+];
+
 /// Converts a multi-subtag BCP 47 language tag to language tags.
-pub fn tags_from_complex_language(language: &str, tags: &mut smallvec::SmallVec<[Tag; 3]>) -> bool {
-    if subtag_matches(language, "-fonnapa") {
-        // Undetermined; North American Phonetic Alphabet
-        tags.push(Tag::new(b"APPH")); // Phonetic transcription—Americanist conventions
-        return true;
+pub(crate) fn tags_from_complex_language(
+    language: &str,
+    tags: &mut smallvec::SmallVec<[Tag; 3]>,
+) -> bool {
+    let Some(entry) = COMPLEX_LANGUAGES
+        .iter()
+        .find(|entry| entry.pattern.matches(language))
+    else {
+        return false;
+    };
+
+    tags.extend_from_slice(entry.tags);
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Lines of `language<TAB>matched<TAB>tags`, recorded from the generated if-chain
+    /// over every pattern's variants (case, region and script suffixes, truncations).
+    const GOLDEN: &str = include_str!("tag_table_golden.tsv");
+
+    #[test]
+    fn complex_language_matches_generated_chain() {
+        for line in GOLDEN.lines() {
+            let mut fields = line.split('\t');
+            let language = fields.next().unwrap();
+            let matched = fields.next().unwrap() == "true";
+            let expected = fields.next().unwrap();
+
+            let mut tags = smallvec::SmallVec::<[Tag; 3]>::new();
+            let result = tags_from_complex_language(language, &mut tags);
+            let actual = tags
+                .iter()
+                .map(Tag::to_string)
+                .collect::<Vec<_>>()
+                .join(",");
+
+            assert_eq!((result, actual.as_str()), (matched, expected), "{language}");
+        }
     }
-    if subtag_matches(language, "-polyton") {
-        // Modern Greek (1453-); Polytonic Greek
-        tags.push(Tag::new(b"PGR ")); // Polytonic Greek
-        return true;
-    }
-    if subtag_matches(language, "-arevmda") {
-        // Armenian; Western Armenian (retired code)
-        tags.push(Tag::new(b"HYE ")); // Armenian
-        return true;
-    }
-    if subtag_matches(language, "-provenc") {
-        // Occitan (post 1500); Provençal
-        tags.push(Tag::new(b"PRO ")); // Provençal / Old Provençal
-        return true;
-    }
-    if subtag_matches(language, "-fonipa") {
-        // Undetermined; International Phonetic Alphabet
-        tags.push(Tag::new(b"IPPH")); // Phonetic transcription—IPA conventions
-        return true;
-    }
-    if subtag_matches(language, "-fonupa") {
-        // Undetermined; Uralic Phonetic Alphabet
-        tags.push(Tag::new(b"UPPH")); // Uralic Phonetic Alphabet
-        return true;
-    }
-    if subtag_matches(language, "-geok") {
-        // Undetermined; Khutsuri (Asomtavruli and Nuskhuri)
-        tags.push(Tag::new(b"KGE ")); // Khutsuri Georgian
-        return true;
-    }
-    if subtag_matches(language, "-syre") {
-        // Undetermined; Syriac (Estrangelo variant)
-        tags.push(Tag::new(b"SYRE")); // Syriac, Estrangela script-variant (equivalent to ISO 15924 'Syre')
-        return true;
-    }
-    if subtag_matches(language, "-syrj") {
-        // Undetermined; Syriac (Western variant)
-        tags.push(Tag::new(b"SYRJ")); // Syriac, Western script-variant (equivalent to ISO 15924 'Syrj')
-        return true;
-    }
-    if subtag_matches(language, "-syrn") {
-        // Undetermined; Syriac (Eastern variant)
-        tags.push(Tag::new(b"SYRN")); // Syriac, Eastern script-variant (equivalent to ISO 15924 'Syrn')
-        return true;
-    }
-    match language.as_bytes()[0] {
-        b'a' => {
-            if &language[1..] == "rt-lojban" {
-                // Lojban (retired code)
-                tags.push(Tag::new(b"JBO ")); // Lojban
-                return true;
-            }
-        }
-        b'c' => {
-            if lang_matches(&language[1..], "do-hant-hk") {
-                // Min Dong Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hant-mo") {
-                // Min Dong Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant-hk") {
-                // Jinyu Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant-mo") {
-                // Jinyu Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant-hk") {
-                // Mandarin Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant-mo") {
-                // Mandarin Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-hk") {
-                // Northern Ping Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-mo") {
-                // Northern Ping Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant-hk") {
-                // Pu-Xian Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant-mo") {
-                // Pu-Xian Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant-hk") {
-                // Southern Ping Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant-mo") {
-                // Southern Ping Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant-hk") {
-                // Huizhou Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant-mo") {
-                // Huizhou Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant-hk") {
-                // Min Zhong Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant-mo") {
-                // Min Zhong Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hans") {
-                // Min Dong Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hant") {
-                // Min Dong Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hans") {
-                // Jinyu Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant") {
-                // Jinyu Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hans") {
-                // Mandarin Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant") {
-                // Mandarin Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hans") {
-                // Northern Ping Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant") {
-                // Northern Ping Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hans") {
-                // Pu-Xian Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant") {
-                // Pu-Xian Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hans") {
-                // Southern Ping Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant") {
-                // Southern Ping Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hans") {
-                // Huizhou Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant") {
-                // Huizhou Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hans") {
-                // Min Zhong Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant") {
-                // Min Zhong Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-hk") {
-                // Min Dong Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-mo") {
-                // Min Dong Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-tw") {
-                // Min Dong Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-hk") {
-                // Jinyu Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-mo") {
-                // Jinyu Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-tw") {
-                // Jinyu Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-hk") {
-                // Mandarin Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-mo") {
-                // Mandarin Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-tw") {
-                // Mandarin Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-hk") {
-                // Northern Ping Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-mo") {
-                // Northern Ping Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-tw") {
-                // Northern Ping Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-hk") {
-                // Pu-Xian Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-mo") {
-                // Pu-Xian Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-tw") {
-                // Pu-Xian Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-hk") {
-                // Southern Ping Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-mo") {
-                // Southern Ping Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-tw") {
-                // Southern Ping Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-hk") {
-                // Huizhou Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-mo") {
-                // Huizhou Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-tw") {
-                // Huizhou Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-hk") {
-                // Min Zhong Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-mo") {
-                // Min Zhong Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-tw") {
-                // Min Zhong Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'g' => {
-            if lang_matches(&language[1..], "an-hant-hk") {
-                // Gan Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant-mo") {
-                // Gan Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hans") {
-                // Gan Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant") {
-                // Gan Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "a-latg") {
-                // Irish; Latin (Gaelic variant)
-                tags.push(Tag::new(b"IRT ")); // Irish Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-hk") {
-                // Gan Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-mo") {
-                // Gan Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-tw") {
-                // Gan Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'h' => {
-            if lang_matches(&language[1..], "ak-hant-hk") {
-                // Hakka Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hant-mo") {
-                // Hakka Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant-hk") {
-                // Hainanese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant-mo") {
-                // Hainanese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant-hk") {
-                // Xiang Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant-mo") {
-                // Xiang Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hans") {
-                // Hakka Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hant") {
-                // Hakka Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hans") {
-                // Hainanese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant") {
-                // Hainanese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hans") {
-                // Xiang Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant") {
-                // Xiang Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-hk") {
-                // Hakka Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-mo") {
-                // Hakka Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-tw") {
-                // Hakka Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-hk") {
-                // Hainanese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-mo") {
-                // Hainanese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-tw") {
-                // Hainanese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-hk") {
-                // Xiang Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-mo") {
-                // Xiang Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-tw") {
-                // Xiang Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'i' => {
-            if &language[1..] == "-navajo" {
-                // Navajo (retired code)
-                let possible_tags = &[
-                    Tag::new(b"NAV "), // Navajo
-                    Tag::new(b"ATH "), // Athapaskan
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if &language[1..] == "-hak" {
-                // Hakka (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if &language[1..] == "-lux" {
-                // Luxembourgish (retired code)
-                tags.push(Tag::new(b"LTZ ")); // Luxembourgish
-                return true;
-            }
-        }
-        b'l' => {
-            if lang_matches(&language[1..], "uh-hant-hk") {
-                // Leizhou Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hant-mo") {
-                // Leizhou Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hans") {
-                // Leizhou Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hant") {
-                // Leizhou Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hans") {
-                // Literary Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-hk") {
-                // Leizhou Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-mo") {
-                // Leizhou Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-tw") {
-                // Leizhou Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'm' => {
-            if lang_matches(&language[1..], "np-hant-hk") {
-                // Min Bei Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-mo") {
-                // Min Bei Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hans") {
-                // Min Bei Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant") {
-                // Min Bei Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-hk") {
-                // Min Bei Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-mo") {
-                // Min Bei Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-tw") {
-                // Min Bei Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "nw-", 3) && subtag_matches(language, "-th") {
-                // Mon; Thailand
-                tags.push(Tag::new(b"MONT")); // Thailand Mon
-                return true;
-            }
-        }
-        b'n' => {
-            if lang_matches(&language[1..], "an-hant-hk") {
-                // Min Nan Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant-mo") {
-                // Min Nan Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hans") {
-                // Min Nan Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant") {
-                // Min Nan Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-hk") {
-                // Min Nan Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-mo") {
-                // Min Nan Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-tw") {
-                // Min Nan Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if &language[1..] == "o-bok" {
-                // Norwegian Bokmal (retired code)
-                tags.push(Tag::new(b"NOR ")); // Norwegian
-                return true;
-            }
-            if &language[1..] == "o-nyn" {
-                // Norwegian Nynorsk (retired code)
-                tags.push(Tag::new(b"NYN ")); // Norwegian Nynorsk (Nynorsk, Norwegian)
-                return true;
-            }
-        }
-        b'r' => {
-            if strncmp(&language[1..], "o-", 2) && subtag_matches(language, "-md") {
-                // Romanian; Moldova
-                let possible_tags = &[
-                    Tag::new(b"MOL "), // Moldavian
-                    Tag::new(b"ROM "), // Romanian
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-        }
-        b's' => {
-            if lang_matches(&language[1..], "jc-hant-hk") {
-                // Shaojiang Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hant-mo") {
-                // Shaojiang Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hans") {
-                // Shaojiang Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hant") {
-                // Shaojiang Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-hk") {
-                // Shaojiang Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-mo") {
-                // Shaojiang Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-tw") {
-                // Shaojiang Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'w' => {
-            if lang_matches(&language[1..], "uu-hant-hk") {
-                // Wu Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hant-mo") {
-                // Wu Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hans") {
-                // Wu Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hant") {
-                // Wu Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-hk") {
-                // Wu Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-mo") {
-                // Wu Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-tw") {
-                // Wu Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'y' => {
-            if lang_matches(&language[1..], "ue-hans") {
-                // Yue Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-        }
-        b'z' => {
-            if lang_matches(&language[1..], "h-hant-hk") {
-                // Chinese [macrolanguage]; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hant-mo") {
-                // Chinese [macrolanguage]; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if &language[1..] == "h-min-nan" {
-                // Minnan, Hokkien, Amoy, Taiwanese, Southern Min, Southern Fujian, Hoklo, Southern Fukien, Ho-lo (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hans") {
-                // Chinese [macrolanguage]; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hant") {
-                // Chinese [macrolanguage]; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if &language[1..] == "h-min" {
-                // Min, Fuzhou, Hokkien, Amoy, or Taiwanese (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-hk") {
-                // Chinese [macrolanguage]; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-mo") {
-                // Chinese [macrolanguage]; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-tw") {
-                // Chinese [macrolanguage]; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        _ => {}
-    }
-    false
 }

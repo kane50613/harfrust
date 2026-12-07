@@ -191,15 +191,6 @@ pub(super) fn lang_matches(language: impl AsRef<[u8]>, spec: impl AsRef<[u8]>) -
     false
 }
 
-pub(super) fn strncmp(s1: impl AsRef<[u8]>, s2: impl AsRef<[u8]>, n: usize) -> bool {
-    let s1 = s1.as_ref();
-    let s2 = s2.as_ref();
-
-    let n1 = core::cmp::min(n, s1.len());
-    let n2 = core::cmp::min(n, s2.len());
-    s1[..n1] == s2[..n2]
-}
-
 fn tags_from_language(language: &Language, tags: &mut ThreeTags) {
     let language = language.as_bytes();
 
