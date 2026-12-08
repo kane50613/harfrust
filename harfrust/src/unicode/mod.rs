@@ -12,6 +12,9 @@
 #[expect(clippy::identity_op)]
 #[rustfmt::skip]
 mod emoji_table;
+#[cfg(not(feature = "icu_properties"))]
+#[rustfmt::skip]
+mod ucd_sc_ccc_bmg_table;
 #[cfg(not(feature = "icu"))]
 #[rustfmt::skip]
 mod ucd_table;
@@ -661,22 +664,27 @@ impl CharExt for Codepoint {
     }
 }
 
-#[cfg(feature = "icu")]
+#[cfg(feature = "icu_properties")]
 pub(crate) use icu::*;
 
 #[cfg(not(feature = "icu"))]
 pub(crate) use builtin::*;
 
-#[cfg(feature = "icu")]
+#[cfg(feature = "icu_properties")]
 mod icu {
-    use super::{Codepoint, GeneralCategory, Script};
+    #[cfg(feature = "icu")]
+    use super::GeneralCategory;
+    use super::{Codepoint, Script};
+    #[cfg(feature = "icu")]
     use icu_normalizer::properties::{
         CanonicalCompositionBorrowed, CanonicalDecompositionBorrowed, Decomposed,
     };
+    #[cfg(feature = "icu")]
+    use icu_properties::props::GeneralCategory as IcuGeneralCategory;
     use icu_properties::{
         props::{
             BidiMirroringGlyph, CanonicalCombiningClass as IcuCanonicalCombiningClass,
-            GeneralCategory as IcuGeneralCategory, Script as IcuScript,
+            Script as IcuScript,
         },
         CodePointMapData, PropertyNamesShort,
     };
@@ -693,6 +701,7 @@ mod icu {
         Script::from_bytes(&icu_script.into_raw())
     }
 
+    #[cfg(feature = "icu")]
     pub(crate) fn general_category_for(c: u32) -> GeneralCategory {
         GeneralCategory::from_icu(CodePointMapData::<IcuGeneralCategory>::new().get32(c))
     }
@@ -700,7 +709,7 @@ mod icu {
     pub(crate) fn combining_class_for(c: u32) -> u8 {
         CodePointMapData::<IcuCanonicalCombiningClass>::new()
             .get32(c)
-            .to_icu4c_value()
+            .0
     }
 
     pub(crate) fn mirroring_for(c: u32) -> Option<Codepoint> {
@@ -710,6 +719,7 @@ mod icu {
             .map(Codepoint::from)
     }
 
+    #[cfg(feature = "icu")]
     pub(crate) fn compose_impl(a: Codepoint, b: Codepoint) -> Option<Codepoint> {
         let a = char::from_u32(a)?;
         let b = char::from_u32(b)?;
@@ -718,6 +728,7 @@ mod icu {
             .map(Codepoint::from)
     }
 
+    #[cfg(feature = "icu")]
     pub(crate) fn decompose_impl(ab: Codepoint) -> Option<(Codepoint, Codepoint)> {
         let ch = char::from_u32(ab)?;
         match CanonicalDecompositionBorrowed::new().decompose(ch) {
@@ -727,6 +738,7 @@ mod icu {
         }
     }
 
+    #[cfg(feature = "icu")]
     impl GeneralCategory {
         fn from_icu(category: IcuGeneralCategory) -> Self {
             use IcuGeneralCategory::*;
@@ -769,8 +781,11 @@ mod icu {
 #[cfg(not(feature = "icu"))]
 #[expect(clippy::manual_range_contains)]
 mod builtin {
-    use super::{super::algs::*, ucd_table::ucd::*, Codepoint, GeneralCategory, Script};
+    use super::{super::algs::*, ucd_table::ucd::*, Codepoint, GeneralCategory};
+    #[cfg(not(feature = "icu_properties"))]
+    use super::{ucd_sc_ccc_bmg_table::ucd::*, Script};
 
+    #[cfg(not(feature = "icu_properties"))]
     pub(crate) fn script_for(c: u32) -> Script {
         ucd_sc_map[ucd_sc(c as usize) as usize]
     }
@@ -779,10 +794,12 @@ mod builtin {
         GeneralCategory(ucd_gc(c as usize))
     }
 
+    #[cfg(not(feature = "icu_properties"))]
     pub(crate) fn combining_class_for(c: u32) -> u8 {
         ucd_ccc(c as usize)
     }
 
+    #[cfg(not(feature = "icu_properties"))]
     pub(crate) fn mirroring_for(c: u32) -> Option<Codepoint> {
         let delta = ucd_bmg(c as usize);
         if delta == 0 {
@@ -931,7 +948,6 @@ mod builtin {
 
 #[cfg(test)]
 mod tests {
-    #[cfg(not(feature = "icu"))]
     #[test]
     fn unicode_18_scripts() {
         use super::GeneralCategory as Gc;
@@ -964,7 +980,7 @@ mod tests {
         assert!(!Gc::SPACING_MARK.in_range_inclusive(Gc::LOWERCASE_LETTER, Gc::UPPERCASE_LETTER));
     }
 
-    #[cfg(feature = "icu")]
+    #[cfg(feature = "icu_properties")]
     #[test]
     fn script_mapping() {
         use icu_properties::props::Script as IcuScript;
