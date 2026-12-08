@@ -72,11 +72,9 @@ $(HARFRUST_SRC_DIR)/tag_table.rs: $(HB_SRC)/gen-tag-table.py $(HB_SRC)/languaget
 	PYTHONDONTWRITEBYTECODE=1 \
 		$(PYTHON) $(word 1,$^) --rust $(wordlist 2,3,$^) > $@ || ($(RM) $@; false)
 
-$(HARFRUST_SRC_DIR)/ot/shaper/vowel_constraints.rs: $(HB_SRC)/gen-vowel-constraints.py $(HB_SRC)/ms-use/IndicShapingInvalidCluster.txt $(HB_SRC)/Scripts.txt
+$(HARFRUST_SRC_DIR)/ot/shaper/vowel_constraints.rs: gen-vowel-constraints.py $(HB_SRC)/ms-use/IndicShapingInvalidCluster.txt $(HB_SRC)/Scripts.txt
 	PYTHONDONTWRITEBYTECODE=1 \
-		$(PYTHON) $(word 1,$^) --rust $(wordlist 2,3,$^) > $@.tmp || ($(RM) $@.tmp; false)
-	sed -e 's/hb_buffer_t/Buffer/g' -e 's/super::buffer::/crate::buffer::/g' -e 's/super::script/crate::script/g' $@.tmp > $@
-	$(RM) $@.tmp
+		$(PYTHON) $(word 1,$^) $(wordlist 2,3,$^) > $@ || ($(RM) $@; false)
 	rustfmt $@
 
 clean:
