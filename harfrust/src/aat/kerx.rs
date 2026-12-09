@@ -1,7 +1,7 @@
 use super::layout::DELETED_GLYPH;
 use crate::aat::common::{
-    get_class, AatApplyContext, ClassCache, SafeToBreakAccel, SafeToBreakSubtable,
-    TypedCollectGlyphs, START_OF_TEXT,
+    extended_class_count, get_class, AatApplyContext, ClassCache, SafeToBreakAccel,
+    SafeToBreakSubtable, TypedCollectGlyphs, START_OF_TEXT,
 };
 use crate::U32Set;
 use crate::{
@@ -335,6 +335,7 @@ impl KerxStateEntryExt for aat::StateEntry<BigEndian<u16>> {
 
 fn collect_initial_glyphs<T>(
     machine: &aat::ExtendedStateTable<T>,
+    data: &[u8],
     glyphs: &mut U32Set,
     num_glyphs: u32,
 ) where
@@ -344,7 +345,7 @@ fn collect_initial_glyphs<T>(
     let mut classes = U32Set::default();
 
     let class_table = &machine.class_table;
-    for i in 0..machine.n_classes {
+    for i in 0..extended_class_count(machine.n_classes, data) {
         if let Ok(entry) = machine.entry(START_OF_TEXT, i as u16) {
             if entry.new_state == START_OF_TEXT
                 && !entry.is_action_initiable()
@@ -770,7 +771,12 @@ impl KerxSubtableCache {
                         &KerxStateEntryExt::is_actionable,
                         &KerxStateEntryExt::has_advance,
                     );
-                    collect_initial_glyphs(&format1.state_table, &mut first_set, num_glyphs);
+                    collect_initial_glyphs(
+                        &format1.state_table,
+                        subtable.data(),
+                        &mut first_set,
+                        num_glyphs,
+                    );
                 }
                 SubtableKind::Format2(format2) => {
                     format2.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
@@ -783,7 +789,12 @@ impl KerxSubtableCache {
                         &KerxStateEntryExt::is_actionable,
                         &KerxStateEntryExt::has_advance,
                     );
-                    collect_initial_glyphs(&format4.state_table, &mut first_set, num_glyphs);
+                    collect_initial_glyphs(
+                        &format4.state_table,
+                        subtable.data(),
+                        &mut first_set,
+                        num_glyphs,
+                    );
                 }
                 SubtableKind::Format6(format6) => {
                     format6.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);

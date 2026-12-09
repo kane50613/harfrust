@@ -2,8 +2,8 @@ use super::layout::*;
 use super::map::{AatMap, AatMapBuilder, RangeFlags};
 use super::AatData;
 use crate::aat::common::{
-    AatApplyContext, ClassCache, SafeToBreakAccel, SafeToBreakSubtable, TypedCollectGlyphs,
-    START_OF_TEXT,
+    extended_class_count, AatApplyContext, ClassCache, SafeToBreakAccel, SafeToBreakSubtable,
+    TypedCollectGlyphs, START_OF_TEXT,
 };
 use crate::ot::layout::MAX_CONTEXT_LENGTH;
 use crate::tag::lang_matches;
@@ -289,7 +289,9 @@ trait MorphStateTable<T>
 where
     T: FixedSize + bytemuck::AnyBitPattern,
 {
-    fn n_classes(&self) -> usize;
+    /// The number of classes that can have entries in the machine at the
+    /// start of `data`.
+    fn n_classes(&self, data: &[u8]) -> usize;
     fn class(&self, glyph_id: GlyphId) -> Result<u16, ReadError>;
     fn entry(&self, state: u16, class: u16) -> Result<StateEntry<T>, ReadError>;
     fn collect_glyphs_filtered(
@@ -311,8 +313,8 @@ impl<T> MorphStateTable<T> for ExtendedStateTable<'_, T>
 where
     T: FixedSize + bytemuck::AnyBitPattern,
 {
-    fn n_classes(&self) -> usize {
-        self.n_classes
+    fn n_classes(&self, data: &[u8]) -> usize {
+        extended_class_count(self.n_classes, data)
     }
 
     fn class(&self, glyph_id: GlyphId) -> Result<u16, ReadError> {
@@ -348,7 +350,7 @@ impl<T> MorphStateTable<T> for StateTable<'_, T>
 where
     T: FixedSize + bytemuck::AnyBitPattern,
 {
-    fn n_classes(&self) -> usize {
+    fn n_classes(&self, _data: &[u8]) -> usize {
         self.n_classes
     }
 
@@ -403,7 +405,7 @@ where
     class
 }
 
-fn collect_initial_glyphs<T, M, Ctx>(machine: &M, glyphs: &mut U32Set, num_glyphs: u32)
+fn collect_initial_glyphs<T, M, Ctx>(machine: &M, data: &[u8], glyphs: &mut U32Set, num_glyphs: u32)
 where
     T: FixedSize + bytemuck::AnyBitPattern,
     M: MorphStateTable<T>,
@@ -411,7 +413,7 @@ where
 {
     let mut classes = U32Set::default();
 
-    for i in 0..machine.n_classes() {
+    for i in 0..machine.n_classes(data) {
         if let Ok(entry) = machine.entry(START_OF_TEXT, i as u16) {
             if entry.new_state == START_OF_TEXT
                 && !Ctx::is_action_initiable(&entry)
@@ -1431,7 +1433,7 @@ fn accelerate_state_machine<T, M, Ctx>(
     *start_end_safe_to_break = collect_start_end_safe_to_break::<T, M, Ctx>(machine);
     *safe_to_break_subtable =
         machine.build_safe_to_break(safe_to_break, data, &Ctx::is_actionable, &Ctx::can_advance);
-    collect_initial_glyphs::<T, M, Ctx>(machine, glyph_set, num_glyphs);
+    collect_initial_glyphs::<T, M, Ctx>(machine, data, glyph_set, num_glyphs);
 }
 
 impl MorphSubtableCache {
