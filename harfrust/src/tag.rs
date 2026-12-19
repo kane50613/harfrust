@@ -214,6 +214,7 @@ pub(super) fn lang_matches(language: impl AsRef<[u8]>, spec: impl AsRef<[u8]>) -
     false
 }
 
+#[cfg(test)]
 pub(super) fn strncmp(s1: impl AsRef<[u8]>, s2: impl AsRef<[u8]>, n: usize) -> bool {
     let s1 = s1.as_ref();
     let s2 = s2.as_ref();
@@ -223,14 +224,74 @@ pub(super) fn strncmp(s1: impl AsRef<[u8]>, s2: impl AsRef<[u8]>, n: usize) -> b
     s1[..n1] == s2[..n2]
 }
 
+fn tags_from_complex_language(language: &[u8], tags: &mut ThreeTags) -> bool {
+    if match_rules(0, language, tags) {
+        return true;
+    }
+    let first = language[0];
+
+    first.is_ascii_lowercase() && match_rules(usize::from(first - b'a') + 1, language, tags)
+}
+
+fn match_rules(group: usize, language: &[u8], tags: &mut ThreeTags) -> bool {
+    use tag_table::{RULES, RULE_OFFSETS};
+
+    let start = usize::from(RULE_OFFSETS[group]);
+    let end = usize::from(RULE_OFFSETS[group + 1]);
+    let mut rules = &RULES[start..end];
+
+    while let Some(([lengths, flags], body)) = rules.split_first_chunk::<2>() {
+        // Each length fits in a nibble. The high bit of the tag count marks exact matches.
+        let (prefix, body) = body.split_at(usize::from(lengths >> 4));
+        let (subtag, body) = body.split_at(usize::from(lengths & 15));
+        let (output, rest) = body.split_at(usize::from(flags & 127) * 4);
+
+        rules = rest;
+        let matches = if !subtag.is_empty() {
+            language.starts_with(prefix) && subtag_matches(language, subtag)
+        } else if flags & 128 != 0 {
+            language == prefix
+        } else {
+            lang_matches(language, prefix)
+        };
+
+        if matches {
+            for tag in output.chunks_exact(4) {
+                tags.push(Tag::new(tag.try_into().unwrap()));
+            }
+            return true;
+        }
+    }
+    false
+}
+
+#[test]
+fn complex_rules_match_harfbuzz() {
+    use crate::reference_tags;
+    use alloc::format;
+
+    for &sample in tag_table::RULE_SAMPLES {
+        for suffix in ["", "-x-private", "x", "-hk", "-mo", "-fonipa", "-polyton"] {
+            let language = format!("{sample}{suffix}");
+            let mut expected = ThreeTags::new();
+            let mut actual = ThreeTags::new();
+
+            assert_eq!(
+                tags_from_complex_language(language.as_bytes(), &mut actual),
+                reference_tags::tags_from_complex_language(&language, &mut expected),
+                "{language}"
+            );
+            assert_eq!(actual, expected, "{language}");
+        }
+    }
+}
+
 fn tags_from_language(language: &Language, tags: &mut ThreeTags) {
     let language = language.as_bytes();
 
     // Check for matches of multiple subtags.
-    if let Ok(language_str) = core::str::from_utf8(language) {
-        if tag_table::tags_from_complex_language(language_str, tags) {
-            return;
-        }
+    if core::str::from_utf8(language).is_ok() && tags_from_complex_language(language, tags) {
+        return;
     }
 
     let mut sublang = language;
