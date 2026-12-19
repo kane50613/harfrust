@@ -68,7 +68,6 @@ pub const fn HB_CODEPOINT_DECODE3_11_7_14_3(v: u32) -> u32 {
 }
 
 /// Reads one unsigned LEB128 value from a generated table.
-#[cfg(not(feature = "icu"))]
 pub(crate) fn read_delta(bytes: &mut &[u8]) -> u32 {
     let mut value = 0;
     let mut shift = 0;

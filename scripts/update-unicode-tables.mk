@@ -88,7 +88,12 @@ $(HARFRUST_UNICODE_DIR)/emoji_table.rs: $(HB_SRC)/gen-emoji-table.py $(HB_SRC)/e
 	sed -e 's/crate::hb::unicode/crate::unicode/g' -e 's/_hb_emoji_/emoji_/g' -e 's/Extended_Pictographic/extended_pictographic/g' $@.tmp > $@
 	$(RM) $@.tmp
 
-$(HARFRUST_SRC_DIR)/tag_table.rs: $(HB_SRC)/gen-tag-table.py $(HB_SRC)/languagetags $(HB_SRC)/language-subtag-registry
+TAG_REFERENCE := ../harfrust/tests/reference/tag_table.rs
+
+$(HARFRUST_SRC_DIR)/tag_table.rs: gen-tag-table.py $(TAG_REFERENCE)
+	$(PYTHON) $^ > $@.tmp && mv $@.tmp $@
+
+$(TAG_REFERENCE): $(HB_SRC)/gen-tag-table.py $(HB_SRC)/languagetags $(HB_SRC)/language-subtag-registry
 	PYTHONDONTWRITEBYTECODE=1 \
 		$(PYTHON) $(word 1,$^) --rust $(wordlist 2,3,$^) > $@ || ($(RM) $@; false)
 

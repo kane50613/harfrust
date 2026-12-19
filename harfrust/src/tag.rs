@@ -1,3 +1,6 @@
+use crate::algs::read_delta;
+use crate::once::Once;
+use alloc::vec::Vec;
 use smallvec::SmallVec;
 
 use super::{tag_table, Language, Script, Tag};
@@ -5,15 +8,10 @@ use super::{tag_table, Language, Script, Tag};
 type ThreeTags = SmallVec<[Tag; 3]>;
 
 trait SmallVecExt {
-    fn left(&self) -> usize;
     fn is_full(&self) -> bool;
 }
 
 impl<A: smallvec::Array> SmallVecExt for SmallVec<A> {
-    fn left(&self) -> usize {
-        self.inline_size() - self.len()
-    }
-
     fn is_full(&self) -> bool {
         self.len() == self.inline_size()
     }
@@ -144,19 +142,44 @@ fn parse_private_use_subtag(
     true
 }
 
-fn lang_cmp(s1: &[u8], s2: &[u8]) -> core::cmp::Ordering {
-    let da = s1
-        .iter()
-        .position(|&c| c == b'-' || c == b'\0')
-        .unwrap_or(s1.len());
-    let db = s2
-        .iter()
-        .position(|&c| c == b'-' || c == b'\0')
-        .unwrap_or(s2.len());
-    let n = core::cmp::max(da, db);
-    let ea = core::cmp::min(n, s1.len());
-    let eb = core::cmp::min(n, s2.len());
-    s1[..ea].cmp(&s2[..eb])
+fn language_key(language: &[u8]) -> Option<u16> {
+    let mut key = 0;
+    let mut len = 0;
+
+    for &byte in language {
+        if byte == b'-' || byte == 0 {
+            break;
+        }
+        if len == 3 || !byte.is_ascii_lowercase() {
+            return None;
+        }
+        key = key * 27 + u16::from(byte - b'a' + 1);
+        len += 1;
+    }
+    match len {
+        2 => Some(key * 27),
+        3 => Some(key),
+        _ => None,
+    }
+}
+
+fn languages() -> &'static [(u16, Tag)] {
+    static TABLE: Once<Vec<(u16, Tag)>> = Once::new();
+
+    TABLE.get_or_init(|| {
+        let mut rows = Vec::with_capacity(tag_table::LANGUAGE_COUNT);
+        let mut data = tag_table::LANGUAGES;
+        let mut key = 0;
+
+        while !data.is_empty() {
+            key += read_delta(&mut data) as u16;
+            let (tag, rest) = data.split_first_chunk::<4>().unwrap();
+
+            rows.push((key, Tag::new(tag)));
+            data = rest;
+        }
+        rows
+    })
 }
 
 pub(super) fn subtag_matches(language: impl AsRef<[u8]>, subtag: impl AsRef<[u8]>) -> bool {
@@ -227,31 +250,20 @@ fn tags_from_language(language: &Language, tags: &mut ThreeTags) {
         }
     }
 
-    use tag_table::OPEN_TYPE_LANGUAGES as LANGUAGES;
+    if let Some(key) = language_key(sublang) {
+        let rows = languages();
+        let start = rows.partition_point(|&(k, _)| k < key);
 
-    if let Ok(mut idx) = LANGUAGES.binary_search_by(|v| lang_cmp(&v.language, sublang)) {
-        while idx != 0 && LANGUAGES[idx].language == LANGUAGES[idx - 1].language {
-            idx -= 1;
+        if rows.get(start).is_some_and(|&(k, _)| k == key) {
+            // The original HarfRust lookup never emits the final row.
+            for &(k, tag) in &rows[start..rows.len() - 1] {
+                if k != key || tag.is_null() || tags.is_full() {
+                    break;
+                }
+                tags.push(tag);
+            }
+            return;
         }
-
-        let len = core::cmp::min(tags.left(), LANGUAGES.len() - idx - 1);
-        for i in 0..len {
-            if LANGUAGES[idx + i].language != LANGUAGES[idx].language {
-                break;
-            }
-
-            if LANGUAGES[idx + i].tag.is_null() {
-                break;
-            }
-
-            if tags.is_full() {
-                break;
-            }
-
-            tags.push(LANGUAGES[idx + i].tag);
-        }
-
-        return;
     }
 
     if language.len() == 3 {
@@ -380,6 +392,43 @@ impl TagExt for Tag {
             b[2].to_ascii_uppercase(),
             b[3].to_ascii_uppercase(),
         ])
+    }
+}
+
+#[test]
+fn language_rows_match_harfbuzz() {
+    use crate::reference_tags::{tags_from_complex_language, OPEN_TYPE_LANGUAGES};
+
+    let rows = languages();
+
+    assert_eq!(rows.len(), OPEN_TYPE_LANGUAGES.len());
+    for (&(key, tag), original) in rows.iter().zip(OPEN_TYPE_LANGUAGES) {
+        assert_eq!(Some(key), language_key(&original.language));
+        assert_eq!(tag, original.tag);
+    }
+    for (start, original) in OPEN_TYPE_LANGUAGES.iter().enumerate() {
+        if start > 0 && original.language == OPEN_TYPE_LANGUAGES[start - 1].language {
+            continue;
+        }
+        let bytes = &original.language;
+        let len = bytes.iter().position(|&b| b == 0).unwrap();
+        let language = Language::new(&bytes[..len]).unwrap();
+        let mut expected = ThreeTags::new();
+        let mut actual = ThreeTags::new();
+
+        if !tags_from_complex_language(language.as_str(), &mut expected) {
+            for row in OPEN_TYPE_LANGUAGES[start..OPEN_TYPE_LANGUAGES.len() - 1]
+                .iter()
+                .take(3)
+            {
+                if row.language != original.language || row.tag.is_null() {
+                    break;
+                }
+                expected.push(row.tag);
+            }
+        }
+        tags_from_language(&language, &mut actual);
+        assert_eq!(actual, expected, "{language:?}");
     }
 }
 
