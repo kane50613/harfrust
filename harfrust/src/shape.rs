@@ -15,6 +15,10 @@ pub fn shape(
     if buffer.content_type == Some(ContentType::Glyphs) {
         return Err(ShapeError::AlreadyShaped);
     }
+    #[cfg(feature = "horizontal-only")]
+    if buffer.direction.is_unsupported() {
+        return Err(ShapeError::VerticalDirection);
+    }
     if let Some(plan) = options.plan {
         shape_with_font(plan, font, buffer, options.features, options.point_size)
     } else {

@@ -27,6 +27,8 @@ default = ["std", "aat", "arabic_fallback"]
 # `ankr`, and `trak`. Disabling it shapes such fonts by their OpenType tables, or the fallback
 # shaper, and removes that code from binaries. The legacy `kern` table stays.
 aat = []
+# Rejects vertical shaping and omits the vertical metric callbacks from horizontal runs.
+horizontal-only = []
 # Synthesizes OpenType GSUB lookups from Arabic presentation forms for legacy Arabic fonts that
 # lack GSUB tables. Disabling it removes the fallback synthesizer from binaries.
 arabic_fallback = []

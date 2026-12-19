@@ -86,6 +86,12 @@ def prune_test_options(options):
     return options
 
 
+def guard_direction(options, test):
+    if any(arg in ("--direction=ttb", "--direction=btt") for arg in options.split()):
+        return '#[cfg(not(feature = "horizontal-only"))]\n' + test
+    return test
+
+
 def convert_test_file(
     root_dir, hb_shape_exe, tests_name, file_name, idx, data, fonts, custom
 ):
@@ -178,6 +184,8 @@ def convert_test_file(
             f"}}\n"
             "\n"
         )
+
+    final_string = guard_direction(options_rs, final_string)
 
     if file_name == "macos.tests":
         final_string = '#[cfg(target_os = "macos")]\n' + final_string

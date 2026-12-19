@@ -52,7 +52,7 @@ impl ShapePlan {
     ///
     /// # Panics
     ///
-    /// Panics if `direction` is [`Direction::Invalid`].
+    /// Panics for an invalid direction or a vertical direction with `horizontal-only`.
     pub fn new(
         font: &Font,
         direction: Direction,
@@ -82,6 +82,8 @@ impl ShapePlan {
             Direction::Invalid,
             "Direction must not be Invalid"
         );
+        assert!(!direction.is_unsupported(), "vertical shaping is disabled");
+
         let mut planner = ShapePlanner::new(layout, direction, script, language);
         planner.collect_features(user_features);
         planner.compile(user_features)

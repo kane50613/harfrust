@@ -287,6 +287,9 @@ impl Deref for ShaperFont<'_, '_> {
 /// different behavior. Callbacks take `&self`; mutable state can be managed
 /// by the implementation.
 ///
+/// With `horizontal-only`, shaping never calls the vertical callbacks.
+/// Their default implementations panic if called directly.
+///
 /// # Metrics scaling
 ///
 /// All font metrics returned by these callbacks must be consistent with the
@@ -347,6 +350,9 @@ pub trait FontFuncs {
     /// See "Metrics scaling" in the [trait-level docs](FontFuncs) for details
     /// on what value this method should return.
     fn glyph_v_advance(&self, font: &ShaperFont, glyph: GlyphId) -> i32 {
+        if cfg!(feature = "horizontal-only") {
+            unreachable!("vertical callbacks are disabled");
+        }
         font.default_glyph_v_advance(glyph)
     }
 
@@ -357,6 +363,9 @@ pub trait FontFuncs {
     /// See "Metrics scaling" in the [trait-level docs](FontFuncs) for details
     /// on what values this method should return.
     fn glyph_v_origin(&self, font: &ShaperFont, glyph: GlyphId) -> (i32, i32) {
+        if cfg!(feature = "horizontal-only") {
+            unreachable!("vertical callbacks are disabled");
+        }
         font.default_glyph_v_origin(glyph)
     }
 

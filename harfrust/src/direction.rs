@@ -20,13 +20,12 @@ pub enum Direction {
 impl Direction {
     #[inline]
     pub(crate) fn is_horizontal(self) -> bool {
-        match self {
-            Direction::Invalid => false,
-            Direction::LeftToRight => true,
-            Direction::RightToLeft => true,
-            Direction::TopToBottom => false,
-            Direction::BottomToTop => false,
-        }
+        // Plans and buffers reject vertical input before shaping starts.
+        cfg!(feature = "horizontal-only") || matches!(self, Self::LeftToRight | Self::RightToLeft)
+    }
+
+    pub(crate) fn is_unsupported(self) -> bool {
+        cfg!(feature = "horizontal-only") && matches!(self, Self::TopToBottom | Self::BottomToTop)
     }
 
     #[inline]

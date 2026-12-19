@@ -24,6 +24,10 @@ pub enum ShapeError {
     /// [`set_direction`](crate::Buffer::set_direction).
     DirectionUnset,
 
+    /// The horizontal-only build cannot shape vertical text.
+    #[cfg(feature = "horizontal-only")]
+    VerticalDirection,
+
     /// The buffer's direction is not the one the supplied plan was built for.
     DirectionMismatch {
         /// The direction the plan was built for.
@@ -46,6 +50,8 @@ impl core::fmt::Display for ShapeError {
         match self {
             Self::AlreadyShaped => fmt.write_str("buffer already holds shaped glyphs"),
             Self::DirectionUnset => fmt.write_str("buffer has no direction set"),
+            #[cfg(feature = "horizontal-only")]
+            Self::VerticalDirection => fmt.write_str("vertical shaping is disabled"),
             Self::DirectionMismatch { plan, buffer } => write!(
                 fmt,
                 "buffer direction does not match plan direction: {buffer:?} != {plan:?}"

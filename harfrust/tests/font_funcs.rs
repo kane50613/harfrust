@@ -375,6 +375,7 @@ fn font_funcs_batch_hb_raw_view_is_available() {
     assert!(funcs.batch_calls.get() > 0);
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn font_funcs_vertical_origin_override_is_used() {
     struct VOriginFuncs {
@@ -504,6 +505,7 @@ fn font_funcs_advance_width_override_is_used() {
         .any(|pos| pos.x_advance != 0));
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn font_funcs_advance_height_override_is_used() {
     struct AdvanceHeightFuncs {
@@ -617,4 +619,37 @@ fn glyph_extents_start_at_the_side_bearing() {
         assert_eq!(extents.width, 752);
         assert_eq!(extents.height, -264);
     });
+}
+
+#[cfg(feature = "horizontal-only")]
+#[test]
+fn horizontal_shaping_rejects_vertical_buffers() {
+    use harfrust::{shape, ShapeError, ShapeOptions, ShapePlan};
+
+    with_test_shaper(|font| {
+        let plan = ShapePlan::new(font, Direction::LeftToRight, None, None, &[]);
+
+        for direction in [Direction::TopToBottom, Direction::BottomToTop] {
+            let mut buffer = Buffer::new();
+
+            buffer.push_str("abc");
+            buffer.set_direction(direction);
+            for supplied in [None, Some(&plan)] {
+                assert_eq!(
+                    shape(font, &mut buffer, ShapeOptions::new().plan(supplied)),
+                    Err(ShapeError::VerticalDirection)
+                );
+                assert_eq!(buffer.direction(), direction);
+            }
+        }
+    });
+}
+
+#[cfg(feature = "horizontal-only")]
+#[test]
+#[should_panic(expected = "vertical shaping is disabled")]
+fn horizontal_plans_reject_vertical_directions() {
+    use harfrust::ShapePlan;
+
+    with_test_shaper(|font| ShapePlan::new(font, Direction::TopToBottom, None, None, &[]));
 }

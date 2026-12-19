@@ -63,18 +63,22 @@ impl Apply for CursivePosFormat1<'_> {
                 pos[i].x_offset = pos[i].x_offset.saturating_sub(d);
                 pos[j].x_advance = entry_x.saturating_add(pos[j].x_offset);
             }
+            #[cfg(not(feature = "horizontal-only"))]
             Direction::TopToBottom => {
                 pos[i].y_advance = exit_y.saturating_add(pos[i].y_offset);
                 let d = entry_y.saturating_add(pos[j].y_offset);
                 pos[j].y_advance = pos[j].y_advance.saturating_sub(d);
                 pos[j].y_offset = pos[j].y_offset.saturating_sub(d);
             }
+            #[cfg(not(feature = "horizontal-only"))]
             Direction::BottomToTop => {
                 let d = exit_y.saturating_add(pos[i].y_offset);
                 pos[i].y_advance = pos[i].y_advance.saturating_sub(d);
                 pos[i].y_offset = pos[i].y_offset.saturating_sub(d);
                 pos[j].y_advance = entry_y;
             }
+            #[cfg(feature = "horizontal-only")]
+            Direction::TopToBottom | Direction::BottomToTop => unreachable!(),
             Direction::Invalid => {}
         }
 

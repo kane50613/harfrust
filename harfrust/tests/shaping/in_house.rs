@@ -54167,6 +54167,7 @@ fn spaces_017() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_018() {
     assert_eq!(
@@ -54179,6 +54180,7 @@ fn spaces_018() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_019() {
     assert_eq!(
@@ -54191,6 +54193,7 @@ fn spaces_019() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_020() {
     assert_eq!(
@@ -54203,6 +54206,7 @@ fn spaces_020() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_021() {
     assert_eq!(
@@ -54215,6 +54219,7 @@ fn spaces_021() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_022() {
     assert_eq!(
@@ -54227,6 +54232,7 @@ fn spaces_022() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_023() {
     assert_eq!(
@@ -54239,6 +54245,7 @@ fn spaces_023() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_024() {
     assert_eq!(
@@ -54251,6 +54258,7 @@ fn spaces_024() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_025() {
     assert_eq!(
@@ -54263,6 +54271,7 @@ fn spaces_025() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_026() {
     assert_eq!(
@@ -54275,6 +54284,7 @@ fn spaces_026() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_027() {
     assert_eq!(
@@ -54287,6 +54297,7 @@ fn spaces_027() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_028() {
     assert_eq!(
@@ -54299,6 +54310,7 @@ fn spaces_028() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_029() {
     assert_eq!(
@@ -54311,6 +54323,7 @@ fn spaces_029() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_030() {
     assert_eq!(
@@ -54323,6 +54336,7 @@ fn spaces_030() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_031() {
     assert_eq!(
@@ -54335,6 +54349,7 @@ fn spaces_031() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_032() {
     assert_eq!(
@@ -54347,6 +54362,7 @@ fn spaces_032() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_033() {
     assert_eq!(
@@ -54359,6 +54375,7 @@ fn spaces_033() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn spaces_034() {
     assert_eq!(
