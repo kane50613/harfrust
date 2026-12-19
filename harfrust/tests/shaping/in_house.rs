@@ -53291,6 +53291,7 @@ fn rotation_002() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn rotation_003() {
     assert_eq!(
@@ -53303,6 +53304,7 @@ fn rotation_003() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn rotation_004() {
     assert_eq!(
@@ -60121,6 +60123,7 @@ fn variations_006() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_002() {
     assert_eq!(
@@ -60133,6 +60136,7 @@ fn vertical_002() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_004() {
     assert_eq!(
@@ -60145,6 +60149,7 @@ fn vertical_004() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_006() {
     assert_eq!(
@@ -60157,6 +60162,7 @@ fn vertical_006() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_007() {
     assert_eq!(
@@ -60169,6 +60175,7 @@ fn vertical_007() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_009() {
     assert_eq!(
@@ -60181,6 +60188,7 @@ fn vertical_009() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_010() {
     assert_eq!(
@@ -60193,6 +60201,7 @@ fn vertical_010() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_012() {
     assert_eq!(
@@ -60205,6 +60214,7 @@ fn vertical_012() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_013() {
     assert_eq!(
@@ -60217,6 +60227,7 @@ fn vertical_013() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_014() {
     assert_eq!(
@@ -60229,6 +60240,7 @@ fn vertical_014() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_015() {
     assert_eq!(
@@ -60241,6 +60253,7 @@ fn vertical_015() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_016() {
     assert_eq!(
@@ -60253,6 +60266,7 @@ fn vertical_016() {
     );
 }
 
+#[cfg(not(feature = "horizontal-only"))]
 #[test]
 fn vertical_017() {
     assert_eq!(

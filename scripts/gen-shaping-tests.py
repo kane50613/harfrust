@@ -2,6 +2,7 @@
 import hashlib
 import os
 import pathlib
+import re
 import shutil
 import sys
 import subprocess
@@ -87,7 +88,7 @@ def prune_test_options(options):
 
 
 def guard_direction(options, test):
-    if any(arg in ("--direction=ttb", "--direction=btt") for arg in options.split()):
+    if re.search(r"(?:^|\s)--direction(?:=|\s+)[tTbB]", options):
         return '#[cfg(not(feature = "horizontal-only"))]\n' + test
     return test
 
