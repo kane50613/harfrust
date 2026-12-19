@@ -2,6 +2,7 @@
 mod ucd_table;
 
 use crate::algs::*;
+pub(crate) use ucd_table::ucd::ucd_gc;
 use ucd_table::ucd::*;
 
 pub(crate) fn compose_impl(a: u32, b: u32) -> Option<u32> {

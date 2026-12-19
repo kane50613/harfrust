@@ -797,7 +797,34 @@ mod builtin {
     }
 
     pub(crate) fn general_category_for(c: u32) -> GeneralCategory {
-        GeneralCategory(ucd_gc(c as usize))
+        static ENDS: Once<Vec<u32>> = Once::new();
+
+        let ends = ENDS.get_or_init(|| {
+            let mut data = CATEGORY_LENGTHS;
+            let mut end = 0;
+            let mut ends = Vec::with_capacity(CATEGORIES.len());
+
+            while !data.is_empty() {
+                end += read_delta(&mut data);
+                ends.push(end);
+            }
+            ends
+        });
+        let i = ends.partition_point(|&end| end <= c);
+
+        CATEGORIES
+            .get(i)
+            .copied()
+            .map_or(GeneralCategory::UNASSIGNED, GeneralCategory)
+    }
+
+    #[test]
+    fn categories_match_harfbuzz() {
+        use super::reference::ucd_gc;
+
+        for c in (0..=0x11_0000).chain([u32::MAX]) {
+            assert_eq!(general_category_for(c).0, ucd_gc(c as usize), "U+{c:04X}");
+        }
     }
 
     #[cfg(not(feature = "icu_properties"))]

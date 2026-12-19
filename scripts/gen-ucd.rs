@@ -5,7 +5,7 @@ mod algs;
 #[path = "../harfrust/tests/reference/ucd.rs"]
 mod reference;
 
-use reference::{compose_impl, decompose_impl};
+use reference::{compose_impl, decompose_impl, ucd_gc};
 
 fn write_delta(bytes: &mut Vec<u8>, mut value: u32) {
     while value >= 128 {
@@ -53,25 +53,17 @@ fn main() {
 }
 
 fn emit_gc() {
-    let table = include_str!("../harfrust/tests/reference/ucd_table.rs");
-    let (_, arrays) = table.split_once("static ucd_u8:").unwrap();
-    let (arrays, _) = arrays.split_once("pub(crate) fn ucd_dm").unwrap();
-    let (arrays, gc) = arrays.split_once("pub(crate) fn ucd_gc").unwrap();
+    let mut lengths = Vec::new();
+    let mut categories = Vec::new();
+    let mut start = 0;
 
-    for (kind, len) in [("u8", 8332), ("u16", 3392)] {
-        let data = arrays
-            .split("=\n[")
-            .nth(if kind == "u8" { 1 } else { 2 })
-            .unwrap();
-        let values = data.split(',').take(len).map(str::trim).collect::<Vec<_>>();
-
-        println!("static ucd_{kind}: [{kind}; {len}] = [");
-        for row in values.chunks(16) {
-            println!("    {},", row.join(", "));
+    for end in 1..=0x110000 {
+        if end == 0x110000 || ucd_gc(end) != ucd_gc(start) {
+            write_delta(&mut lengths, (end - start) as u32);
+            categories.push(ucd_gc(start));
+            start = end;
         }
-        println!("];");
     }
-    println!("#[allow(unused_parens, clippy::unnecessary_cast, clippy::double_parens, clippy::unreadable_literal)]");
-    println!("pub(crate) fn ucd_gc{}", gc.split_once("\n}").unwrap().0);
-    println!("}}");
+    emit("CATEGORY_LENGTHS", &lengths);
+    emit("CATEGORIES", &categories);
 }

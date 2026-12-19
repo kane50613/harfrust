@@ -31,3 +31,16 @@ make -f update-unicode-tables.mk hb-refresh
 
 make -f update-unicode-tables.mk HARFBUZZ_DIR=/path/to/harfbuzz
 ```
+
+### Repack the built-in Unicode data
+
+The Makefile saves HarfBuzz's Rust output in `harfrust/tests/reference`.
+The generator and the exhaustive lookup tests read the same reference data.
+After updating Unicode, commit both the reference and the packed table.
+
+To repack the checked-in reference without a HarfBuzz checkout, run this
+command from `scripts`:
+
+```sh
+make -B -f update-unicode-tables.mk -o ../harfrust/tests/reference/ucd_table.rs ../harfrust/src/unicode/ucd_table.rs
+```
