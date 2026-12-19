@@ -38,7 +38,14 @@ hb-refresh:
 UCD_TABLE_GEN := PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PACKTAB_PYTHONPATH) $(PYTHON) - --rust
 UCD_TABLE_RUST := sed -e 's/crate::hb::algs/crate::algs/g' -e 's/_hb_ucd_/ucd_/g' -e 's/hb_script_t/Script/g'
 
-$(HARFRUST_UNICODE_DIR)/ucd_table.rs: $(HB_SRC)/gen-ucd-table.py $(HB_SRC)/ucd.nounihan.grouped.zip $(HB_SRC)/hb-script-list.h
+UCD_REFERENCE := ../harfrust/tests/reference/ucd_table.rs
+
+$(HARFRUST_UNICODE_DIR)/ucd_table.rs: gen-ucd.rs ../harfrust/tests/reference/ucd.rs $(UCD_REFERENCE) $(HARFRUST_SRC_DIR)/algs.rs
+	rustc --edition=2021 $< -o $@.gen
+	./$@.gen > $@.tmp && mv $@.tmp $@
+	$(RM) $@.gen
+
+$(UCD_REFERENCE): $(HB_SRC)/gen-ucd-table.py $(HB_SRC)/ucd.nounihan.grouped.zip $(HB_SRC)/hb-script-list.h
 	sed -e '/"sc_map"/d' -e '/("ccc", ccc,/d' -e '/("bmg", bmg,/d' -e '/("sc", sc,/d' $(word 1,$^) | \
 		$(UCD_TABLE_GEN) $(word 2,$^) $(word 3,$^) > $@.tmp || ($(RM) $@.tmp; false)
 	$(UCD_TABLE_RUST) -e '/^use crate::Script;/d' $@.tmp > $@

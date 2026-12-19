@@ -781,9 +781,15 @@ mod icu {
 #[cfg(not(feature = "icu"))]
 #[expect(clippy::manual_range_contains)]
 mod builtin {
-    use super::{super::algs::*, ucd_table::ucd::*, Codepoint, GeneralCategory};
     #[cfg(not(feature = "icu_properties"))]
     use super::{ucd_sc_ccc_bmg_table::ucd::*, Script};
+    use super::{ucd_table::*, Codepoint, GeneralCategory};
+    use crate::algs::{
+        read_delta, HB_CODEPOINT_DECODE3_1, HB_CODEPOINT_DECODE3_2, HB_CODEPOINT_DECODE3_3,
+        HB_CODEPOINT_ENCODE3,
+    };
+    use crate::once::Once;
+    use alloc::vec::Vec;
 
     #[cfg(not(feature = "icu_properties"))]
     pub(crate) fn script_for(c: u32) -> Script {
@@ -809,96 +815,94 @@ mod builtin {
         }
     }
 
+    struct Mappings {
+        decompositions: Vec<u64>,
+        compositions: Vec<u64>,
+    }
+
+    impl Mappings {
+        fn get() -> &'static Self {
+            static TABLE: Once<Mappings> = Once::new();
+
+            TABLE.get_or_init(|| {
+                let mut decompositions = Vec::with_capacity(DECOMPOSITION_COUNT);
+                let mut compositions = Vec::with_capacity(COMPOSITION_COUNT);
+                let mut data = DECOMPOSITIONS;
+                let mut c = 0;
+
+                while !data.is_empty() {
+                    c += read_delta(&mut data);
+                    let delta = read_delta(&mut data);
+                    let a = c.wrapping_add((delta >> 1) ^ (0u32.wrapping_sub(delta & 1)));
+                    let second = read_delta(&mut data);
+                    let b = second >> 1;
+
+                    decompositions.push(HB_CODEPOINT_ENCODE3(c, a, b));
+                    if second & 1 != 0 {
+                        let pair = HB_CODEPOINT_ENCODE3(a, b, c);
+                        let index = compositions.partition_point(|&entry| entry < pair);
+
+                        compositions.insert(index, pair);
+                    }
+                }
+
+                Self {
+                    decompositions,
+                    compositions,
+                }
+            })
+        }
+    }
+
     pub(crate) fn compose_impl(a: Codepoint, b: Codepoint) -> Option<Codepoint> {
-        // Hangul is handled algorithmically.
         if let Some(ab) = compose_hangul(a, b) {
             return Some(ab);
         }
 
-        let u: u32;
+        let pairs = &Mappings::get().compositions;
+        let key = HB_CODEPOINT_ENCODE3(a, b, 0) >> 21;
+        let i = pairs.binary_search_by_key(&key, |pair| pair >> 21).ok()?;
 
-        if (a & 0xFFFF_F800) == 0x0000 && (b & 0xFFFF_FF80) == 0x0300 {
-            /* If "a" is small enough and "b" is in the U+0300 range,
-             * the composition data is encoded in a 32bit array sorted
-             * by "a,b" pair. */
-            let k = HB_CODEPOINT_ENCODE3_11_7_14(a, b, 0);
-            let v = ucd_dm2_u32_map
-                .binary_search_by(|probe| {
-                    let key = probe & HB_CODEPOINT_ENCODE3_11_7_14(0x001F_FFFF, 0x001F_FFFF, 0);
-                    key.cmp(&k)
-                })
-                .ok()
-                .map(|index| ucd_dm2_u32_map[index]);
-
-            if let Some(value) = v {
-                u = HB_CODEPOINT_DECODE3_11_7_14_3(value);
-            } else {
-                return None;
-            }
-        } else {
-            /* Otherwise it is stored in a 64bit array sorted by
-             * "a,b" pair. */
-            let k = HB_CODEPOINT_ENCODE3(a, b, 0);
-            let v = ucd_dm2_u64_map
-                .binary_search_by(|probe| {
-                    let key = probe & HB_CODEPOINT_ENCODE3(0x001F_FFFF, 0x001F_FFFF, 0);
-                    key.cmp(&k)
-                })
-                .ok()
-                .map(|index| ucd_dm2_u64_map[index]);
-
-            if let Some(value) = v {
-                u = HB_CODEPOINT_DECODE3_3(value);
-            } else {
-                return None;
-            }
-        }
-
-        if u == 0 {
-            None
-        } else {
-            Some(u)
-        }
+        Some(HB_CODEPOINT_DECODE3_3(pairs[i]))
     }
 
     pub(crate) fn decompose_impl(ab: Codepoint) -> Option<(Codepoint, Codepoint)> {
-        if let Some((a, b)) = decompose_hangul(ab) {
-            return Some((a, b));
+        if let Some(pair) = decompose_hangul(ab) {
+            return Some(pair);
         }
 
-        let mut i = ucd_dm(ab as usize) as usize;
+        let records = &Mappings::get().decompositions;
+        let i = records
+            .binary_search_by_key(&ab, |&record| HB_CODEPOINT_DECODE3_1(record))
+            .ok()?;
+        let record = records[i];
 
-        // If no data, there's no decomposition.
-        if i == 0 {
-            return None;
+        Some((
+            HB_CODEPOINT_DECODE3_2(record),
+            HB_CODEPOINT_DECODE3_3(record),
+        ))
+    }
+
+    #[test]
+    fn canonical_mappings_match_harfbuzz() {
+        use super::reference;
+
+        let mut pairs = 0;
+        for c in 0..=0x10_ffff {
+            let expected = decompose_hangul(c).or_else(|| reference::decompose_impl(c));
+
+            assert_eq!(decompose_impl(c), expected, "U+{c:04X}");
+            if let Some((a, b)) = expected {
+                let composed = reference::compose_impl(a, b);
+                pairs += usize::from(composed.is_some());
+                assert_eq!(
+                    compose_impl(a, b),
+                    compose_hangul(a, b).or(composed),
+                    "U+{c:04X}"
+                );
+            }
         }
-        i -= 1;
-
-        if i < ucd_dm1_p0_map.len() + ucd_dm1_p2_map.len() {
-            let a = if i < ucd_dm1_p0_map.len() {
-                ucd_dm1_p0_map[i] as u32
-            } else {
-                let j = i - ucd_dm1_p0_map.len();
-                0x20000 | ucd_dm1_p2_map[j] as u32
-            };
-            return Some((a, 0));
-        }
-
-        i -= ucd_dm1_p0_map.len() + ucd_dm1_p2_map.len();
-
-        if i < ucd_dm2_u32_map.len() {
-            let v = ucd_dm2_u32_map[i];
-            let a = HB_CODEPOINT_DECODE3_11_7_14_1(v);
-            let b = HB_CODEPOINT_DECODE3_11_7_14_2(v);
-            return Some((a, b));
-        }
-
-        i -= ucd_dm2_u32_map.len();
-
-        let v = ucd_dm2_u64_map[i];
-        let a = HB_CODEPOINT_DECODE3_1(v);
-        let b = HB_CODEPOINT_DECODE3_2(v);
-        Some((a, b))
+        assert_eq!(Mappings::get().compositions.len(), pairs);
     }
 
     const S_BASE: u32 = 0xAC00;
@@ -945,6 +949,10 @@ mod builtin {
         Some((a, b))
     }
 }
+
+#[cfg(all(test, not(feature = "icu")))]
+#[path = "../../tests/reference/ucd.rs"]
+mod reference;
 
 #[cfg(test)]
 mod tests {
