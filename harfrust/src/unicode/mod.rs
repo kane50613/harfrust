@@ -17,6 +17,10 @@ mod emoji_table;
 mod ucd_sc_ccc_bmg_table;
 #[cfg(not(feature = "icu"))]
 #[rustfmt::skip]
+#[cfg_attr(
+    all(target_arch = "wasm32", feature = "host-normalizer"),
+    allow(dead_code)
+)]
 mod ucd_table;
 
 use crate::Script;
@@ -789,6 +793,8 @@ mod builtin {
         HB_CODEPOINT_ENCODE3,
     };
     use crate::once::Once;
+    #[cfg(any(test, all(target_arch = "wasm32", feature = "host-normalizer")))]
+    use alloc::string::String;
     use alloc::vec::Vec;
 
     #[cfg(not(feature = "icu_properties"))]
@@ -851,34 +857,145 @@ mod builtin {
         fn get() -> &'static Self {
             static TABLE: Once<Mappings> = Once::new();
 
-            TABLE.get_or_init(|| {
-                let mut decompositions = Vec::with_capacity(DECOMPOSITION_COUNT);
-                let mut compositions = Vec::with_capacity(COMPOSITION_COUNT);
-                let mut data = DECOMPOSITIONS;
-                let mut c = 0;
-
-                while !data.is_empty() {
-                    c += read_delta(&mut data);
-                    let delta = read_delta(&mut data);
-                    let a = c.wrapping_add((delta >> 1) ^ (0u32.wrapping_sub(delta & 1)));
-                    let second = read_delta(&mut data);
-                    let b = second >> 1;
-
-                    decompositions.push(HB_CODEPOINT_ENCODE3(c, a, b));
-                    if second & 1 != 0 {
-                        let pair = HB_CODEPOINT_ENCODE3(a, b, c);
-                        let index = compositions.partition_point(|&entry| entry < pair);
-
-                        compositions.insert(index, pair);
-                    }
-                }
-
-                Self {
-                    decompositions,
-                    compositions,
-                }
-            })
+            TABLE.get_or_init(Self::new)
         }
+
+        #[cfg(not(all(target_arch = "wasm32", feature = "host-normalizer")))]
+        fn new() -> Self {
+            let mut decompositions = Vec::with_capacity(DECOMPOSITION_COUNT);
+            let mut compositions = Vec::with_capacity(COMPOSITION_COUNT);
+            let mut data = DECOMPOSITIONS;
+            let mut c = 0;
+
+            while !data.is_empty() {
+                c += read_delta(&mut data);
+                let delta = read_delta(&mut data);
+                let a = c.wrapping_add((delta >> 1) ^ (0u32.wrapping_sub(delta & 1)));
+                let second = read_delta(&mut data);
+                let b = second >> 1;
+
+                decompositions.push(HB_CODEPOINT_ENCODE3(c, a, b));
+                if second & 1 != 0 {
+                    let pair = HB_CODEPOINT_ENCODE3(a, b, c);
+                    let index = compositions.partition_point(|&entry| entry < pair);
+
+                    compositions.insert(index, pair);
+                }
+            }
+
+            Self {
+                decompositions,
+                compositions,
+            }
+        }
+
+        #[cfg(all(target_arch = "wasm32", feature = "host-normalizer"))]
+        fn new() -> Self {
+            use js_sys::JsString;
+
+            Self::from_normalizer(|text, form| JsString::from(text).normalize(form).into())
+        }
+
+        /// Reads the mappings from `normalize`, which takes a text and a normalization form.
+        #[cfg(any(test, all(target_arch = "wasm32", feature = "host-normalizer")))]
+        fn from_normalizer(normalize: impl Fn(&str, &str) -> String) -> Self {
+            // Normalization never reorders or composes across a NUL.
+            let mut text = String::new();
+            for c in CANDIDATES.into_iter().flatten().filter_map(char::from_u32) {
+                text.push(c);
+                text.push('\0');
+            }
+
+            let composed = normalize(&text, "NFC");
+            let decomposed = normalize(&text, "NFD");
+            let mut decompositions = Vec::new();
+            let mut compositions = Vec::new();
+            let mut pairs = Vec::new();
+
+            for ((source, composed), decomposed) in text
+                .split_terminator('\0')
+                .zip(composed.split('\0'))
+                .zip(decomposed.split('\0'))
+            {
+                if source == decomposed {
+                    continue;
+                }
+                let Some(c) = only_char(source) else {
+                    continue;
+                };
+
+                match only_char(composed) {
+                    Some(a) if a != c => {
+                        decompositions.push(HB_CODEPOINT_ENCODE3(c, a, 0));
+                    }
+                    primary => pairs.push((decomposed, c, primary.is_some())),
+                }
+            }
+            pairs.sort_unstable();
+
+            for &(decomposed, c, primary) in &pairs {
+                let mut chars = decomposed.chars();
+                let Some(b) = chars.next_back().map(u32::from) else {
+                    continue;
+                };
+                let first = chars.as_str();
+                let Some(a) = only_char(first).or_else(|| {
+                    let i = pairs.binary_search_by_key(&first, |pair| pair.0).ok()?;
+
+                    Some(pairs[i].1)
+                }) else {
+                    continue;
+                };
+
+                decompositions.push(HB_CODEPOINT_ENCODE3(c, a, b));
+                if primary {
+                    compositions.push(HB_CODEPOINT_ENCODE3(a, b, c));
+                }
+            }
+            decompositions.sort_unstable();
+            compositions.sort_unstable();
+
+            Self {
+                decompositions,
+                compositions,
+            }
+        }
+    }
+
+    /// The blocks holding every character but Hangul syllables that decomposes canonically.
+    #[cfg(any(test, all(target_arch = "wasm32", feature = "host-normalizer")))]
+    const CANDIDATES: [core::ops::Range<u32>; 6] = [
+        0xC0..0x3100,
+        0xF900..0xFB50,
+        0x1_0500..0x1_1A00,
+        0x1_6100..0x1_6E00,
+        0x1_D100..0x1_D200,
+        0x2_F800..0x2_FA20,
+    ];
+
+    #[cfg(any(test, all(target_arch = "wasm32", feature = "host-normalizer")))]
+    fn only_char(text: &str) -> Option<Codepoint> {
+        let mut chars = text.chars();
+        let c = chars.next()?;
+
+        chars.as_str().is_empty().then_some(u32::from(c))
+    }
+
+    #[test]
+    fn normalizer_yields_the_built_in_mappings() {
+        use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
+
+        let mappings = Mappings::from_normalizer(|text, form| match form {
+            "NFC" => ComposingNormalizerBorrowed::new_nfc()
+                .normalize(text)
+                .into(),
+            _ => DecomposingNormalizerBorrowed::new_nfd()
+                .normalize(text)
+                .into(),
+        });
+
+        assert_eq!(mappings.decompositions, Mappings::get().decompositions);
+        assert_eq!(mappings.compositions, Mappings::get().compositions);
     }
 
     pub(crate) fn compose_impl(a: Codepoint, b: Codepoint) -> Option<Codepoint> {
