@@ -260,7 +260,13 @@ impl<'a, 'f> ShaperFont<'a, 'f> {
     }
 
     /// Returns the scaled glyph extents from the font's own tables.
+    ///
+    /// With `caller-extents`, this finds none.
     pub fn default_glyph_extents(&self, glyph: GlyphId) -> Option<GlyphExtents> {
+        if cfg!(feature = "caller-extents") {
+            return None;
+        }
+
         self.glyph_metrics()
             .extents(glyph)
             .map(|extents| GlyphExtents {

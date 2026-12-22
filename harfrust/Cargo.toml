@@ -29,6 +29,9 @@ default = ["std", "aat", "arabic_fallback"]
 aat = []
 # Rejects vertical shaping and omits the vertical metric callbacks from horizontal runs.
 horizontal-only = []
+# Leaves glyph extents to `FontFuncs::glyph_extents`, and omits the code that reads them from the
+# font's own tables. Fallback mark positioning needs them.
+caller-extents = []
 # Synthesizes OpenType GSUB lookups from Arabic presentation forms for legacy Arabic fonts that
 # lack GSUB tables. Disabling it removes the fallback synthesizer from binaries.
 arabic_fallback = []
