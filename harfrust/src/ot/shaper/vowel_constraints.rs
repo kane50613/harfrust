@@ -110,7 +110,7 @@ fn output_dotted_circle(buffer: &mut Buffer) {
 
 pub fn preprocess_text_vowel_constraints(buffer: &mut Buffer) {
     if buffer
-        .flags
+        .flags()
         .contains(BufferFlags::DO_NOT_INSERT_DOTTED_CIRCLE)
     {
         return;

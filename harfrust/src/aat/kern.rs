@@ -105,20 +105,10 @@ pub fn apply(
             c.reverse_buffer();
         }
 
-        match kind {
-            SubtableKind::Format0(format0) if plan.requested_kerning => {
-                apply_simple_kerning(&mut c, &format0, is_cross_stream);
-            }
-            SubtableKind::Format1(format1) => {
-                apply_state_machine_kerning(&mut c, &format1, is_cross_stream);
-            }
-            SubtableKind::Format2(format2) if plan.requested_kerning => {
-                apply_simple_kerning(&mut c, &format2, is_cross_stream);
-            }
-            SubtableKind::Format3(format3) if plan.requested_kerning => {
-                apply_simple_kerning(&mut c, &format3, is_cross_stream);
-            }
-            _ => {}
+        if let SubtableKind::Format1(format1) = &kind {
+            apply_state_machine_kerning(&mut c, format1, is_cross_stream);
+        } else if let Some(simple) = simple_kerning(&kind).filter(|_| plan.requested_kerning) {
+            apply_simple_kerning(&mut c, simple, is_cross_stream);
         }
     }
     if c.buffer_is_reversed {
@@ -203,9 +193,19 @@ fn machine_kern<F>(
     }
 }
 
-fn apply_simple_kerning<T: SimpleKerning>(
+/// The pairs of a subtable, none for a state machine.
+fn simple_kerning<'a>(kind: &'a SubtableKind<'_>) -> Option<&'a dyn SimpleKerning> {
+    match kind {
+        SubtableKind::Format0(format0) => Some(format0),
+        SubtableKind::Format1(_) => None,
+        SubtableKind::Format2(format2) => Some(format2),
+        SubtableKind::Format3(format3) => Some(format3),
+    }
+}
+
+fn apply_simple_kerning(
     c: &mut AatApplyContext,
-    subtable: &T,
+    subtable: &dyn SimpleKerning,
     is_cross_stream: bool,
 ) {
     let first_set = c.first_set.as_ref().unwrap();
@@ -643,25 +643,16 @@ impl KernSubtableCache {
         let mut first_set = U32Set::default();
         let mut second_set = U32Set::default();
         if let Ok(kind) = subtable.kind() {
-            match &kind {
-                SubtableKind::Format0(format0) => {
-                    format0.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
-                }
-                SubtableKind::Format1(format1) => {
-                    start_end_safe_to_break = collect_start_end_safe_to_break(format1);
-                    safe_to_break_subtable = safe_to_break.build_legacy(
-                        format1,
-                        &KernStateEntryExt::is_actionable,
-                        &KernStateEntryExt::has_advance,
-                    );
-                    collect_initial_glyphs(format1, &mut first_set, num_glyphs);
-                }
-                SubtableKind::Format2(format2) => {
-                    format2.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
-                }
-                SubtableKind::Format3(format3) => {
-                    format3.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
-                }
+            if let SubtableKind::Format1(format1) = &kind {
+                start_end_safe_to_break = collect_start_end_safe_to_break(format1);
+                safe_to_break_subtable = safe_to_break.build_legacy(
+                    format1,
+                    &KernStateEntryExt::is_actionable,
+                    &KernStateEntryExt::has_advance,
+                );
+                collect_initial_glyphs(format1, &mut first_set, num_glyphs);
+            } else if let Some(simple) = simple_kerning(&kind) {
+                simple.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
             }
         }
         KernSubtableCache {

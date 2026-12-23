@@ -24,6 +24,7 @@ pub const KHMER_SHAPER: OtShaper = OtShaper {
     fallback_position: false,
 };
 
+#[allow(dead_code)]
 impl GlyphInfo {
     declare_buffer_var_alias!(
         OT_SHAPER_VAR_U8_CATEGORY_VAR,
@@ -63,7 +64,7 @@ mod khmer_feature {
 impl GlyphInfo {
     fn set_khmer_properties(&mut self) {
         let u = self.glyph_id;
-        let (cat, _) = indic_table::get_categories(u);
+        let (cat, _) = shaper_tables::indic_categories(u);
 
         self.set_khmer_category(cat);
     }
@@ -122,17 +123,7 @@ fn collect_features(planner: &mut ShapePlanner) {
 }
 
 fn setup_syllables(_: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) -> bool {
-    buffer.allocate_var(GlyphInfo::SYLLABLE_VAR);
-
-    khmer_machine::find_syllables_khmer(buffer);
-
-    let mut start = 0;
-    let mut end = buffer.next_syllable(0);
-    while start < buffer.len {
-        buffer.unsafe_to_break(Some(start), Some(end));
-        start = end;
-        end = buffer.next_syllable(start);
-    }
+    find_syllables(buffer, &khmer_machine::MACHINE, |_, _| true);
 
     false
 }

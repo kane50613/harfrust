@@ -502,9 +502,9 @@ impl OtShapeContext<'_, '_, '_> {
         let should_insert = {
             let buffer = &*self.buffer;
             !buffer
-                .flags
+                .flags()
                 .contains(BufferFlags::DO_NOT_INSERT_DOTTED_CIRCLE)
-                && buffer.flags.contains(BufferFlags::BEGINNING_OF_TEXT)
+                && buffer.flags().contains(BufferFlags::BEGINNING_OF_TEXT)
                 && buffer.context_len[0] == 0
                 && buffer.info[0].is_unicode_mark()
         };
@@ -659,10 +659,10 @@ fn synthesize_glyph_classes(buffer: &mut Buffer) {
 fn zero_width_default_ignorables(buffer: &mut Buffer) {
     if buffer.scratch_flags & HB_BUFFER_SCRATCH_FLAG_HAS_DEFAULT_IGNORABLES != 0
         && !buffer
-            .flags
+            .flags()
             .contains(BufferFlags::PRESERVE_DEFAULT_IGNORABLES)
         && !buffer
-            .flags
+            .flags()
             .contains(BufferFlags::REMOVE_DEFAULT_IGNORABLES)
     {
         let len = buffer.len;
@@ -687,7 +687,7 @@ fn deal_with_variation_selectors(buffer: &mut Buffer) {
 
     // Note: In harfbuzz, this is part of the condition above (with OR), so it needs to stay
     // in sync.
-    let Some(nf) = buffer.not_found_variation_selector else {
+    let Some(nf) = buffer.not_found_variation_selector_glyph() else {
         return;
     };
 
@@ -725,15 +725,15 @@ fn zero_mark_widths_by_gdef(buffer: &mut Buffer, adjust_offsets: bool) {
 fn hide_default_ignorables(buffer: &mut Buffer, font: &ShaperFont) {
     if buffer.scratch_flags & HB_BUFFER_SCRATCH_FLAG_HAS_DEFAULT_IGNORABLES != 0
         && !buffer
-            .flags
+            .flags()
             .contains(BufferFlags::PRESERVE_DEFAULT_IGNORABLES)
     {
         if !buffer
-            .flags
+            .flags()
             .contains(BufferFlags::REMOVE_DEFAULT_IGNORABLES)
         {
             if let Some(invisible) = buffer
-                .invisible
+                .invisible_glyph()
                 .or_else(|| font.nominal_glyph(u32::from(' ')))
             {
                 let len = buffer.len;
@@ -755,12 +755,15 @@ fn propagate_flags(buffer: &mut Buffer) {
     // Simplifies using them.
 
     let mut and_mask = GlyphFlags::DEFINED_BITS;
-    if !buffer.flags.contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT) {
+    if !buffer
+        .flags()
+        .contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT)
+    {
         and_mask &= !GlyphFlags::UNSAFE_TO_CONCAT.0;
     }
 
     if !buffer
-        .flags
+        .flags()
         .contains(BufferFlags::PRODUCE_SAFE_TO_INSERT_TATWEEL)
     {
         foreach_cluster!(buffer, start, end, {

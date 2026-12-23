@@ -451,7 +451,9 @@ impl GlyphInfo {
 pub type ClusterLevelCode = u32;
 pub const HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES: u32 = 0;
 pub const HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS: u32 = 1;
+#[cfg(not(feature = "default-options"))]
 pub const HB_BUFFER_CLUSTER_LEVEL_CHARACTERS: u32 = 2;
+#[cfg(not(feature = "default-options"))]
 pub const HB_BUFFER_CLUSTER_LEVEL_GRAPHEMES: u32 = 3;
 pub const HB_BUFFER_CLUSTER_LEVEL_DEFAULT: u32 = HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES;
 
@@ -851,10 +853,15 @@ impl Buffer {
     /// Returns the buffer's flags.
     #[inline]
     pub fn flags(&self) -> BufferFlags {
-        self.flags
+        if cfg!(feature = "default-options") {
+            BufferFlags::empty()
+        } else {
+            self.flags
+        }
     }
 
     /// Sets the buffer's flags.
+    #[cfg(not(feature = "default-options"))]
     #[inline]
     pub fn set_flags(&mut self, flags: BufferFlags) {
         self.flags = flags;
@@ -863,10 +870,15 @@ impl Buffer {
     /// Returns the buffer's cluster level.
     #[inline]
     pub fn cluster_level(&self) -> ClusterLevel {
-        ClusterLevel::new(self.cluster_level)
+        if cfg!(feature = "default-options") {
+            ClusterLevel::default()
+        } else {
+            ClusterLevel::new(self.cluster_level)
+        }
     }
 
     /// Sets the buffer's cluster level.
+    #[cfg(not(feature = "default-options"))]
     #[inline]
     pub fn set_cluster_level(&mut self, cluster_level: ClusterLevel) {
         self.cluster_level = match cluster_level {
@@ -880,10 +892,15 @@ impl Buffer {
     /// Returns the glyph used to replace invisible characters, if set.
     #[inline]
     pub fn invisible_glyph(&self) -> Option<GlyphId> {
-        self.invisible
+        if cfg!(feature = "default-options") {
+            None
+        } else {
+            self.invisible
+        }
     }
 
     /// Sets the glyph used to replace invisible characters.
+    #[cfg(not(feature = "default-options"))]
     #[inline]
     pub fn set_invisible_glyph(&mut self, glyph: Option<GlyphId>) {
         self.invisible = glyph;
@@ -892,10 +909,15 @@ impl Buffer {
     /// Returns the glyph used to replace not-found variation selectors, if set.
     #[inline]
     pub fn not_found_variation_selector_glyph(&self) -> Option<u32> {
-        self.not_found_variation_selector
+        if cfg!(feature = "default-options") {
+            None
+        } else {
+            self.not_found_variation_selector
+        }
     }
 
     /// Sets the glyph used to replace not-found variation-selector characters.
+    #[cfg(not(feature = "default-options"))]
     #[inline]
     pub fn set_not_found_variation_selector_glyph(&mut self, glyph: Option<u32>) {
         self.not_found_variation_selector = glyph;
@@ -1459,7 +1481,7 @@ impl Buffer {
             return;
         }
 
-        if !ClusterLevel::new(self.cluster_level).is_monotone() {
+        if !self.cluster_level().is_monotone() {
             self.unsafe_to_break(Some(start), Some(end));
             return;
         }
@@ -1512,7 +1534,7 @@ impl Buffer {
             return;
         }
 
-        if !ClusterLevel::new(self.cluster_level).is_graphemes() {
+        if !self.cluster_level().is_graphemes() {
             self.unsafe_to_break(Some(start), Some(end));
             return;
         }
@@ -1525,7 +1547,7 @@ impl Buffer {
             return;
         }
 
-        if !ClusterLevel::new(self.cluster_level).is_monotone() {
+        if !self.cluster_level().is_monotone() {
             return;
         }
 
@@ -1537,7 +1559,7 @@ impl Buffer {
             return;
         }
 
-        if !ClusterLevel::new(self.cluster_level).is_graphemes() {
+        if !self.cluster_level().is_graphemes() {
             return;
         }
 
@@ -1680,7 +1702,7 @@ impl Buffer {
 
     pub(crate) fn safe_to_insert_tatweel(&mut self, start: Option<usize>, end: Option<usize>) {
         if !self
-            .flags
+            .flags()
             .contains(BufferFlags::PRODUCE_SAFE_TO_INSERT_TATWEEL)
         {
             self.unsafe_to_break(start, end);
@@ -1774,7 +1796,7 @@ impl Buffer {
     }
 
     pub(crate) fn unsafe_to_concat(&mut self, start: Option<usize>, end: Option<usize>) {
-        if !self.flags.contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT) {
+        if !self.flags().contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT) {
             return;
         }
 
@@ -1800,7 +1822,7 @@ impl Buffer {
         start: Option<usize>,
         end: Option<usize>,
     ) {
-        if !self.flags.contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT) {
+        if !self.flags().contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT) {
             return;
         }
 
@@ -2027,7 +2049,7 @@ impl Buffer {
             return cluster;
         }
 
-        if self.cluster_level == HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS {
+        if self.cluster_level() == ClusterLevel::MonotoneCharacters {
             for glyph_info in &info[start..end] {
                 cluster = min(cluster, glyph_info.cluster);
             }
@@ -2049,7 +2071,7 @@ impl Buffer {
             return;
         }
 
-        let cluster_level = self.cluster_level;
+        let cluster_level = self.cluster_level();
 
         let infos = if out_info {
             self.out_info_mut()
@@ -2060,7 +2082,7 @@ impl Buffer {
         let cluster_first = infos[start].cluster;
         let cluster_last = infos[end - 1].cluster;
 
-        if cluster_level == HB_BUFFER_CLUSTER_LEVEL_CHARACTERS
+        if cluster_level == ClusterLevel::Characters
             || (cluster != cluster_first && cluster != cluster_last)
         {
             for info in &mut infos[start..end] {

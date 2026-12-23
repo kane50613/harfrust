@@ -1,208 +1,360 @@
 use alloc::{boxed::Box, vec::Vec};
 
-use super::{coverage_binary_cached, coverage_index, covered, glyph_class, glyph_class_cached};
-use crate::buffer::GlyphInfo;
+use super::{coverage_binary_cached, covered};
+use crate::buffer::{Buffer, GlyphInfo};
 use crate::ot::apply::ApplyContext;
 use crate::ot::apply::{
-    apply_lookup, match_always, match_backtrack, match_glyph, match_input, match_lookahead, Apply,
-    BinaryCache, ChainContextClassCaches, ChainContextFormat2Cache, ContextFormat2Cache,
-    MappingCache, MaySkip, RuleSetDigest, SkippingIterator, SubtableExternalCache,
-    SubtableExternalCacheMode, WouldApply, WouldApplyContext,
+    apply_lookup, is_covered, match_backtrack, match_input, match_lookahead, Apply, BinaryCache,
+    ClassCache, ContextClassCaches, ContextFormat2Cache, MappingCache, MaySkip, RuleSetDigest,
+    SkippingIterator, SubtableExternalCache, SubtableExternalCacheMode, Values, WouldApply,
+    WouldApplyContext,
 };
 use crate::ot::{ClassDefInfo, CoverageInfo};
+use crate::set_digest::SetDigest;
 use read_fonts::tables::gsub::ClassDef;
 use read_fonts::tables::layout::{
-    ChainedClassSequenceRule, ChainedSequenceContextFormat1, ChainedSequenceContextFormat2,
-    ChainedSequenceContextFormat3, ChainedSequenceRule, ClassSequenceRule, SequenceContextFormat1,
-    SequenceContextFormat2, SequenceContextFormat3, SequenceLookupRecord, SequenceRule,
+    ChainedSequenceContextFormat1, ChainedSequenceContextFormat2, ChainedSequenceContextFormat3,
+    ChainedSequenceRule, SequenceContextFormat1, SequenceContextFormat2, SequenceContextFormat3,
+    SequenceLookupRecord, SequenceRule, SequenceRuleSet,
 };
-use read_fonts::types::{BigEndian, FixedSize, GlyphId, Offset16};
-use read_fonts::FontData;
+use read_fonts::types::{BigEndian, FixedSize, Offset16};
+use read_fonts::{FontData, FontRead, ReadError};
 
-fn context_rule_set_digests(table: &SequenceContextFormat2<'_>) -> Box<[RuleSetDigest]> {
-    table
-        .class_seq_rule_sets()
-        .iter()
-        .map(|rule_set| match rule_set {
-            None => RuleSetDigest::default(),
-            Some(Err(_)) => RuleSetDigest::full(),
-            Some(Ok(rule_set)) => rule_set_digest(
-                rule_set.offset_data(),
-                rule_set.class_seq_rule_offsets(),
-                plain_rule_data_at,
-                plain_rule_first_input,
-            ),
+/// The rule sets of a context subtable in format 1 or 2.
+///
+/// The four subtables that have them differ in what a rule's values stand for, glyphs or classes,
+/// and in whether a rule has backtrack and lookahead sequences. The bytes are otherwise the same.
+#[derive(Clone, Copy)]
+pub(crate) struct RuleSets<'a> {
+    data: FontData<'a>,
+    offsets: &'a [BigEndian<u16>],
+    chained: bool,
+}
+
+impl<'a> RuleSets<'a> {
+    /// The offset array is at a fixed place, so a subtable is told apart by its header alone.
+    fn new(data: FontData<'a>, count_at: usize, chained: bool) -> Self {
+        let count = data.read_at::<u16>(count_at).unwrap_or_default();
+        let start = count_at + u16::RAW_BYTE_LEN;
+        Self {
+            data,
+            offsets: data
+                .read_array(start..start + usize::from(count) * u16::RAW_BYTE_LEN)
+                .unwrap_or_default(),
+            chained,
+        }
+    }
+
+    pub(crate) fn format1(data: FontData<'a>, chained: bool) -> Self {
+        Self::new(data, 4, chained)
+    }
+
+    pub(crate) fn format2(data: FontData<'a>, chained: bool) -> Self {
+        Self::new(data, if chained { 10 } else { 6 }, chained)
+    }
+
+    /// The set at `offset`: `None` for a null offset, an error for a set that cannot be read.
+    fn resolve(&self, offset: BigEndian<u16>) -> Option<Result<SequenceRuleSet<'a>, ()>> {
+        let offset = usize::from(offset.get());
+        (offset != 0).then(|| {
+            self.data
+                .split_off(offset)
+                .and_then(|data| SequenceRuleSet::read(data).ok())
+                .ok_or(())
         })
-        .collect::<Vec<_>>()
-        .into_boxed_slice()
-}
+    }
 
-fn chain_rule_set_digests(table: &ChainedSequenceContextFormat2<'_>) -> Box<[RuleSetDigest]> {
-    table
-        .chained_class_seq_rule_sets()
-        .iter()
-        .map(|rule_set| match rule_set {
-            None => RuleSetDigest::default(),
-            Some(Err(_)) => RuleSetDigest::full(),
-            Some(Ok(rule_set)) => rule_set_digest(
-                rule_set.offset_data(),
-                rule_set.chained_class_seq_rule_offsets(),
-                chain_rule_data_at,
-                chain_rule_first_input,
-            ),
+    fn get(&self, index: usize) -> Option<SequenceRuleSet<'a>> {
+        self.resolve(*self.offsets.get(index)?)?.ok()
+    }
+
+    fn would_apply(&self, ctx: &WouldApplyContext, index: usize, values: Values<'_>) -> bool {
+        let Some(set) = self.get(index) else {
+            return false;
+        };
+        set.seq_rule_offsets().iter().any(|offset| {
+            let offset = offset.get().to_u32() as usize;
+            let Some(data) = set.offset_data().split_off(offset).filter(|_| offset != 0) else {
+                return false;
+            };
+            let input = if self.chained {
+                match ChainedSequenceRule::read(data) {
+                    Ok(rule)
+                        if !ctx.zero_context
+                            || (rule.backtrack_glyph_count() == 0
+                                && rule.lookahead_glyph_count() == 0) =>
+                    {
+                        rule.input_sequence()
+                    }
+                    _ => return false,
+                }
+            } else {
+                match SequenceRule::read(data) {
+                    Ok(rule) => rule.input_sequence(),
+                    Err(_) => return false,
+                }
+            };
+            ctx.glyphs.len() == input.len() + 1
+                && input.iter().zip(&ctx.glyphs[1..]).all(|(value, &glyph)| {
+                    let mut info = GlyphInfo {
+                        glyph_id: glyph.into(),
+                        ..GlyphInfo::default()
+                    };
+                    values.matches(&mut info, value.get().to_u16())
+                })
         })
-        .collect::<Vec<_>>()
-        .into_boxed_slice()
-}
-
-impl WouldApply for SequenceContextFormat1<'_> {
-    fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
-        coverage_index(self.coverage(), ctx.glyphs[0])
-            .and_then(|index| {
-                self.seq_rule_sets()
-                    .get(index as usize)
-                    .transpose()
-                    .ok()
-                    .flatten()
-            })
-            .is_some_and(|set| {
-                set.seq_rules().iter().any(|rule| {
-                    rule.is_ok_and(|rule| {
-                        let input = rule.input_sequence();
-                        ctx.glyphs.len() == input.len() + 1
-                            && input.iter().enumerate().all(|(i, value)| {
-                                let mut info = GlyphInfo {
-                                    glyph_id: ctx.glyphs[i + 1].into(),
-                                    ..GlyphInfo::default()
-                                };
-                                match_glyph(&mut info, value.get().to_u32())
-                            })
-                    })
-                })
-            })
     }
-}
 
-impl Apply for SequenceContextFormat1<'_> {
-    fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let index = self.coverage().ok()?.get(glyph)? as usize;
-        let set = self.seq_rule_sets().get(index)?.ok()?;
-        apply_context_rules(
-            ctx,
-            set.offset_data(),
-            set.seq_rule_offsets(),
-            match_glyph,
-            None,
-            |_| 0,
-        )
+    /// The glyphs that can follow the first in a match, as far as the rules tell. `classes` are the
+    /// class definitions of the input and lookahead values, none when they are glyphs.
+    pub(crate) fn second_digest(&self, classes: Option<[&ClassDef<'_>; 2]>) -> SetDigest {
+        self.try_second_digest(classes)
+            .unwrap_or_else(SetDigest::full)
     }
-}
 
-impl WouldApply for SequenceContextFormat2<'_> {
-    fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
-        let class_def = self.class_def().ok();
-        let match_fn = &match_class(&class_def);
-        let class = glyph_class(self.class_def(), ctx.glyphs[0]);
-        self.class_seq_rule_sets()
-            .get(class as usize)
-            .transpose()
-            .ok()
-            .flatten()
-            .is_some_and(|set| {
-                set.class_seq_rules().iter().any(|rule| {
-                    rule.is_ok_and(|rule| {
-                        let input = rule.input_sequence();
-                        ctx.glyphs.len() == input.len() + 1
-                            && input.iter().enumerate().all(|(i, value)| {
-                                let mut info = GlyphInfo {
-                                    glyph_id: ctx.glyphs[i + 1].into(),
-                                    ..GlyphInfo::default()
-                                };
-                                match_fn(&mut info, value.get() as u32)
-                            })
-                    })
-                })
+    fn try_second_digest(&self, classes: Option<[&ClassDef<'_>; 2]>) -> Option<SetDigest> {
+        let mut digest = SetDigest::new();
+        for &offset in self.offsets {
+            let Some(set) = self.resolve(offset) else {
+                continue;
+            };
+            let set = set.ok()?;
+            for offset in set.seq_rule_offsets() {
+                let offset = offset.get().to_u32() as usize;
+                let data = set
+                    .offset_data()
+                    .split_off(offset)
+                    .filter(|_| offset != 0)?;
+                let (second, class) = if self.chained {
+                    let rule = ChainedSequenceRule::read(data).ok()?;
+                    match rule.input_sequence().first() {
+                        Some(second) => (second, 0),
+                        None => (rule.lookahead_sequence().first()?, 1),
+                    }
+                } else {
+                    (SequenceRule::read(data).ok()?.input_sequence().first()?, 0)
+                };
+                let second = second.get().to_u16();
+                match classes {
+                    None => digest.add(u32::from(second)),
+                    Some(classes) => super::lookup::add_class(&mut digest, classes[class], second),
+                }
+            }
+        }
+        Some(digest)
+    }
+
+    fn rule_digests(&self) -> Box<[RuleSetDigest]> {
+        self.offsets
+            .iter()
+            .map(|&offset| match self.resolve(offset) {
+                None => RuleSetDigest::default(),
+                Some(Err(())) => RuleSetDigest::full(),
+                Some(Ok(set)) => {
+                    let mut digest = RuleSetDigest::default();
+                    for offset in set.seq_rule_offsets() {
+                        let first = rule_data_at(set.offset_data(), offset, self.chained)
+                            .and_then(|data| rule_first_input(&data, self.chained));
+                        let Some(first) = first else {
+                            return RuleSetDigest::full();
+                        };
+                        digest.add(first);
+                    }
+                    digest
+                }
             })
+            .collect::<Vec<_>>()
+            .into_boxed_slice()
     }
-}
 
-impl Apply for SequenceContextFormat2<'_> {
-    fn apply_with_external_cache(
-        &self,
-        ctx: &mut ApplyContext,
-        external_cache: &SubtableExternalCache,
-    ) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let SubtableExternalCache::ContextFormat2Cache(cache) = external_cache else {
-            return None;
+    /// Creates the cache of a subtable in format 2, whose coverage and class definition offsets are
+    /// `offsets`, in the order the subtable has them.
+    fn format2_cache(&self, class_caches: bool) -> SubtableExternalCache {
+        let data = &self.data;
+        let class = |at: usize| {
+            ClassDefInfo::new(data, data.read_at::<u16>(at).unwrap_or_default()).unwrap_or_default()
         };
-        let offset_data = self.offset_data();
-        coverage_binary_cached(
-            |gid| cache.coverage.index(&offset_data, gid),
-            glyph,
-            &cache.coverage_cache,
-        )?;
-        let input_class = |gid| cache.input.class(&offset_data, gid);
-        let index = input_class(glyph) as usize;
-        let digest = cache.rule_sets.get(index).copied();
-        let set = self.class_seq_rule_sets().get(index)?.ok()?;
-        apply_context_rules(
-            ctx,
-            set.offset_data(),
-            set.class_seq_rule_offsets(),
-            |info, value| u32::from(input_class(info.as_glyph())) == value,
-            digest,
-            |info| input_class(info.as_glyph()),
-        )
-    }
-
-    fn apply_cached(
-        &self,
-        ctx: &mut ApplyContext,
-        external_cache: &SubtableExternalCache,
-    ) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let SubtableExternalCache::ContextFormat2Cache(cache) = external_cache else {
-            return None;
+        let [backtrack, input, lookahead] = if self.chained {
+            [class(4), class(6), class(8)]
+        } else {
+            [ClassDefInfo::default(), class(4), ClassDefInfo::default()]
         };
-        let offset_data = self.offset_data();
-        coverage_binary_cached(
-            |gid| cache.coverage.index(&offset_data, gid),
-            glyph,
-            &cache.coverage_cache,
-        )?;
-        let input_class = |gid| cache.input.class(&offset_data, gid);
-        let index = get_class_cached(&input_class, &mut ctx.buffer.info[ctx.buffer.idx]) as usize;
-        let digest = cache.rule_sets.get(index).copied();
-        let set = self.class_seq_rule_sets().get(index)?.ok()?;
-        apply_context_rules(
-            ctx,
-            set.offset_data(),
-            set.class_seq_rule_offsets(),
-            |info, value| u32::from(get_class_cached(&input_class, info)) == value,
-            digest,
-            |info| get_class_cached(&input_class, info),
-        )
-    }
-
-    fn cache_cost(&self) -> u32 {
-        self.class_def()
-            .ok()
-            .map_or(0, |class_def| class_def.cost())
-    }
-
-    fn external_cache_create(&self, _mode: SubtableExternalCacheMode) -> SubtableExternalCache {
-        let data = self.offset_data();
         SubtableExternalCache::ContextFormat2Cache(Box::new(ContextFormat2Cache {
             coverage_cache: BinaryCache::new(),
-            coverage: CoverageInfo::new(&data, self.coverage_offset().to_u32() as u16)
+            coverage: CoverageInfo::new(data, data.read_at::<u16>(2).unwrap_or_default())
                 .unwrap_or_default(),
-            input: ClassDefInfo::new(&data, self.class_def_offset().to_u32() as u16)
-                .unwrap_or_default(),
-            rule_sets: context_rule_set_digests(self),
+            backtrack,
+            input,
+            lookahead,
+            class_caches: class_caches.then(|| {
+                Box::new(ContextClassCaches {
+                    input: MappingCache::new(),
+                    lookahead: MappingCache::new(),
+                })
+            }),
+            rule_sets: self.rule_digests(),
         }))
     }
+
+    /// Applies a subtable in format 2. `syllables` keeps classes in the glyphs' syllables.
+    fn apply_format2(
+        &self,
+        ctx: &mut ApplyContext,
+        external_cache: &SubtableExternalCache,
+        syllables: bool,
+    ) -> Option<()> {
+        let SubtableExternalCache::ContextFormat2Cache(cache) = external_cache else {
+            return None;
+        };
+        let data = self.data;
+        coverage_binary_cached(
+            |gid| cache.coverage.index(&data, gid),
+            ctx.buffer.cur(0).as_glyph(),
+            &cache.coverage_cache,
+        )?;
+        let [input, lookahead] = if syllables && self.chained {
+            [
+                ClassCache::Syllable {
+                    shift: 4,
+                    limit: 15,
+                },
+                ClassCache::Syllable {
+                    shift: 0,
+                    limit: 15,
+                },
+            ]
+        } else if syllables {
+            [
+                ClassCache::Syllable {
+                    shift: 0,
+                    limit: 255,
+                },
+                ClassCache::None,
+            ]
+        } else if let Some(caches) = &cache.class_caches {
+            [
+                ClassCache::Glyphs(&caches.input),
+                ClassCache::Glyphs(&caches.lookahead),
+            ]
+        } else {
+            [ClassCache::None; 2]
+        };
+        let input = Values::Class(&cache.input, data, input);
+        let index = usize::from(input.class(&mut ctx.buffer.info[ctx.buffer.idx]));
+        apply_rules(
+            ctx,
+            &self.get(index)?,
+            self.chained,
+            &[
+                Values::Class(&cache.backtrack, data, ClassCache::None),
+                input,
+                Values::Class(&cache.lookahead, data, lookahead),
+            ],
+            cache.rule_sets.get(index).copied(),
+        )
+    }
+}
+
+macro_rules! rule_set_formats {
+    ($format1:ident, $format2:ident, $chained:literal, $input_class_def:ident $(, $lookahead_class_def:ident)?) => {
+        impl WouldApply for $format1<'_> {
+            fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
+                self.coverage()
+                    .ok()
+                    .and_then(|coverage| coverage.get(ctx.glyphs[0]))
+                    .is_some_and(|index| {
+                        RuleSets::format1(self.offset_data(), $chained).would_apply(
+                            ctx,
+                            usize::from(index),
+                            Values::Glyph,
+                        )
+                    })
+            }
+        }
+
+        impl Apply for $format1<'_> {
+            fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
+                let glyph = ctx.buffer.cur(0).as_glyph();
+                let index = usize::from(self.coverage().ok()?.get(glyph)?);
+                let set = RuleSets::format1(self.offset_data(), $chained).get(index)?;
+                apply_rules(ctx, &set, $chained, &[Values::Glyph; 3], None)
+            }
+        }
+
+        impl WouldApply for $format2<'_> {
+            fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
+                let class_def = self.$input_class_def().ok();
+                let (index, values) = match &class_def {
+                    Some(class_def) => (
+                        class_def.get(ctx.glyphs[0]),
+                        Values::ClassDef(class_def),
+                    ),
+                    None => (0, Values::Any),
+                };
+                RuleSets::format2(self.offset_data(), $chained).would_apply(
+                    ctx,
+                    usize::from(index),
+                    values,
+                )
+            }
+        }
+
+        impl Apply for $format2<'_> {
+            fn apply_with_external_cache(
+                &self,
+                ctx: &mut ApplyContext,
+                external_cache: &SubtableExternalCache,
+            ) -> Option<()> {
+                RuleSets::format2(self.offset_data(), $chained).apply_format2(
+                    ctx,
+                    external_cache,
+                    false,
+                )
+            }
+
+            fn apply_cached(
+                &self,
+                ctx: &mut ApplyContext,
+                external_cache: &SubtableExternalCache,
+            ) -> Option<()> {
+                RuleSets::format2(self.offset_data(), $chained).apply_format2(
+                    ctx,
+                    external_cache,
+                    true,
+                )
+            }
+
+            fn cache_cost(&self) -> u32 {
+                class_cost(self.$input_class_def()) $(+ class_cost(self.$lookahead_class_def()))?
+            }
+
+            fn external_cache_create(
+                &self,
+                mode: SubtableExternalCacheMode,
+            ) -> SubtableExternalCache {
+                RuleSets::format2(self.offset_data(), $chained)
+                    .format2_cache($chained && mode == SubtableExternalCacheMode::Full)
+            }
+        }
+    };
+}
+
+rule_set_formats!(
+    SequenceContextFormat1,
+    SequenceContextFormat2,
+    false,
+    class_def
+);
+rule_set_formats!(
+    ChainedSequenceContextFormat1,
+    ChainedSequenceContextFormat2,
+    true,
+    input_class_def,
+    lookahead_class_def
+);
+
+fn class_cost(class_def: Result<ClassDef<'_>, ReadError>) -> u32 {
+    class_def.map_or(0, |class_def| class_def.cost())
 }
 
 impl WouldApply for SequenceContextFormat3<'_> {
@@ -223,313 +375,23 @@ impl WouldApply for SequenceContextFormat3<'_> {
 
 impl Apply for SequenceContextFormat3<'_> {
     fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let input_coverages = self.coverages();
-        input_coverages.get(0).ok()?.get(glyph)?;
-        let input = |info: &mut GlyphInfo, index: u32| {
-            input_coverages
-                .get(index as usize + 1)
-                .is_ok_and(|cov| cov.get(info.glyph_id).is_some())
+        let data = self.offset_data();
+        let (first, input) = read_values(data, self.coverage_offsets_byte_range()).split_first()?;
+        if !is_covered(data, first.get(), ctx.buffer.cur(0).as_glyph()) {
+            return None;
+        }
+        let rule = ParsedRule {
+            input,
+            records: self.seq_lookup_records(),
+            ..ParsedRule::default()
         };
         let mut match_end = 0;
-        if match_input(
-            ctx,
-            input_coverages.len() as u16 - 1,
-            input,
-            &mut match_end,
-            None,
-        ) {
-            ctx.buffer
-                .unsafe_to_break(Some(ctx.buffer.idx), Some(match_end));
-            apply_lookup(
-                ctx,
-                input_coverages.len() - 1,
-                match_end,
-                self.seq_lookup_records(),
-            );
-            Some(())
-        } else {
-            ctx.buffer
-                .unsafe_to_concat(Some(ctx.buffer.idx), Some(match_end));
-            None
+        if rule.apply_plain(ctx, Values::Coverage(data), &mut match_end) {
+            return Some(());
         }
-    }
-}
-
-impl WouldApply for ChainedSequenceContextFormat1<'_> {
-    fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
-        coverage_index(self.coverage(), ctx.glyphs[0])
-            .and_then(|index| {
-                self.chained_seq_rule_sets()
-                    .get(index as usize)
-                    .transpose()
-                    .ok()
-                    .flatten()
-            })
-            .is_some_and(|set| {
-                set.chained_seq_rules().iter().any(|rule| {
-                    rule.is_ok_and(|rule| {
-                        let input = rule.input_sequence();
-                        (!ctx.zero_context
-                            || (rule.backtrack_glyph_count() == 0
-                                && rule.lookahead_glyph_count() == 0))
-                            && ctx.glyphs.len() == input.len() + 1
-                            && input.iter().enumerate().all(|(i, value)| {
-                                let mut info = GlyphInfo {
-                                    glyph_id: ctx.glyphs[i + 1].into(),
-                                    ..GlyphInfo::default()
-                                };
-                                match_glyph(&mut info, value.get().to_u32())
-                            })
-                    })
-                })
-            })
-    }
-}
-
-impl Apply for ChainedSequenceContextFormat1<'_> {
-    fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let index = self.coverage().ok()?.get(glyph)? as usize;
-        let set = self.chained_seq_rule_sets().get(index)?.ok()?;
-        apply_chain_context_rules(
-            ctx,
-            set.offset_data(),
-            set.chained_seq_rule_offsets(),
-            (match_glyph, match_glyph, match_glyph),
-            None,
-            |_| 0,
-        )
-    }
-}
-
-impl WouldApply for ChainedSequenceContextFormat2<'_> {
-    fn would_apply(&self, ctx: &WouldApplyContext) -> bool {
-        let class_def = self.input_class_def().ok();
-        let match_fn = &match_class(&class_def);
-        let class = glyph_class(self.input_class_def(), ctx.glyphs[0]);
-        self.chained_class_seq_rule_sets()
-            .get(class as usize)
-            .transpose()
-            .ok()
-            .flatten()
-            .is_some_and(|set| {
-                set.chained_class_seq_rules().iter().any(|rule| {
-                    rule.is_ok_and(|rule| {
-                        let input = rule.input_sequence();
-                        (!ctx.zero_context
-                            || (rule.backtrack_glyph_count() == 0
-                                && rule.lookahead_glyph_count() == 0))
-                            && ctx.glyphs.len() == input.len() + 1
-                            && input.iter().enumerate().all(|(i, value)| {
-                                let mut info = GlyphInfo {
-                                    glyph_id: ctx.glyphs[i + 1].into(),
-                                    ..GlyphInfo::default()
-                                };
-                                match_fn(&mut info, value.get() as u32)
-                            })
-                    })
-                })
-            })
-    }
-}
-
-/// Value represents glyph class.
-fn match_class<'a>(
-    class_def: &'a Option<ClassDef<'a>>,
-) -> impl Fn(&mut GlyphInfo, u32) -> bool + 'a {
-    |&mut info, value| {
-        class_def
-            .as_ref()
-            .is_some_and(|class_def| u32::from(class_def.get(info.as_glyph())) == value)
-    }
-}
-
-fn get_class_cached(class_def: &impl Fn(GlyphId) -> u16, info: &mut GlyphInfo) -> u16 {
-    let mut klass = info.syllable() as u16;
-    if klass < 255 {
-        return klass;
-    }
-    klass = class_def(info.as_glyph());
-    if klass < 255 {
-        info.set_syllable(klass as u8);
-    }
-
-    klass
-}
-
-fn get_class_cached1(class_def: &impl Fn(GlyphId) -> u16, info: &mut GlyphInfo) -> u16 {
-    let mut klass = (info.syllable() & 0x0F) as u16;
-    if klass < 15 {
-        return klass;
-    }
-
-    klass = class_def(info.as_glyph());
-
-    if klass < 15 {
-        info.set_syllable((info.syllable() & 0xF0) | klass as u8);
-    }
-
-    klass
-}
-
-fn match_class_cached1<'a>(
-    class_def: impl Fn(GlyphId) -> u16 + 'a,
-) -> impl Fn(&mut GlyphInfo, u32) -> bool + 'a {
-    move |info: &mut GlyphInfo, value| u32::from(get_class_cached1(&class_def, info)) == value
-}
-
-fn get_class_cached2(class_def: &impl Fn(GlyphId) -> u16, info: &mut GlyphInfo) -> u16 {
-    let mut klass = (info.syllable() & 0xF0) as u16 >> 4;
-    if klass < 15 {
-        return klass;
-    }
-    klass = class_def(info.as_glyph());
-    if klass < 15 {
-        info.set_syllable((info.syllable() & 0x0F) | ((klass as u8) << 4));
-    }
-    klass
-}
-
-fn match_class_cached2<'a>(
-    class_def: impl Fn(GlyphId) -> u16 + 'a,
-) -> impl Fn(&mut GlyphInfo, u32) -> bool + 'a {
-    move |info: &mut GlyphInfo, value| u32::from(get_class_cached2(&class_def, info)) == value
-}
-
-impl Apply for ChainedSequenceContextFormat2<'_> {
-    fn apply_with_external_cache(
-        &self,
-        ctx: &mut ApplyContext,
-        external_cache: &SubtableExternalCache,
-    ) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let SubtableExternalCache::ChainContextFormat2Cache(cache) = external_cache else {
-            return None;
-        };
-        let offset_data = self.offset_data();
-        coverage_binary_cached(
-            |gid| cache.coverage.index(&offset_data, gid),
-            glyph,
-            &cache.coverage_cache,
-        )?;
-        let input_class = |gid| cache.input.class(&offset_data, gid);
-        let lookahead_class = |gid| cache.lookahead.class(&offset_data, gid);
-        let class_caches = cache.class_caches.as_deref();
-        let index = class_caches.map_or_else(
-            || input_class(glyph),
-            |caches| glyph_class_cached(input_class, glyph, &caches.input),
-        ) as usize;
-        let digest = cache.rule_sets.get(index).copied();
-        let set = self.chained_class_seq_rule_sets().get(index)?.ok()?;
-        if let Some(class_caches) = class_caches {
-            apply_chain_context_rules(
-                ctx,
-                set.offset_data(),
-                set.chained_class_seq_rule_offsets(),
-                (
-                    |info, val| {
-                        u32::from(cache.backtrack.class(&offset_data, info.as_glyph())) == val
-                    },
-                    |info, val| {
-                        u32::from(glyph_class_cached(
-                            input_class,
-                            info.as_glyph(),
-                            &class_caches.input,
-                        )) == val
-                    },
-                    |info, val| {
-                        u32::from(glyph_class_cached(
-                            lookahead_class,
-                            info.as_glyph(),
-                            &class_caches.lookahead,
-                        )) == val
-                    },
-                ),
-                digest,
-                |info| glyph_class_cached(input_class, info.as_glyph(), &class_caches.input),
-            )
-        } else {
-            apply_chain_context_rules(
-                ctx,
-                set.offset_data(),
-                set.chained_class_seq_rule_offsets(),
-                (
-                    |info, val| {
-                        u32::from(cache.backtrack.class(&offset_data, info.as_glyph())) == val
-                    },
-                    |info, val| u32::from(input_class(info.as_glyph())) == val,
-                    |info, val| u32::from(lookahead_class(info.as_glyph())) == val,
-                ),
-                digest,
-                |info| input_class(info.as_glyph()),
-            )
-        }
-    }
-    fn apply_cached(
-        &self,
-        ctx: &mut ApplyContext,
-        external_cache: &SubtableExternalCache,
-    ) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-        let SubtableExternalCache::ChainContextFormat2Cache(cache) = external_cache else {
-            return None;
-        };
-        let offset_data = self.offset_data();
-        coverage_binary_cached(
-            |gid| cache.coverage.index(&offset_data, gid),
-            glyph,
-            &cache.coverage_cache,
-        )?;
-        let input_class = |gid| cache.input.class(&offset_data, gid);
-        let lookahead_class = |gid| cache.lookahead.class(&offset_data, gid);
-        let index = get_class_cached2(&input_class, &mut ctx.buffer.info[ctx.buffer.idx]) as usize;
-        let digest = cache.rule_sets.get(index).copied();
-        let set = self.chained_class_seq_rule_sets().get(index)?.ok()?;
-        apply_chain_context_rules(
-            ctx,
-            set.offset_data(),
-            set.chained_class_seq_rule_offsets(),
-            (
-                |info, val| u32::from(cache.backtrack.class(&offset_data, info.as_glyph())) == val,
-                match_class_cached2(&input_class),
-                match_class_cached1(&lookahead_class),
-            ),
-            digest,
-            |info| get_class_cached2(&input_class, info),
-        )
-    }
-    fn cache_cost(&self) -> u32 {
-        self.input_class_def()
-            .ok()
-            .map_or(0, |class_def| class_def.cost())
-            + self
-                .lookahead_class_def()
-                .ok()
-                .map_or(0, |class_def| class_def.cost())
-    }
-
-    fn external_cache_create(&self, mode: SubtableExternalCacheMode) -> SubtableExternalCache {
-        let data = self.offset_data();
-        SubtableExternalCache::ChainContextFormat2Cache(Box::new(ChainContextFormat2Cache {
-            coverage_cache: BinaryCache::new(),
-            coverage: CoverageInfo::new(&data, self.coverage_offset().to_u32() as u16)
-                .unwrap_or_default(),
-            backtrack: ClassDefInfo::new(&data, self.backtrack_class_def_offset().to_u32() as u16)
-                .unwrap_or_default(),
-            input: ClassDefInfo::new(&data, self.input_class_def_offset().to_u32() as u16)
-                .unwrap_or_default(),
-            lookahead: ClassDefInfo::new(&data, self.lookahead_class_def_offset().to_u32() as u16)
-                .unwrap_or_default(),
-            class_caches: match mode {
-                SubtableExternalCacheMode::Full => Some(Box::new(ChainContextClassCaches {
-                    input: MappingCache::new(),
-                    lookahead: MappingCache::new(),
-                })),
-                SubtableExternalCacheMode::Small | SubtableExternalCacheMode::None => None,
-            },
-            rule_sets: chain_rule_set_digests(self),
-        }))
+        ctx.buffer
+            .unsafe_to_concat(Some(ctx.buffer.idx), Some(match_end));
+        None
     }
 }
 
@@ -544,92 +406,39 @@ impl WouldApply for ChainedSequenceContextFormat3<'_> {
                     .iter()
                     .skip(1)
                     .enumerate()
-                    .all(|(i, coverage)| {
-                        coverage.is_ok_and(|cov| cov.get(ctx.glyphs[i + 1]).is_some())
-                    }))
+                    .all(|(i, coverage)| covered(coverage, ctx.glyphs[i + 1])))
     }
 }
 
 impl Apply for ChainedSequenceContextFormat3<'_> {
     fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
-        let glyph = ctx.buffer.cur(0).as_glyph();
-
-        let input_coverages = self.input_coverages();
-        input_coverages.get(0).ok()?.get(glyph)?;
-
-        let backtrack_coverages = self.backtrack_coverages();
-        let lookahead_coverages = self.lookahead_coverages();
-
-        let back = |info: &mut GlyphInfo, index: u32| {
-            backtrack_coverages
-                .get(index as usize)
-                .is_ok_and(|cov| cov.get(info.glyph_id).is_some())
+        let data = self.offset_data();
+        // The arrays follow one another, each after its length, so reading them in turn finds each
+        // one's place once.
+        let mut end = 2;
+        let mut next = || {
+            let start = end + u16::RAW_BYTE_LEN;
+            let count = data.read_at::<u16>(end).unwrap_or_default();
+            end = start + usize::from(count) * u16::RAW_BYTE_LEN;
+            read_values(data, start..end)
         };
-
-        let ahead = |info: &mut GlyphInfo, index: u32| {
-            lookahead_coverages
-                .get(index as usize)
-                .is_ok_and(|cov| cov.get(info.glyph_id).is_some())
-        };
-
-        let input = |info: &mut GlyphInfo, index: u32| {
-            input_coverages
-                .get(index as usize + 1)
-                .is_ok_and(|cov| cov.get(info.glyph_id).is_some())
-        };
-
-        let mut end_index = ctx.buffer.idx;
-        let mut match_end = 0;
-
-        let input_matches = match_input(
-            ctx,
-            input_coverages.len() as u16 - 1,
+        let backtrack = next();
+        let (first, input) = next().split_first()?;
+        if !is_covered(data, first.get(), ctx.buffer.cur(0).as_glyph()) {
+            return None;
+        }
+        let lookahead = next();
+        let start = end + u16::RAW_BYTE_LEN;
+        let count = data.read_at::<u16>(end).unwrap_or_default();
+        ParsedRule {
+            backtrack,
             input,
-            &mut match_end,
-            None,
-        );
-
-        if input_matches {
-            end_index = match_end;
+            lookahead,
+            records: data
+                .read_array(start..start + usize::from(count) * SequenceLookupRecord::RAW_BYTE_LEN)
+                .unwrap_or_default(),
         }
-
-        if !(input_matches
-            && match_lookahead(
-                ctx,
-                lookahead_coverages.len() as u16,
-                ahead,
-                match_end,
-                &mut end_index,
-            ))
-        {
-            ctx.buffer
-                .unsafe_to_concat(Some(ctx.buffer.idx), Some(end_index));
-            return None;
-        }
-
-        let mut start_index = ctx.buffer.out_len;
-
-        if !match_backtrack(
-            ctx,
-            backtrack_coverages.len() as u16,
-            back,
-            &mut start_index,
-        ) {
-            ctx.buffer
-                .unsafe_to_concat_from_outbuffer(Some(start_index), Some(end_index));
-            return None;
-        }
-
-        ctx.buffer
-            .unsafe_to_break_from_outbuffer(Some(start_index), Some(end_index));
-        apply_lookup(
-            ctx,
-            input_coverages.len() - 1,
-            match_end,
-            self.seq_lookup_records(),
-        );
-
-        Some(())
+        .apply_chained(ctx, &[Values::Coverage(data); 3])
     }
 }
 
@@ -679,32 +488,74 @@ impl<'a> ParsedRule<'a> {
         })
     }
 
-    /// Match this rule's input sequence and apply its lookup records.
-    ///
-    /// Backtrack/lookahead are not consulted; chain rules go through
-    /// [`apply_chain_with_sequences`] instead.
-    fn apply(
+    /// Parses the rule in `data`, empty when it is cut short.
+    fn parse(data: FontData<'a>, chained: bool) -> Self {
+        if chained {
+            Self::from_chain_rule_data(data)
+        } else {
+            Self::from_rule_data(data)
+        }
+        .unwrap_or_default()
+    }
+
+    /// Matches the input sequence alone and applies the lookup records.
+    fn apply_plain(
         &self,
         ctx: &mut ApplyContext,
-        match_func: &impl Fn(&mut GlyphInfo, u32) -> bool,
-    ) -> Option<()> {
-        let inputs = self.input;
-        let match_func = |info: &mut GlyphInfo, index| {
-            inputs
-                .get(index as usize)
-                .is_some_and(|value| match_func(info, value.get() as u32))
-        };
+        values: Values<'_>,
+        match_end: &mut usize,
+    ) -> bool {
+        if !match_input(ctx, self.input, values, match_end, None) {
+            return false;
+        }
+        ctx.buffer
+            .unsafe_to_break(Some(ctx.buffer.idx), Some(*match_end));
+        apply_lookup(ctx, self.input.len(), *match_end, self.records);
+        true
+    }
 
+    /// Matches the input, lookahead, and backtrack sequences, whose values are `values` in the
+    /// order backtrack, input, lookahead, and applies the lookup records.
+    fn apply_chained(&self, ctx: &mut ApplyContext, values: &[Values<'_>; 3]) -> Option<()> {
+        let mut end_index = ctx.buffer.idx;
         let mut match_end = 0;
 
-        if match_input(ctx, inputs.len() as _, match_func, &mut match_end, None) {
+        if !match_input(ctx, self.input, values[1], &mut match_end, None)
+            || !match_lookahead(ctx, self.lookahead, values[2], match_end, &mut end_index)
+        {
             ctx.buffer
-                .unsafe_to_break(Some(ctx.buffer.idx), Some(match_end));
-            apply_lookup(ctx, inputs.len(), match_end, self.records);
-            return Some(());
+                .unsafe_to_concat(Some(ctx.buffer.idx), Some(end_index));
+            return None;
         }
-        None
+
+        let mut start_index = ctx.buffer.out_len;
+
+        if !match_backtrack(ctx, self.backtrack, values[0], &mut start_index) {
+            ctx.buffer
+                .unsafe_to_concat_from_outbuffer(Some(start_index), Some(end_index));
+            return None;
+        }
+
+        ctx.buffer
+            .unsafe_to_break_from_outbuffer(Some(start_index), Some(end_index));
+        apply_lookup(ctx, self.input.len(), match_end, self.records);
+
+        Some(())
     }
+
+    fn apply(&self, ctx: &mut ApplyContext, chained: bool, values: &[Values<'_>; 3]) -> bool {
+        if chained {
+            self.apply_chained(ctx, values).is_some()
+        } else {
+            self.apply_plain(ctx, values[1], &mut 0)
+        }
+    }
+}
+
+/// The offsets or values at `range`, none when it is out of bounds.
+#[inline(always)]
+pub(crate) fn read_values(data: FontData<'_>, range: core::ops::Range<usize>) -> &[BigEndian<u16>] {
+    data.read_array(range).unwrap_or_default()
 }
 
 /// `first_input` for SequenceRule/ClassSequenceRule.
@@ -795,75 +646,103 @@ impl<'a> ChainRuleProbe<'a> {
     }
 }
 
-const _: () = assert!(SequenceRule::MIN_SIZE == ClassSequenceRule::MIN_SIZE);
-const _: () = assert!(ChainedSequenceRule::MIN_SIZE == ChainedClassSequenceRule::MIN_SIZE);
+fn rule_first_input(data: &FontData, chained: bool) -> Option<u16> {
+    if chained {
+        chain_rule_first_input(data)
+    } else {
+        plain_rule_first_input(data)
+    }
+}
 
 /// The raw data of the rule at `off` within a rule set, gated the same
 /// way the generated rule table's read would gate it. Working on the raw
 /// data lets the rule walks below probe rules without constructing rule
 /// tables for the ones they discard, which is most of them.
 #[inline]
-fn plain_rule_data_at<'a>(
+fn rule_data_at<'a>(
     set_data: FontData<'a>,
     off: &BigEndian<Offset16>,
+    chained: bool,
 ) -> Option<FontData<'a>> {
     let data = set_data.split_off(off.get().to_u32() as usize)?;
-    (data.len() >= SequenceRule::MIN_SIZE).then_some(data)
+    let min_size = if chained {
+        ChainedSequenceRule::MIN_SIZE
+    } else {
+        SequenceRule::MIN_SIZE
+    };
+    (data.len() >= min_size).then_some(data)
 }
 
-#[inline]
-fn parse_plain_rule_at<'a>(
-    set_data: FontData<'a>,
-    off: &BigEndian<Offset16>,
-) -> Option<ParsedRule<'a>> {
-    plain_rule_data_at(set_data, off).map(|d| ParsedRule::from_rule_data(d).unwrap_or_default())
-}
-
-/// [plain_rule_data_at] for chained rules.
-#[inline]
-fn chain_rule_data_at<'a>(
-    set_data: FontData<'a>,
-    off: &BigEndian<Offset16>,
-) -> Option<FontData<'a>> {
-    let data = set_data.split_off(off.get().to_u32() as usize)?;
-    (data.len() >= ChainedSequenceRule::MIN_SIZE).then_some(data)
-}
-
-fn rule_set_digest<'a>(
-    set_data: FontData<'a>,
-    rule_offsets: &[BigEndian<Offset16>],
-    rule_data_at: fn(FontData<'a>, &BigEndian<Offset16>) -> Option<FontData<'a>>,
-    first_input: fn(&FontData<'a>) -> Option<u16>,
-) -> RuleSetDigest {
-    let mut digest = RuleSetDigest::default();
-    for offset in rule_offsets {
-        let Some(data) = rule_data_at(set_data, offset) else {
-            return RuleSetDigest::full();
+/// Whether a rule's first two values can match the glyphs at `first` and `second`, or the skippable
+/// glyphs that keep a rule from matching. `Err` says which of the two failed.
+fn rule_prematch(
+    buffer: &mut Buffer,
+    data: FontData<'_>,
+    chained: bool,
+    values: &[Values<'_>; 3],
+    first: usize,
+    second: Option<usize>,
+) -> Result<(), RuleMismatch> {
+    if !chained {
+        let first_value = plain_rule_first_input(&data);
+        if !first_value.is_none_or(|v| values[1].matches(&mut buffer.info[first], v)) {
+            return Err(RuleMismatch::First(first_value));
+        }
+        let matched = second.is_none_or(|second| {
+            plain_rule_second_input(&data)
+                .is_none_or(|v| values[1].matches(&mut buffer.info[second], v))
+        });
+        return if matched {
+            Ok(())
+        } else {
+            Err(RuleMismatch::Second)
         };
-        let Some(value) = first_input(&data) else {
-            return RuleSetDigest::full();
-        };
-        digest.add(value);
     }
-    digest
+    // The full parse treats an unreadable header as an empty rule.
+    let Some(probe) = ChainRuleProbe::new(data) else {
+        return Ok(());
+    };
+    let len_p1 = probe.len_p1();
+    let mut matches_at = |index: usize, info: usize| {
+        // `index` counts from the glyph after the first.
+        if len_p1 > index + 1 {
+            probe
+                .input(index)
+                .is_some_and(|v| values[1].matches(&mut buffer.info[info], v))
+        } else {
+            let index = index + 1 - len_p1;
+            probe.lookahead_len() <= index
+                || probe
+                    .lookahead(index)
+                    .is_some_and(|v| values[2].matches(&mut buffer.info[info], v))
+        }
+    };
+    if !matches_at(0, first) {
+        return Err(RuleMismatch::First(if len_p1 > 1 {
+            probe.input(0)
+        } else {
+            None
+        }));
+    }
+    if second.is_none_or(|second| matches_at(1, second)) {
+        Ok(())
+    } else {
+        Err(RuleMismatch::Second)
+    }
 }
 
-#[inline]
-fn parse_chain_rule_at<'a>(
-    set_data: FontData<'a>,
-    off: &BigEndian<Offset16>,
-) -> Option<ParsedRule<'a>> {
-    chain_rule_data_at(set_data, off)
-        .map(|d| ParsedRule::from_chain_rule_data(d).unwrap_or_default())
+enum RuleMismatch {
+    /// The first value, when it is an input value, so the rules after it that share it are skipped.
+    First(Option<u16>),
+    Second,
 }
 
-fn apply_context_rules(
+fn apply_rules(
     ctx: &mut ApplyContext,
-    set_data: FontData<'_>,
-    rule_offsets: &[BigEndian<Offset16>],
-    match_func: impl Fn(&mut GlyphInfo, u32) -> bool,
+    set: &SequenceRuleSet<'_>,
+    chained: bool,
+    values: &[Values<'_>; 3],
     rule_set_digest: Option<RuleSetDigest>,
-    first_value: impl Fn(&mut GlyphInfo) -> u16,
 ) -> Option<()> {
     // HarfBuzz bypasses the first/second-component pre-match below for rule
     // sets of at most 4 rules, because its pre-match setup costs more than
@@ -878,275 +757,52 @@ fn apply_context_rules(
     // default-ignorables and such.
     //
     // Related: https://github.com/harfbuzz/harfbuzz/issues/4813
-    let mut skippy_iter = SkippingIterator::with_match_fn(ctx, true, Some(match_always));
+    let set_data = set.offset_data();
+    let rule_offsets = set.seq_rule_offsets();
+    let mut skippy_iter = SkippingIterator::with_values(ctx, true, &[], Values::Always);
     skippy_iter.reset(skippy_iter.buffer.idx);
-    skippy_iter.set_glyph_data(0);
     let mut unsafe_to = None;
     let mut unsafe_to1 = 0;
     let mut unsafe_to2 = 0;
-    let mut second = None;
-    let first = if skippy_iter.next(Some(&mut unsafe_to1)) {
-        let g1 = skippy_iter.index();
-        if skippy_iter.may_skip(&skippy_iter.buffer.info[g1]) != MaySkip::No {
-            // Can't use the fast path if eg. the next char is a default-ignorable
-            // or other skippable.
-            for off in rule_offsets {
-                let Some(rule) = parse_plain_rule_at(set_data, off) else {
-                    continue;
-                };
-                if rule.apply(ctx, &match_func).is_some() {
-                    return Some(());
-                }
-            }
-            return None;
-        }
-        unsafe_to1 = skippy_iter.index() + 1;
-        if !rule_offsets.is_empty()
-            && rule_set_digest.is_some_and(|digest| {
-                !digest.is_full() && !digest.may_have(first_value(&mut skippy_iter.buffer.info[g1]))
-            })
-        {
-            skippy_iter
-                .buffer
-                .unsafe_to_concat(Some(skippy_iter.buffer.idx), Some(unsafe_to1));
-            return None;
-        }
-        g1
-    } else {
-        let mut unsafe_to_concat = false;
-        for off in rule_offsets {
-            let Some(rule) = parse_plain_rule_at(set_data, off) else {
-                continue;
-            };
-            if !rule.input.is_empty() {
-                unsafe_to_concat = true;
-                continue;
-            }
-            if rule.apply(ctx, &match_func).is_some() {
-                if unsafe_to_concat {
-                    ctx.buffer
-                        .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to1));
-                }
-                return Some(());
-            }
-        }
-        if unsafe_to_concat {
-            ctx.buffer
-                .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to1));
-        }
-        return None;
-    };
-    let matched = skippy_iter.next(None);
-    let g2 = skippy_iter.index();
-    if matched {
-        second = Some(g2);
-        unsafe_to2 = skippy_iter.index() + 1;
-        if skippy_iter.may_skip(&skippy_iter.buffer.info[g2]) != MaySkip::No {
-            // Can't use the fast path if eg. the next char is a default-ignorable
-            // or other skippable.
-            for off in rule_offsets {
-                let Some(rule) = parse_plain_rule_at(set_data, off) else {
-                    continue;
-                };
-                if rule.apply(ctx, &match_func).is_some() {
-                    return Some(());
-                }
-            }
-            return None;
-        }
-    }
-    let mut i = 0;
-    while let Some(off) = rule_offsets.get(i) {
-        let Some(data) = plain_rule_data_at(set_data, off) else {
-            i += 1;
-            continue;
-        };
-        // Probe the first two input values without parsing the whole rule;
-        // most visited rules are rejected on these probes and never pay for
-        // a full parse — nor for constructing a rule table.
-        let first_value = plain_rule_first_input(&data);
-        if first_value.is_none_or(|v| match_func(&mut ctx.buffer.info[first], u32::from(v))) {
-            if second.is_none()
-                || plain_rule_second_input(&data)
-                    .is_none_or(|v| match_func(&mut ctx.buffer.info[second.unwrap()], u32::from(v)))
-            {
-                if ParsedRule::from_rule_data(data)
-                    .unwrap_or_default()
-                    .apply(ctx, &match_func)
-                    .is_some()
-                {
-                    if let Some(unsafe_to) = unsafe_to {
-                        ctx.buffer
-                            .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to));
-                    }
-                    return Some(());
-                }
-            } else {
-                unsafe_to = Some(unsafe_to2);
-            }
-            i += 1;
+    // The first two glyphs, or none when one is skippable, eg. a default-ignorable, and the rules
+    // cannot be matched ahead.
+    let glyphs = if skippy_iter.next(Some(&mut unsafe_to1)) {
+        let first = skippy_iter.index();
+        if skippy_iter.may_skip(&skippy_iter.buffer.info[first]) != MaySkip::No {
+            None
         } else {
-            if unsafe_to.is_none() {
-                unsafe_to = Some(unsafe_to1);
+            unsafe_to1 = first + 1;
+            if !rule_offsets.is_empty()
+                && rule_set_digest.is_some_and(|digest| {
+                    !digest.is_full()
+                        && !digest.may_have(values[1].class(&mut skippy_iter.buffer.info[first]))
+                })
+            {
+                ctx.buffer
+                    .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to1));
+                return None;
             }
-
-            // Skip ahead to next possible first glyph match.
-            let first_glyph_value = first_value.unwrap();
-            loop {
-                i += 1;
-                let Some(off) = rule_offsets.get(i) else {
-                    break;
-                };
-                let Some(d) = plain_rule_data_at(set_data, off) else {
-                    continue;
-                };
-                if plain_rule_first_input(&d) != Some(first_glyph_value) {
-                    break;
-                }
+            if skippy_iter.next(None) {
+                let second = skippy_iter.index();
+                unsafe_to2 = second + 1;
+                (skippy_iter.may_skip(&skippy_iter.buffer.info[second]) == MaySkip::No)
+                    .then_some((first, Some(second)))
+            } else {
+                Some((first, None))
             }
         }
-    }
-    if let Some(unsafe_to) = unsafe_to {
-        ctx.buffer
-            .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to));
-    }
-    None
-}
-
-fn apply_chain_with_sequences<
-    F1: Fn(&mut GlyphInfo, u32) -> bool,
-    F2: Fn(&mut GlyphInfo, u32) -> bool,
-    F3: Fn(&mut GlyphInfo, u32) -> bool,
->(
-    ctx: &mut ApplyContext,
-    rule: &ParsedRule<'_>,
-    match_funcs: &(F1, F2, F3),
-) -> Option<()> {
-    let input = rule.input;
-    let f3 = |info: &mut GlyphInfo, index| {
-        input
-            .get(index as usize)
-            .is_some_and(|value| match_funcs.1(info, value.get() as u32))
-    };
-
-    let mut end_index = ctx.buffer.idx;
-    let mut match_end = 0;
-
-    let input_matches = match_input(ctx, input.len() as u16, f3, &mut match_end, None);
-
-    if input_matches {
-        end_index = match_end;
-    } else {
-        ctx.buffer
-            .unsafe_to_concat(Some(ctx.buffer.idx), Some(end_index));
-        return None;
-    }
-
-    let lookahead = rule.lookahead;
-    let f2 = |info: &mut GlyphInfo, index| {
-        lookahead
-            .get(index as usize)
-            .is_some_and(|value| match_funcs.2(info, value.get() as u32))
-    };
-
-    if !match_lookahead(ctx, lookahead.len() as u16, f2, match_end, &mut end_index) {
-        ctx.buffer
-            .unsafe_to_concat(Some(ctx.buffer.idx), Some(end_index));
-        return None;
-    }
-
-    let mut start_index = ctx.buffer.out_len;
-
-    let backtrack = rule.backtrack;
-    let f1 = |info: &mut GlyphInfo, index| {
-        backtrack
-            .get(index as usize)
-            .is_some_and(|value| match_funcs.0(info, value.get() as u32))
-    };
-
-    if !match_backtrack(ctx, backtrack.len() as u16, f1, &mut start_index) {
-        ctx.buffer
-            .unsafe_to_concat_from_outbuffer(Some(start_index), Some(end_index));
-        return None;
-    }
-
-    ctx.buffer
-        .unsafe_to_break_from_outbuffer(Some(start_index), Some(end_index));
-    apply_lookup(ctx, input.len(), match_end, rule.records);
-
-    Some(())
-}
-
-// Keep this large generic matcher out of the format-specific dispatchers.
-#[inline(never)]
-fn apply_chain_context_rules<
-    F1: Fn(&mut GlyphInfo, u32) -> bool,
-    F2: Fn(&mut GlyphInfo, u32) -> bool,
-    F3: Fn(&mut GlyphInfo, u32) -> bool,
-    F4: Fn(&mut GlyphInfo) -> u16,
->(
-    ctx: &mut ApplyContext,
-    set_data: FontData<'_>,
-    rule_offsets: &[BigEndian<Offset16>],
-    match_funcs: (F1, F2, F3),
-    rule_set_digest: Option<RuleSetDigest>,
-    first_input_value: F4,
-) -> Option<()> {
-    // No small-rule-set bypass here either; see apply_context_rules.
-    //
-    // This version is optimized for speed by matching the first & second
-    // components of the rule here, instead of calling into the matching code.
-    //
-    // We use the iter_context instead of iter_input, to avoid skipping
-    // default-ignorables and such.
-    //
-    // Related: https://github.com/harfbuzz/harfbuzz/issues/4813
-    let mut skippy_iter = SkippingIterator::with_match_fn(ctx, true, Some(match_always));
-    skippy_iter.reset(skippy_iter.buffer.idx);
-    skippy_iter.set_glyph_data(0);
-    let mut unsafe_to = None;
-    let mut unsafe_to1 = 0;
-    let mut unsafe_to2 = 0;
-    let mut second = None;
-    let first = if skippy_iter.next(Some(&mut unsafe_to1)) {
-        let g1 = skippy_iter.index();
-        if skippy_iter.may_skip(&skippy_iter.buffer.info[g1]) != MaySkip::No {
-            // Can't use the fast path if eg. the next char is a default-ignorable
-            // or other skippable.
-            for off in rule_offsets {
-                let Some(rule) = parse_chain_rule_at(set_data, off) else {
-                    continue;
-                };
-                if apply_chain_with_sequences(ctx, &rule, &match_funcs).is_some() {
-                    return Some(());
-                }
-            }
-            return None;
-        }
-        unsafe_to1 = skippy_iter.index() + 1;
-        if !rule_offsets.is_empty()
-            && rule_set_digest.is_some_and(|digest| {
-                !digest.is_full()
-                    && !digest.may_have(first_input_value(&mut skippy_iter.buffer.info[g1]))
-            })
-        {
-            skippy_iter
-                .buffer
-                .unsafe_to_concat(Some(skippy_iter.buffer.idx), Some(unsafe_to1));
-            return None;
-        }
-        g1
     } else {
         let mut unsafe_to_concat = false;
         for off in rule_offsets {
-            let Some(rule) = parse_chain_rule_at(set_data, off) else {
+            let Some(data) = rule_data_at(set_data, off, chained) else {
                 continue;
             };
+            let rule = ParsedRule::parse(data, chained);
             if !rule.input.is_empty() || !rule.lookahead.is_empty() {
                 unsafe_to_concat = true;
                 continue;
             }
-            if apply_chain_with_sequences(ctx, &rule, &match_funcs).is_some() {
+            if rule.apply(ctx, chained, values) {
                 if unsafe_to_concat {
                     ctx.buffer
                         .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to1));
@@ -1160,111 +816,40 @@ fn apply_chain_context_rules<
         }
         return None;
     };
-    let matched = skippy_iter.next(None);
-    let g2 = skippy_iter.index();
-    if matched {
-        second = Some(g2);
-        unsafe_to2 = skippy_iter.index() + 1;
-        if skippy_iter.may_skip(&skippy_iter.buffer.info[g2]) != MaySkip::No {
-            // Can't use the fast path if eg. the next char is a default-ignorable
-            // or other skippable.
-            for off in rule_offsets {
-                let Some(rule) = parse_chain_rule_at(set_data, off) else {
+    // The first value of the rule before, which did not match.
+    let mut skipped = None;
+    for off in rule_offsets {
+        let Some(data) = rule_data_at(set_data, off, chained) else {
+            continue;
+        };
+        if let Some((first, second)) = glyphs {
+            // Skip ahead to next possible first glyph match.
+            if skipped.is_some() && rule_first_input(&data, chained) == skipped {
+                continue;
+            }
+            skipped = None;
+            // Probe the first two values without parsing the whole rule;
+            // most visited rules are rejected on these probes and never pay
+            // for a full parse.
+            match rule_prematch(ctx.buffer, data, chained, values, first, second) {
+                Ok(()) => {}
+                Err(RuleMismatch::First(value)) => {
+                    unsafe_to = unsafe_to.or(Some(unsafe_to1));
+                    skipped = value;
                     continue;
-                };
-                if apply_chain_with_sequences(ctx, &rule, &match_funcs).is_some() {
-                    return Some(());
+                }
+                Err(RuleMismatch::Second) => {
+                    unsafe_to = Some(unsafe_to2);
+                    continue;
                 }
             }
-            return None;
         }
-    }
-    let mut i = 0;
-    while let Some(off) = rule_offsets.get(i) {
-        let Some(data) = chain_rule_data_at(set_data, off) else {
-            i += 1;
-            continue;
-        };
-        // Probe the values the pre-match needs without parsing the whole
-        // rule; most visited rules are rejected on these probes and never
-        // pay for a full parse — nor for constructing a rule table.
-        let Some(probe) = ChainRuleProbe::new(data) else {
-            // Unreadable rule header; the full parse treats it as an empty
-            // rule, same as the parse-first code did.
-            let rule = ParsedRule::from_chain_rule_data(data).unwrap_or_default();
-            if apply_chain_with_sequences(ctx, &rule, &match_funcs).is_some() {
-                if let Some(unsafe_to) = unsafe_to {
-                    ctx.buffer
-                        .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to));
-                }
-                return Some(());
+        if ParsedRule::parse(data, chained).apply(ctx, chained, values) {
+            if let Some(unsafe_to) = unsafe_to {
+                ctx.buffer
+                    .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to));
             }
-            i += 1;
-            continue;
-        };
-        let len_p1 = probe.len_p1();
-        let matched_first = if len_p1 > 1 {
-            probe
-                .input(0)
-                .is_some_and(|v| match_funcs.1(&mut ctx.buffer.info[first], u32::from(v)))
-        } else {
-            probe.lookahead_len() == 0
-                || probe
-                    .lookahead(0)
-                    .is_some_and(|v| match_funcs.2(&mut ctx.buffer.info[first], u32::from(v)))
-        };
-        if matched_first {
-            let matched_second = if let Some(second) = second {
-                if len_p1 > 2 {
-                    probe
-                        .input(1)
-                        .is_some_and(|v| match_funcs.1(&mut ctx.buffer.info[second], u32::from(v)))
-                } else {
-                    (probe.lookahead_len() <= 2 - len_p1)
-                        || probe.lookahead(2 - len_p1).is_some_and(|v| {
-                            match_funcs.2(&mut ctx.buffer.info[second], u32::from(v))
-                        })
-                }
-            } else {
-                true
-            };
-            if matched_second {
-                let rule = ParsedRule::from_chain_rule_data(data).unwrap_or_default();
-                if apply_chain_with_sequences(ctx, &rule, &match_funcs).is_some() {
-                    if let Some(unsafe_to) = unsafe_to {
-                        ctx.buffer
-                            .unsafe_to_concat(Some(ctx.buffer.idx), Some(unsafe_to));
-                    }
-                    return Some(());
-                }
-            } else {
-                unsafe_to = Some(unsafe_to2);
-            }
-
-            i += 1;
-        } else {
-            if unsafe_to.is_none() {
-                unsafe_to = Some(unsafe_to1);
-            }
-
-            let skip_key = if len_p1 > 1 { probe.input(0) } else { None };
-            if let Some(first_glyph_value) = skip_key {
-                // Skip ahead to next possible first glyph match.
-                loop {
-                    i += 1;
-                    let Some(off) = rule_offsets.get(i) else {
-                        break;
-                    };
-                    let Some(d) = chain_rule_data_at(set_data, off) else {
-                        continue;
-                    };
-                    if chain_rule_first_input(&d) != Some(first_glyph_value) {
-                        break;
-                    }
-                }
-            } else {
-                i += 1;
-            }
+            return Some(());
         }
     }
     if let Some(unsafe_to) = unsafe_to {

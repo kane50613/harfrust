@@ -197,8 +197,9 @@ pub(crate) static EMPTY_AAT_DATA: AatData<'static> = AatData {
 
 impl<'a> AatData<'a> {
     pub fn from_tables(font: &impl TableProvider<'a>, cache: &'a AatCache) -> Self {
-        let morx = cache
-            .has_morx_from_tables
+        // Without `aat` the cache has none of these tables.
+        let aat = cfg!(feature = "aat");
+        let morx = (aat && cache.has_morx_from_tables)
             .then(|| font.morx().ok())
             .flatten()
             .map(|morx| {
@@ -208,8 +209,7 @@ impl<'a> AatData<'a> {
                     cache.morx_descriptors.as_slice(),
                 )
             });
-        let mort = cache
-            .has_mort_from_tables
+        let mort = (aat && cache.has_mort_from_tables)
             .then(|| font.mort().ok())
             .flatten()
             .map(|mort| {
@@ -219,20 +219,19 @@ impl<'a> AatData<'a> {
                     cache.mort_descriptors.as_slice(),
                 )
             });
-        let ankr = cache.has_ankr.then(|| font.ankr().ok()).flatten();
+        let ankr = (aat && cache.has_ankr).then(|| font.ankr().ok()).flatten();
         let kern = cache
             .has_kern
             .then(|| font.kern().ok())
             .flatten()
             .map(|table| (table, cache.kern.as_slice()));
-        let kerx = cache
-            .has_kerx
+        let kerx = (aat && cache.has_kerx)
             .then(|| font.kerx().ok())
             .flatten()
             .map(|table| (table, cache.kerx.as_slice()));
-        let trak = cache.has_trak.then(|| font.trak().ok()).flatten();
-        let feat = cache.has_feat.then(|| font.feat().ok()).flatten();
-        let ltag = cache.has_ltag.then(|| font.ltag().ok()).flatten();
+        let trak = (aat && cache.has_trak).then(|| font.trak().ok()).flatten();
+        let feat = (aat && cache.has_feat).then(|| font.feat().ok()).flatten();
+        let ltag = (aat && cache.has_ltag).then(|| font.ltag().ok()).flatten();
         Self {
             safe_to_break: Some(&cache.safe_to_break),
             morx,

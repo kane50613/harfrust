@@ -1,10 +1,10 @@
-use crate::buffer::GlyphInfo;
 use crate::ot::apply::ApplyContext;
 use crate::ot::apply::{
-    ligate_input, match_always, match_glyph, match_input, Apply, LigatureSubstFormat1Cache,
-    LigatureSubstFormat1SmallCache, MaySkip, SkippingIterator, SubtableExternalCache,
-    SubtableExternalCacheMode, WouldApply, WouldApplyContext,
+    ligate_input, match_input, Apply, LigatureSubstFormat1Cache, LigatureSubstFormat1SmallCache,
+    MaySkip, SkippingIterator, SubtableExternalCache, SubtableExternalCacheMode, Values,
+    WouldApply, WouldApplyContext,
 };
+use crate::ot::contextual::read_values;
 use crate::ot::{coverage_index, coverage_index_cached, CoverageInfo};
 use crate::set_digest::SetDigest;
 use alloc::boxed::Box;
@@ -32,23 +32,18 @@ impl Apply for Ligature<'_> {
     fn apply(&self, ctx: &mut ApplyContext) -> Option<()> {
         // Special-case to make it in-place and not consider this
         // as a "ligated" substitution.
-        let components = self.component_glyph_ids();
+        let components = read_values(self.offset_data(), self.component_glyph_ids_byte_range());
         if components.is_empty() {
             ctx.replace_glyph(self.ligature_glyph().into());
             Some(())
         } else {
-            let f = |info: &mut GlyphInfo, index| {
-                let value = components.get(index as usize).unwrap().get().to_u32();
-                match_glyph(info, value)
-            };
-
             let mut match_end = 0;
             let mut total_component_count = 0;
 
             if !match_input(
                 ctx,
-                components.len() as u16,
-                f,
+                components,
+                Values::Glyph,
                 &mut match_end,
                 Some(&mut total_component_count),
             ) {
@@ -90,7 +85,7 @@ impl ApplyLigatureSet for LigatureSet<'_> {
         let slow_path = if ligatures.len() <= 1 {
             true
         } else {
-            let mut iter = SkippingIterator::with_match_fn(ctx, true, Some(match_always));
+            let mut iter = SkippingIterator::with_values(ctx, true, &[], Values::Always);
             iter.reset(iter.buffer.idx);
             let matched = iter.next(Some(&mut unsafe_to));
             if !matched {

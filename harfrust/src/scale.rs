@@ -68,11 +68,17 @@ impl Scale {
     /// (`roundf(v * scale / upem)`).
     #[inline(always)]
     pub(crate) fn scale_x_f(&self, x: f32) -> i32 {
+        if cfg!(feature = "default-options") {
+            return x.round() as i32;
+        }
         (x * self.x_multf).round() as i32
     }
 
     #[inline(always)]
     pub(crate) fn scale_y_f(&self, y: f32) -> i32 {
+        if cfg!(feature = "default-options") {
+            return y.round() as i32;
+        }
         (y * self.y_multf).round() as i32
     }
 
@@ -107,6 +113,9 @@ impl Scale {
 
     #[inline(always)]
     fn scale_by_mult(value: i32, mult: i64) -> i32 {
+        if cfg!(feature = "default-options") {
+            return value;
+        }
         ((i64::from(value) * mult + 32768) >> 16) as i32
     }
 }

@@ -1,3 +1,6 @@
+use crate::once::Once;
+use alloc::vec::Vec;
+
 // FLAG macro in harfbuzz.
 #[inline]
 pub const fn rb_flag(x: u32) -> u32 {
@@ -65,6 +68,60 @@ pub const fn HB_CODEPOINT_DECODE3_11_7_14_2(v: u32) -> u32 {
 #[allow(non_snake_case, dead_code)]
 pub const fn HB_CODEPOINT_DECODE3_11_7_14_3(v: u32) -> u32 {
     v & 0x3FFF
+}
+
+/// The value of each range of code points in a table: how long the ranges are, and their values.
+pub(crate) struct Ranges {
+    lengths: &'static [u8],
+    values: &'static [u8],
+    ends: Once<Vec<u32>>,
+}
+
+impl Ranges {
+    pub const fn new(lengths: &'static [u8], values: &'static [u8]) -> Self {
+        Self {
+            lengths,
+            values,
+            ends: Once::new(),
+        }
+    }
+
+    /// The value of the range `c` is in, none past the last one.
+    pub fn get(&self, c: u32) -> Option<u8> {
+        let ends = self.ends.get_or_init(|| {
+            let mut data = self.lengths;
+            let mut end = 0;
+            let mut ends = Vec::with_capacity(self.values.len());
+
+            while !data.is_empty() {
+                end += read_delta(&mut data);
+                ends.push(end);
+            }
+            ends
+        });
+
+        self.values
+            .get(ends.partition_point(|&end| end <= c))
+            .copied()
+    }
+}
+
+/// What `mapping` maps `c` to, or 0. It has the distances between the code points it maps, in
+/// order, and between what it maps them to, whose lowest bit is the sign.
+pub(crate) fn read_mapping(mut mapping: &[u8], c: u32) -> u32 {
+    let mut key = 0;
+    let mut value = 0_u32;
+
+    while !mapping.is_empty() {
+        key += read_delta(&mut mapping);
+        let delta = read_delta(&mut mapping);
+
+        value = value.wrapping_add((delta >> 1) ^ 0u32.wrapping_sub(delta & 1));
+        if key == c {
+            return value;
+        }
+    }
+    0
 }
 
 /// Reads one unsigned LEB128 value from a generated table.

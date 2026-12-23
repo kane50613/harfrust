@@ -46,8 +46,23 @@ pub enum ArabicJoiningType {
     X = 7, // means: use general-category to choose between U or T.
 }
 
+impl ArabicJoiningType {
+    pub(crate) fn of(u: Codepoint) -> Self {
+        match shaper_tables::ARABIC_JOINING.get(u) {
+            Some(0) => Self::U,
+            Some(1) => Self::L,
+            Some(2) => Self::R,
+            Some(3) => Self::D,
+            Some(4) => Self::GroupAlaph,
+            Some(5) => Self::GroupDalathRish,
+            Some(6) => Self::T,
+            _ => Self::X,
+        }
+    }
+}
+
 fn get_joining_type(u: Codepoint, gc: GeneralCategory) -> ArabicJoiningType {
-    let j_type = arabic_table::joining_type(u);
+    let j_type = ArabicJoiningType::of(u);
     if j_type != ArabicJoiningType::X {
         return j_type;
     }

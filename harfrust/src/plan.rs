@@ -1,6 +1,6 @@
 use alloc::boxed::Box;
+use alloc::vec::Vec;
 use core::any::Any;
-use smallvec::SmallVec;
 
 use crate::aat::map::AatMap;
 use crate::ot::shaper::OtShaper;
@@ -44,7 +44,7 @@ pub struct ShapePlan {
     pub(crate) apply_morx: bool,
     pub(crate) apply_trak: bool,
 
-    pub(crate) user_features: SmallVec<[Feature; 4]>,
+    pub(crate) user_features: Vec<Feature>,
 }
 
 impl ShapePlan {

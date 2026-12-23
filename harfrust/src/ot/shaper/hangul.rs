@@ -190,7 +190,7 @@ fn preprocess_text_hangul(_: &ShapePlan, font: &ShaperFont<'_, '_>, buffer: &mut
             } else {
                 // No valid syllable as base for tone mark; try to insert dotted circle.
                 if !buffer
-                    .flags
+                    .flags()
                     .contains(BufferFlags::DO_NOT_INSERT_DOTTED_CIRCLE)
                     && font.has_glyph(0x25CC)
                 {

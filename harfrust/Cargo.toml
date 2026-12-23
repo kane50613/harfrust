@@ -29,6 +29,10 @@ default = ["std", "aat", "arabic_fallback"]
 aat = []
 # Rejects vertical shaping and omits the vertical metric callbacks from horizontal runs.
 horizontal-only = []
+# Fixes the options of a buffer and a font at their defaults: no buffer flags, clusters kept by
+# grapheme, invisible glyphs drawn as the space glyph, and positions in font units. The setters are
+# left out.
+default-options = []
 # Leaves glyph extents to `FontFuncs::glyph_extents`, and omits the code that reads them from the
 # font's own tables. Fallback mark positioning needs them.
 caller-extents = []

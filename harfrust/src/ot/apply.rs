@@ -3,6 +3,7 @@
 use super::buffer::GlyphInfo;
 use super::buffer::{Buffer, GlyphPropsFlags};
 use super::cache::Cache;
+use super::glyph_class_cached;
 use super::layout::*;
 use super::lookup_flags;
 use super::set_digest::SetDigest;
@@ -12,24 +13,95 @@ use crate::ot::{ClassDefInfo, CoverageInfo};
 use crate::unicode::GeneralCategory;
 use crate::Scale;
 use alloc::boxed::Box;
-use read_fonts::tables::layout::SequenceLookupRecord;
-use read_fonts::types::GlyphId;
+use read_fonts::tables::layout::{ClassDef, CoverageTable, SequenceLookupRecord};
+use read_fonts::types::{BigEndian, GlyphId, Offset16};
+use read_fonts::{FontData, ResolveOffset};
 
 pub(crate) type MatchPositions = smallvec::SmallVec<[u32; 8]>;
 
-/// Value represents glyph id.
-pub fn match_glyph(info: &mut GlyphInfo, value: u32) -> bool {
-    info.glyph_id == value
+/// What the values of a sequence stand for, and so how a glyph matches one.
+#[derive(Clone, Copy)]
+pub(crate) enum Values<'a> {
+    /// No value to match, which leaves a skippable glyph skipped.
+    Any,
+    /// Every glyph matches, a skippable one too.
+    Always,
+    /// Glyph ids.
+    Glyph,
+    /// Offsets of coverage tables from the start of the data.
+    Coverage(FontData<'a>),
+    /// Classes of a definition.
+    ClassDef(&'a ClassDef<'a>),
+    /// Classes of a definition in the data, kept in a cache.
+    Class(&'a ClassDefInfo, FontData<'a>, ClassCache<'a>),
 }
 
-pub fn match_always(_info: &mut GlyphInfo, _value: u32) -> bool {
-    true
+/// Whether the coverage table at `offset` has the glyph. Inlined, since most subtables of a chained
+/// context stop here.
+#[inline(always)]
+pub(crate) fn is_covered(data: FontData<'_>, offset: u16, glyph: GlyphId) -> bool {
+    Offset16::new(offset)
+        .resolve::<CoverageTable>(data)
+        .is_ok_and(|coverage| coverage.get(glyph).is_some())
+}
+
+/// Where the classes of glyphs are kept.
+#[derive(Clone, Copy)]
+pub(crate) enum ClassCache<'a> {
+    None,
+    /// By glyph id.
+    Glyphs(&'a MappingCache),
+    /// In the bits of a glyph's syllable that `limit` covers from `shift` on, which hold `limit`
+    /// until the class is known, and for a class they have no room for.
+    Syllable {
+        shift: u8,
+        limit: u8,
+    },
+}
+
+impl Values<'_> {
+    /// The class of a glyph, 0 when the values are not classes.
+    pub fn class(&self, info: &mut GlyphInfo) -> u16 {
+        let (class_def, data, cache) = match self {
+            Self::ClassDef(class_def) => return class_def.get(info.as_glyph()),
+            Self::Class(class_def, data, cache) => (class_def, data, cache),
+            _ => return 0,
+        };
+        let glyph = info.as_glyph();
+        match *cache {
+            ClassCache::None => class_def.class(data, glyph),
+            ClassCache::Glyphs(cache) => {
+                glyph_class_cached(|glyph| class_def.class(data, glyph), glyph, cache)
+            }
+            ClassCache::Syllable { shift, limit } => {
+                let class = info.syllable() >> shift & limit;
+                if class < limit {
+                    return u16::from(class);
+                }
+                let class = class_def.class(data, glyph);
+                if class < u16::from(limit) {
+                    info.set_syllable(info.syllable() & !(limit << shift) | (class as u8) << shift);
+                }
+                class
+            }
+        }
+    }
+
+    pub fn matches(&self, info: &mut GlyphInfo, value: u16) -> bool {
+        match self {
+            Self::Any => false,
+            Self::Always => true,
+            Self::Glyph => info.glyph_id == u32::from(value),
+            Self::Coverage(data) => is_covered(*data, value, info.as_glyph()),
+            Self::ClassDef(_) | Self::Class(..) => self.class(info) == value,
+        }
+    }
 }
 
 pub fn match_input(
     ctx: &mut ApplyContext,
-    input_len: u16,
-    match_func: impl Fn(&mut GlyphInfo, u32) -> bool,
+    input: &[BigEndian<u16>],
+    values: Values<'_>,
     end_position: &mut usize,
     p_total_component_count: Option<&mut u8>,
 ) -> bool {
@@ -62,7 +134,7 @@ pub fn match_input(
         MaySkip,
     }
 
-    let count = usize::from(input_len) + 1;
+    let count = input.len() + 1;
 
     if count == 1 {
         *end_position = ctx.buffer.idx + 1;
@@ -79,9 +151,8 @@ pub fn match_input(
     }
     ctx.match_positions_len = count;
 
-    let mut iter = SkippingIterator::with_match_fn(ctx, false, Some(match_func));
+    let mut iter = SkippingIterator::with_values(ctx, false, input, values);
     iter.reset(iter.buffer.idx);
-    iter.set_glyph_data(0);
 
     let first = *iter.buffer.cur(0);
     let first_lig_id = first.lig_id();
@@ -159,20 +230,19 @@ pub fn match_input(
 
 pub fn match_backtrack(
     ctx: &mut ApplyContext,
-    backtrack_len: u16,
-    match_func: impl Fn(&mut GlyphInfo, u32) -> bool,
+    backtrack: &[BigEndian<u16>],
+    values: Values<'_>,
     match_start: &mut usize,
 ) -> bool {
-    if backtrack_len == 0 {
+    if backtrack.is_empty() {
         *match_start = ctx.buffer.backtrack_len();
         return true;
     }
 
-    let mut iter = SkippingIterator::with_match_fn(ctx, true, Some(match_func));
+    let mut iter = SkippingIterator::with_values(ctx, true, backtrack, values);
     iter.reset_back(iter.buffer.backtrack_len());
-    iter.set_glyph_data(0);
 
-    for _ in 0..backtrack_len {
+    for _ in backtrack {
         let mut unsafe_from = 0;
         if !iter.prev(Some(&mut unsafe_from)) {
             *match_start = unsafe_from;
@@ -186,12 +256,12 @@ pub fn match_backtrack(
 
 pub fn match_lookahead(
     ctx: &mut ApplyContext,
-    lookahead_len: u16,
-    match_func: impl Fn(&mut GlyphInfo, u32) -> bool,
+    lookahead: &[BigEndian<u16>],
+    values: Values<'_>,
     start_index: usize,
     end_index: &mut usize,
 ) -> bool {
-    if lookahead_len == 0 {
+    if lookahead.is_empty() {
         *end_index = start_index;
         return true;
     }
@@ -199,11 +269,10 @@ pub fn match_lookahead(
     // Function should always be called with a non-zero starting index
     // c.f. https://github.com/harfbuzz/rustybuzz/issues/142
     debug_assert!(start_index >= 1);
-    let mut iter = SkippingIterator::with_match_fn(ctx, true, Some(match_func));
+    let mut iter = SkippingIterator::with_values(ctx, true, lookahead, values);
     iter.reset(start_index - 1);
-    iter.set_glyph_data(0);
 
-    for _ in 0..lookahead_len {
+    for _ in lookahead {
         let mut unsafe_to = 0;
         if !iter.next(Some(&mut unsafe_to)) {
             *end_index = unsafe_to;
@@ -220,13 +289,6 @@ pub enum MatchResult {
     Match,
     NotMatch,
     Skip,
-}
-
-#[derive(PartialEq, Eq, Copy, Clone)]
-enum MayMatch {
-    No,
-    Yes,
-    Maybe,
 }
 
 #[derive(PartialEq, Eq, Copy, Clone)]
@@ -267,30 +329,6 @@ impl Matcher {
         }
     }
 
-    fn may_match(
-        &self,
-        info: &mut GlyphInfo,
-        glyph_data: u32,
-        match_func: Option<&impl Fn(&mut GlyphInfo, u32) -> bool>,
-        syllable: u8,
-    ) -> MayMatch {
-        if (info.mask & self.mask) == 0
-            || (self.per_syllable && syllable != 0 && syllable != info.syllable())
-        {
-            return MayMatch::No;
-        }
-
-        if let Some(match_func) = match_func {
-            return if match_func(info, glyph_data) {
-                MayMatch::Yes
-            } else {
-                MayMatch::No
-            };
-        }
-
-        MayMatch::Maybe
-    }
-
     #[inline(always)]
     fn may_skip(&self, info: &GlyphInfo, ot: &OtData, lookup_props: u32) -> MaySkip {
         if !check_glyph_property(ot, info, lookup_props) {
@@ -309,68 +347,36 @@ impl Matcher {
     }
 }
 
-#[inline(always)]
-fn match_info<F: Fn(&mut GlyphInfo, u32) -> bool>(
-    matcher: &Matcher,
-    info: &mut GlyphInfo,
-    ot: &OtData,
-    lookup_props: u32,
-    glyph_data: u32,
-    match_func: Option<&F>,
-    syllable: u8,
-) -> MatchResult {
-    let skip = matcher.may_skip(info, ot, lookup_props);
-
-    if skip == MaySkip::Yes {
-        return MatchResult::Skip;
-    }
-
-    let _match = matcher.may_match(info, glyph_data, match_func, syllable);
-
-    if _match == MayMatch::Yes || (_match == MayMatch::Maybe && skip == MaySkip::No) {
-        return MatchResult::Match;
-    }
-
-    if skip == MaySkip::No {
-        return MatchResult::NotMatch;
-    }
-
-    MatchResult::Skip
-}
-
 // In harfbuzz, skipping iterator works quite differently than it works here. In harfbuzz,
 // hb_ot_apply_context contains a skipping iterator that itself contains references to font
 // and buffer, meaning that we multiple borrows issue. Due to ownership rules in Rust,
 // we cannot copy this approach. Because of this, we basically create a new skipping iterator
 // when needed, and we do not have `init` method that exist in harfbuzz. This has a performance
 // cost, and makes backporting related changes very hard, but it seems unavoidable, unfortunately.
-pub struct SkippingIterator<'f, 'c, F> {
+pub struct SkippingIterator<'f, 'c> {
     pub(crate) buffer: &'c mut Buffer,
     ot: &'c OtData<'f>,
     matcher: &'c Matcher,
     match_positions: &'c mut MatchPositions,
     buf_len: usize,
-    glyph_data: u32,
+    /// The values left to match.
+    sequence: &'c [BigEndian<u16>],
+    values: Values<'c>,
     pub(crate) buf_idx: usize,
-    match_func: Option<F>,
     lookup_props: u32,
     syllable: u8,
 }
 
-impl<'f, 'c> SkippingIterator<'f, 'c, fn(&mut GlyphInfo, u32) -> bool> {
+impl<'f, 'c> SkippingIterator<'f, 'c> {
     pub fn new(ctx: &'c mut ApplyContext<'f>, context_match: bool) -> Self {
-        Self::with_match_fn(ctx, context_match, None)
+        Self::with_values(ctx, context_match, &[], Values::Any)
     }
-}
 
-impl<'f, 'c, F> SkippingIterator<'f, 'c, F>
-where
-    F: Fn(&mut GlyphInfo, u32) -> bool,
-{
-    pub fn with_match_fn(
+    pub(crate) fn with_values(
         ctx: &'c mut ApplyContext<'f>,
         context_match: bool,
-        match_fn: Option<F>,
+        sequence: &'c [BigEndian<u16>],
+        values: Values<'c>,
     ) -> Self {
         let matcher = if context_match {
             &ctx.context_matcher
@@ -381,11 +387,11 @@ where
         SkippingIterator {
             buffer: ctx.buffer,
             ot: ctx.layout.ot,
-            glyph_data: 0,
+            sequence,
+            values,
             buf_len,
             buf_idx: 0,
             matcher,
-            match_func: match_fn,
             match_positions: &mut ctx.match_positions,
             lookup_props: matcher.lookup_props,
             syllable: 0,
@@ -399,14 +405,6 @@ where
         }
 
         self.match_positions[idx] = position as u32;
-    }
-
-    pub fn set_glyph_data(&mut self, glyph_data: u32) {
-        self.glyph_data = glyph_data;
-    }
-
-    fn advance_glyph_data(&mut self) {
-        self.glyph_data += 1;
     }
 
     pub fn set_lookup_props(&mut self, lookup_props: u32) {
@@ -426,7 +424,6 @@ where
 
             match self.match_at(self.buf_idx) {
                 MatchResult::Match => {
-                    self.advance_glyph_data();
                     return true;
                 }
                 MatchResult::NotMatch => {
@@ -450,23 +447,12 @@ where
     #[inline]
     pub fn prev(&mut self, unsafe_from: Option<&mut usize>) -> bool {
         let stop: usize = 0;
-        let start = self.buf_idx;
-        let out_info = &mut self.buffer.out_info_mut()[..start];
 
         while self.buf_idx > stop {
             self.buf_idx -= 1;
 
-            match match_info(
-                self.matcher,
-                &mut out_info[self.buf_idx],
-                self.ot,
-                self.lookup_props,
-                self.glyph_data,
-                self.match_func.as_ref(),
-                self.syllable,
-            ) {
+            match self.match_info(true, self.buf_idx) {
                 MatchResult::Match => {
-                    self.advance_glyph_data();
                     return true;
                 }
                 MatchResult::NotMatch => {
@@ -511,18 +497,46 @@ where
         self.matcher.may_skip(info, self.ot, self.lookup_props)
     }
 
-    #[inline]
     pub fn match_at(&mut self, idx: usize) -> MatchResult {
-        let info = &mut self.buffer.info[idx];
-        match_info(
-            self.matcher,
-            info,
-            self.ot,
-            self.lookup_props,
-            self.glyph_data,
-            self.match_func.as_ref(),
-            self.syllable,
-        )
+        self.match_info(false, idx)
+    }
+
+    /// Matches the glyph at `idx`, in the output when `out`, and moves on to the next value when it
+    /// does.
+    #[inline(always)]
+    fn match_info(&mut self, out: bool, idx: usize) -> MatchResult {
+        let info = if out {
+            &mut self.buffer.out_info_mut()[idx]
+        } else {
+            &mut self.buffer.info[idx]
+        };
+        let skip = self.matcher.may_skip(info, self.ot, self.lookup_props);
+
+        if skip == MaySkip::Yes {
+            return MatchResult::Skip;
+        }
+
+        let matched = (info.mask & self.matcher.mask) != 0
+            && !(self.matcher.per_syllable
+                && self.syllable != 0
+                && self.syllable != info.syllable())
+            && match self.values {
+                Values::Any => skip == MaySkip::No,
+                Values::Always => true,
+                values => self
+                    .sequence
+                    .first()
+                    .is_some_and(|value| values.matches(info, value.get())),
+            };
+
+        if matched {
+            self.sequence = self.sequence.get(1..).unwrap_or_default();
+            MatchResult::Match
+        } else if skip == MaySkip::No {
+            MatchResult::NotMatch
+        } else {
+            MatchResult::Skip
+        }
     }
 }
 
@@ -751,24 +765,19 @@ pub(crate) struct PairPosFormat2SmallCache {
     pub second: ClassDefInfo,
 }
 
+/// The cache of a context subtable in format 2. One that is not chained has no backtrack or
+/// lookahead classes.
 pub(crate) struct ContextFormat2Cache {
-    pub coverage: CoverageInfo,
-    pub input: ClassDefInfo,
-    pub coverage_cache: BinaryCache,
-    pub rule_sets: Box<[RuleSetDigest]>,
-}
-
-pub(crate) struct ChainContextFormat2Cache {
     pub coverage: CoverageInfo,
     pub backtrack: ClassDefInfo,
     pub input: ClassDefInfo,
     pub lookahead: ClassDefInfo,
     pub coverage_cache: BinaryCache,
-    pub class_caches: Option<Box<ChainContextClassCaches>>,
+    pub class_caches: Option<Box<ContextClassCaches>>,
     pub rule_sets: Box<[RuleSetDigest]>,
 }
 
-pub(crate) struct ChainContextClassCaches {
+pub(crate) struct ContextClassCaches {
     pub input: MappingCache,
     pub lookahead: MappingCache,
 }
@@ -804,7 +813,6 @@ pub(crate) enum SubtableExternalCache {
     PairPosFormat2Cache(Box<PairPosFormat2Cache>),
     PairPosFormat2SmallCache(PairPosFormat2SmallCache),
     ContextFormat2Cache(Box<ContextFormat2Cache>),
-    ChainContextFormat2Cache(Box<ChainContextFormat2Cache>),
 }
 
 /// Apply a lookup.

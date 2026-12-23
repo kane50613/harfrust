@@ -16,94 +16,6 @@
 #![allow(unused_parens)]
 #![allow(clippy::unnecessary_cast, clippy::unreadable_literal, clippy::double_parens)]
 
-use crate::unicode::Codepoint;
-
-use super::arabic::ArabicJoiningType::{self, D, GroupAlaph, GroupDalathRish, L, R, T, U, X};
-
-#[allow(dead_code, non_upper_case_globals, clippy::allow_attributes_without_reason, missing_docs)]
-pub(crate) static arabic_joining_u8: [u8; 749]=
-[
-    0, 16,  2,  0,  0,  0,  3,  0,  4,  0,  0,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  5,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    0,  0, 96,135,  9,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 10,  0,  0,  0,  0,  0,
-    0,  0,  0,  8, 16, 24, 32, 40, 48,  0, 56,  0, 64, 72, 80,  0,
-    0,  0,  0, 88, 96,104,  0,  0,  0,  0,  0,112,120,  0,  0,  0,
-    0,  0,  0,  0,128,  0,  0,  0,  0,  0,  0,  0,  0,  0,136,  0,
-    0,144,  0,  0,  0,  0,  0,152,  0,  0,  0,  0,  0,  0,160,168,
-  176,184,192,  0,  0,200,208,  0,  0,  0,  0,  0,  0,  0,  0,216,
-  224,  0,  0,  0,  0,  0,  0,  0,  0,  8,  9,  0,  0, 10, 11, 12,
-    1,  1, 13,  0,  0,  0, 14, 15,  1,  1,  2,  2,  4,  1,  1,  1,
-    1, 16, 17, 18,  3,  0, 19,  0, 20,  0, 21, 22, 23,  1, 24,  0,
-    0,  0, 25,  1, 26,  1, 27, 28,  4,  0, 29,  1,  1,  1, 30,  0,
-   31, 32,  5, 33, 34, 35, 36,  2,  2, 37, 38,  6,  0,  1, 39, 40,
-    5,  1,  7,  0,  0, 41,  0,  0,  0, 42, 43,  0,  0,  1,  1,  1,
-    1,  1,  1,  1,  1,  1,  1,  1,  7, 44,  1,  1,  1,  1, 45,  0,
-    0,  0, 46,  0,  0,  0, 47,  0,  0,  0,  0,  0,  0, 48,  6,  0,
-    0,  1,  1,  1,  1,  1,  1, 49,  0, 50, 51, 52, 53, 54, 55,  0,
-    0, 56, 57, 58,  0,  0, 59,  0,  0, 60,  1,  1,  1, 61,  0,  0,
-    0, 62,  0,  0, 63, 64, 65,  0,  0,  0,  0,  0,  0,  0,  0, 66,
-    1, 67,  0, 68,  0,  0,  0, 69,  1, 70,  0,  0,  0,  0,  0, 71,
-   72, 73, 74,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    3,  0,  3,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  1,  1,  1,
-    1, 75, 76,  0,  0,  0,  0,  0,  0,119,119,119,119, 51, 51, 51,
-   51, 34, 34, 34, 34,119,119,  7,119, 34, 51, 51, 51, 35, 51, 51,
-   51,  0,119,119,119,115,119,119,119,  0,  0,  0,119,112,  7,119,
-  119,  3, 34, 34, 35, 35, 51, 51, 35, 34, 50, 51, 51, 50,115,119,
-  119,119,119,119, 51, 39, 34, 32, 34, 50, 35, 34, 34, 34, 34, 35,
-   35, 51, 34, 39,119,119,119,119, 34,119, 51,115, 55,119,119,119,
-  103,116, 51, 83, 37, 34, 51, 51, 50, 50, 53, 50, 83,119,119, 39,
-   51, 35, 34, 51, 51, 51, 35, 50, 51, 35, 35, 50, 51,119, 51, 51,
-   51, 51,115,119,119,119,115,119,119, 50, 51, 51, 34, 51, 51, 50,
-   34,114,119,119,119,  3, 51, 51, 32, 35,114,119,119, 34, 50, 51,
-    3, 48, 51, 51, 50, 51, 34,  2, 50, 35, 50, 51, 51,119,112,119,
-  119,119,119,119, 48,119,115,119,112,  0,  0, 96, 54,115,115,119,
-  119,119,119, 48,119,119,119,119,  7,119,119,119,  0, 51,  1,119,
-  119, 51, 51, 35, 32, 32,  2, 16, 34, 34, 50, 51, 19, 51, 51, 35,
-   51, 35,  0,114,119,119, 55, 51, 35, 35, 35, 34, 51, 35, 51, 50,
-   34, 35,119,119,119, 39, 34, 50,  3, 49, 51, 51, 51, 51, 50,119,
-  119,119, 50,115, 51, 23, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
-  113, 51, 35, 51, 51, 51, 51,  3,119, 55, 51,114,119, 51, 51, 34,
-   51, 51,119,119,119,  3, 51, 34,  2, 35, 50, 35, 51, 48, 34,  3,
-    0, 32, 19,119,119, 51, 51,119,119,119,103,119,119,
-];
-
-#[allow(dead_code, unused_parens, trivial_numeric_casts, clippy::allow_attributes_without_reason, clippy::unseparated_literal_suffix, clippy::double_parens, clippy::unnecessary_cast)]
-#[inline(always)]
-fn arabic_joining_b4 (a: &[u8], i: usize) -> u8
-{
-  (a[i>>1]>>((i&1)<<2))&15
-}
-#[allow(dead_code, unused_parens, trivial_numeric_casts, clippy::allow_attributes_without_reason, clippy::unseparated_literal_suffix, clippy::double_parens, clippy::unnecessary_cast, missing_docs)]
-#[inline]
-pub(crate) fn arabic_joining_joining_type_u8 (u: usize) -> u8
-{
-  /* packtab: [2^4,2^3,2^3,2^3] */
-  if u<125260usize { (arabic_joining_b4(&arabic_joining_u8[441usize..],(((arabic_joining_u8[209usize+(((arabic_joining_u8[123usize+((((arabic_joining_b4(&arabic_joining_u8,(((((((u)>>3))>>3))>>3) as usize) as usize)) as usize)<<3) as usize+((((((u)>>3))>>3))&7) as usize) as usize]) as usize) as usize+((((u)>>3))&7) as usize) as usize]) as usize)<<3) as usize+((u)&7) as usize)) as u8 } else { 7 }
-}
-
-#[inline]
-pub(crate) fn joining_type (u: Codepoint) -> ArabicJoiningType
-{
-  match arabic_joining_joining_type_u8 (u as usize) {
-    0 => U,
-    1 => L,
-    2 => R,
-    3 => D,
-    4 => GroupAlaph,
-    5 => GroupDalathRish,
-    6 => T,
-    7 => X,
-    _ => unreachable! (),
-  }
-}
-
-
-#[cfg(feature = "arabic_fallback")]
 pub(crate) const SHAPING_TABLE: &[(u16, [u16; 4])] = &[
     (0x0621, [0x0000, 0x0000, 0x0000, 0xFE80]),
     (0x0622, [0x0000, 0x0000, 0xFE82, 0xFE81]),
@@ -183,14 +95,12 @@ pub(crate) const SHAPING_TABLE: &[(u16, [u16; 4])] = &[
     (0x06D3, [0x0000, 0x0000, 0xFBB1, 0xFBB0]),
 ];
 
-#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_3_TABLE: &[([u16; 3], u16)] = &[
     ([0xFEDF, 0xFEE4, 0xFEA4], 0xFD88),
     ([0xFEDF, 0xFEE0, 0xFEEA], 0xF201),
     ([0xFEDF, 0xFEE4, 0xFEA0], 0xF211),
 ];
 
-#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_TABLE: &[([u16; 2], u16)] = &[
     ([0xFE91, 0xFEE2], 0xFC08),
     ([0xFE91, 0xFEE4], 0xFC9F),
@@ -252,7 +162,6 @@ pub(crate) const LIGATURE_TABLE: &[([u16; 2], u16)] = &[
     ([0xFEF4, 0xFEE6], 0xFC94),
 ];
 
-#[cfg(feature = "arabic_fallback")]
 pub(crate) const LIGATURE_MARK_TABLE: &[([u16; 2], u16)] = &[
     ([0x0651, 0x064C], 0xFC5E),
     ([0x0651, 0x064E], 0xFC60),

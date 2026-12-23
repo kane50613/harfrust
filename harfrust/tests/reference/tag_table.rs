@@ -1687,7 +1687,7 @@ pub(crate) static OPEN_TYPE_LANGUAGES: &[LangTag] = &[
 ];
 
 /// Converts a multi-subtag BCP 47 language tag to language tags.
-pub fn tags_from_complex_language(language: &str, tags: &mut smallvec::SmallVec<[Tag; 3]>) -> bool {
+pub fn tags_from_complex_language(language: &str, tags: &mut alloc::vec::Vec<Tag>) -> bool {
     if subtag_matches(language, "-fonnapa") {
         // Undetermined; North American Phonetic Alphabet
         tags.push(Tag::new(b"APPH")); // Phonetic transcription—Americanist conventions

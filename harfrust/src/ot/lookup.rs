@@ -3,6 +3,7 @@ use crate::{
         Apply, ApplyContext, SubtableExternalCache, SubtableExternalCacheMode, WouldApply,
         WouldApplyContext,
     },
+    ot::contextual::RuleSets,
     ot::layout::LayoutTableKind,
     set_digest::SetDigest,
     GlyphInfo,
@@ -12,21 +13,21 @@ use read_fonts::{
     tables::{
         gpos::{
             CursivePosFormat1, Gpos, MarkBasePosFormat1, MarkLigPosFormat1, MarkMarkPosFormat1,
-            PairPos, PairPosFormat1, PairPosFormat2, SinglePos, SinglePosFormat1, SinglePosFormat2,
+            PairPosFormat1, PairPosFormat2, SinglePosFormat1, SinglePosFormat2,
         },
         gsub::{
             AlternateSubstFormat1, ExtensionSubstFormat1, Gsub, LigatureSubstFormat1,
-            MultipleSubstFormat1, ReverseChainSingleSubstFormat1, SingleSubst, SingleSubstFormat1,
+            MultipleSubstFormat1, ReverseChainSingleSubstFormat1, SingleSubstFormat1,
             SingleSubstFormat2,
         },
         layout::{
-            ChainedSequenceContext, ChainedSequenceContextFormat1, ChainedSequenceContextFormat2,
+            ChainedSequenceContextFormat1, ChainedSequenceContextFormat2,
             ChainedSequenceContextFormat3, ClassDef, CoverageTable, Lookup, LookupFlag,
-            SequenceContext, SequenceContextFormat1, SequenceContextFormat2,
-            SequenceContextFormat3,
+            SequenceContextFormat1, SequenceContextFormat2, SequenceContextFormat3,
         },
     },
-    FontData, FontRead, Offset, ReadError,
+    types::Offset16,
+    FontData, FontRead, Offset, ReadError, ResolveOffset,
 };
 
 pub struct LookupData<'a> {
@@ -423,7 +424,7 @@ fn coverage_digest(coverage: Result<CoverageTable, ReadError>) -> SetDigest {
     }
 }
 
-fn add_class(digest: &mut SetDigest, class_def: &ClassDef, class: u16) {
+pub(crate) fn add_class(digest: &mut SetDigest, class_def: &ClassDef, class: u16) {
     if class == 0 {
         *digest = SetDigest::full();
         return;
@@ -436,47 +437,15 @@ fn add_class(digest: &mut SetDigest, class_def: &ClassDef, class: u16) {
     }
 }
 
-fn context_format1_digest(table: &SequenceContextFormat1) -> SetDigest {
-    let mut digest = SetDigest::new();
-    for rule_set in table.seq_rule_sets().iter() {
-        let Some(rule_set) = rule_set else { continue };
-        let Ok(rule_set) = rule_set else {
-            return SetDigest::full();
-        };
-        for rule in rule_set.seq_rules().iter() {
-            let Ok(rule) = rule else {
-                return SetDigest::full();
-            };
-            let Some(second) = rule.input_sequence().first() else {
-                return SetDigest::full();
-            };
-            digest.add(second.get().to_u32());
-        }
+/// `classes` are the input and lookahead class definitions of a context subtable in format 2.
+fn context_format2_digest<'a>(
+    rule_sets: RuleSets<'_>,
+    classes: [Result<ClassDef<'a>, ReadError>; 2],
+) -> SetDigest {
+    match classes {
+        [Ok(input), Ok(lookahead)] => rule_sets.second_digest(Some([&input, &lookahead])),
+        _ => SetDigest::full(),
     }
-    digest
-}
-
-fn context_format2_digest(table: &SequenceContextFormat2) -> SetDigest {
-    let Ok(class_def) = table.class_def() else {
-        return SetDigest::full();
-    };
-    let mut digest = SetDigest::new();
-    for rule_set in table.class_seq_rule_sets().iter() {
-        let Some(rule_set) = rule_set else { continue };
-        let Ok(rule_set) = rule_set else {
-            return SetDigest::full();
-        };
-        for rule in rule_set.class_seq_rules().iter() {
-            let Ok(rule) = rule else {
-                return SetDigest::full();
-            };
-            let Some(second) = rule.input_sequence().first() else {
-                return SetDigest::full();
-            };
-            add_class(&mut digest, &class_def, second.get());
-        }
-    }
-    digest
 }
 
 fn context_format3_digest(table: &SequenceContextFormat3) -> SetDigest {
@@ -485,59 +454,6 @@ fn context_format3_digest(table: &SequenceContextFormat3) -> SetDigest {
     } else {
         coverage_digest(table.coverages().get(1))
     }
-}
-
-fn chained_context_format1_digest(table: &ChainedSequenceContextFormat1) -> SetDigest {
-    let mut digest = SetDigest::new();
-    for rule_set in table.chained_seq_rule_sets().iter() {
-        let Some(rule_set) = rule_set else { continue };
-        let Ok(rule_set) = rule_set else {
-            return SetDigest::full();
-        };
-        for rule in rule_set.chained_seq_rules().iter() {
-            let Ok(rule) = rule else {
-                return SetDigest::full();
-            };
-            let second = rule
-                .input_sequence()
-                .first()
-                .or_else(|| rule.lookahead_sequence().first());
-            let Some(second) = second else {
-                return SetDigest::full();
-            };
-            digest.add(second.get().to_u32());
-        }
-    }
-    digest
-}
-
-fn chained_context_format2_digest(table: &ChainedSequenceContextFormat2) -> SetDigest {
-    let Ok(input_class_def) = table.input_class_def() else {
-        return SetDigest::full();
-    };
-    let Ok(lookahead_class_def) = table.lookahead_class_def() else {
-        return SetDigest::full();
-    };
-    let mut digest = SetDigest::new();
-    for rule_set in table.chained_class_seq_rule_sets().iter() {
-        let Some(rule_set) = rule_set else { continue };
-        let Ok(rule_set) = rule_set else {
-            return SetDigest::full();
-        };
-        for rule in rule_set.chained_class_seq_rules().iter() {
-            let Ok(rule) = rule else {
-                return SetDigest::full();
-            };
-            if let Some(second) = rule.input_sequence().first() {
-                add_class(&mut digest, &input_class_def, second.get());
-            } else if let Some(second) = rule.lookahead_sequence().first() {
-                add_class(&mut digest, &lookahead_class_def, second.get());
-            } else {
-                return SetDigest::full();
-            }
-        }
-    }
-    digest
 }
 
 fn chained_context_format3_digest(table: &ChainedSequenceContextFormat3) -> SetDigest {
@@ -566,76 +482,23 @@ fn pair_pos_format1_digest(table: &PairPosFormat1) -> SetDigest {
     digest
 }
 
-macro_rules! apply_fns {
-    ($apply:ident, $apply_cached:ident, $ty:ident) => {
-        fn $apply(
-            ctx: &mut ApplyContext,
-            external_cache: &SubtableExternalCache,
-            table_data: &[u8],
-        ) -> Option<()> {
-            let t = $ty::read(FontData::new(table_data)).ok()?;
-            t.apply_with_external_cache(ctx, external_cache)
-        }
-
-        fn $apply_cached(
-            ctx: &mut ApplyContext,
-            external_cache: &SubtableExternalCache,
-            table_data: &[u8],
-        ) -> Option<()> {
-            let t = $ty::read(FontData::new(table_data)).ok()?;
-            t.apply_cached(ctx, external_cache)
-        }
-    };
+fn apply_subtable<'a, T: Apply + FontRead<'a, Args = ()>>(
+    ctx: &mut ApplyContext,
+    external_cache: &SubtableExternalCache,
+    table_data: &'a [u8],
+) -> Option<()> {
+    let table = T::read(FontData::new(table_data)).ok()?;
+    table.apply_with_external_cache(ctx, external_cache)
 }
 
-apply_fns!(single_subst1, single_subst1_cached, SingleSubstFormat1);
-apply_fns!(single_subst2, single_subst2_cached, SingleSubstFormat2);
-apply_fns!(
-    multiple_subst1,
-    multiple_subst1_cached,
-    MultipleSubstFormat1
-);
-apply_fns!(
-    alternate_subst1,
-    alternate_subst1_cached,
-    AlternateSubstFormat1
-);
-apply_fns!(
-    ligature_subst1,
-    ligature_subst1_cached,
-    LigatureSubstFormat1
-);
-apply_fns!(single_pos1, single_pos1_cached, SinglePosFormat1);
-apply_fns!(single_pos2, single_pos2_cached, SinglePosFormat2);
-apply_fns!(pair_pos1, pair_pos1_cached, PairPosFormat1);
-apply_fns!(pair_pos2, pair_pos2_cached, PairPosFormat2);
-apply_fns!(cursive_pos1, cursive_pos1_cached, CursivePosFormat1);
-apply_fns!(mark_base_pos1, mark_base_pos1_cached, MarkBasePosFormat1);
-apply_fns!(mark_mark_pos1, mark_mark_pos1_cached, MarkMarkPosFormat1);
-apply_fns!(mark_lig_pos1, mark_lig_pos1_cached, MarkLigPosFormat1);
-apply_fns!(context1, context1_cached, SequenceContextFormat1);
-apply_fns!(context2, context2_cached, SequenceContextFormat2);
-apply_fns!(context3, context3_cached, SequenceContextFormat3);
-apply_fns!(
-    chained_context1,
-    chained_context1_cached,
-    ChainedSequenceContextFormat1
-);
-apply_fns!(
-    chained_context2,
-    chained_context2_cached,
-    ChainedSequenceContextFormat2
-);
-apply_fns!(
-    chained_context3,
-    chained_context3_cached,
-    ChainedSequenceContextFormat3
-);
-apply_fns!(
-    rev_chain_single_subst1,
-    rev_chain_single_subst1_cached,
-    ReverseChainSingleSubstFormat1
-);
+fn apply_subtable_cached<'a, T: Apply + FontRead<'a, Args = ()>>(
+    ctx: &mut ApplyContext,
+    external_cache: &SubtableExternalCache,
+    table_data: &'a [u8],
+) -> Option<()> {
+    let table = T::read(FontData::new(table_data)).ok()?;
+    table.apply_cached(ctx, external_cache)
+}
 
 /// All possible subtables in a lookup.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -662,6 +525,79 @@ pub enum SubtableKind {
     ReverseChainContext,
 }
 
+impl SubtableKind {
+    /// The kind of a subtable that is not an extension. Only the lookup types with more than one
+    /// format look at `format`.
+    fn new(is_subst: bool, lookup_type: u8, format: u16) -> Option<Self> {
+        Some(match (is_subst, lookup_type, format) {
+            (true, 1, 1) => Self::SingleSubst1,
+            (true, 1, 2) => Self::SingleSubst2,
+            (true, 2, _) => Self::MultipleSubst1,
+            (true, 3, _) => Self::AlternateSubst1,
+            (true, 4, _) => Self::LigatureSubst1,
+            (true, 8, _) => Self::ReverseChainContext,
+            (false, 1, 1) => Self::SinglePos1,
+            (false, 1, 2) => Self::SinglePos2,
+            (false, 2, 1) => Self::PairPos1,
+            (false, 2, 2) => Self::PairPos2,
+            (false, 3, _) => Self::CursivePos1,
+            (false, 4, _) => Self::MarkBasePos1,
+            (false, 5, _) => Self::MarkLigPos1,
+            (false, 6, _) => Self::MarkMarkPos1,
+            (true, 5, 1) | (false, 7, 1) => Self::ContextFormat1,
+            (true, 5, 2) | (false, 7, 2) => Self::ContextFormat2,
+            (true, 5, 3) | (false, 7, 3) => Self::ContextFormat3,
+            (true, 6, 1) | (false, 8, 1) => Self::ChainedContextFormat1,
+            (true, 6, 2) | (false, 8, 2) => Self::ChainedContextFormat2,
+            (true, 6, 3) | (false, 8, 3) => Self::ChainedContextFormat3,
+            _ => return None,
+        })
+    }
+
+    /// How to apply a subtable without and with the classes of its glyphs in their syllables.
+    fn apply_fns(self) -> [SubtableApplyFn; 2] {
+        let apply: SubtableApplyFn = match self {
+            Self::SingleSubst1 => |c, e, d| apply_subtable::<SingleSubstFormat1>(c, e, d),
+            Self::SingleSubst2 => |c, e, d| apply_subtable::<SingleSubstFormat2>(c, e, d),
+            Self::MultipleSubst1 => |c, e, d| apply_subtable::<MultipleSubstFormat1>(c, e, d),
+            Self::AlternateSubst1 => |c, e, d| apply_subtable::<AlternateSubstFormat1>(c, e, d),
+            Self::LigatureSubst1 => |c, e, d| apply_subtable::<LigatureSubstFormat1>(c, e, d),
+            Self::SinglePos1 => |c, e, d| apply_subtable::<SinglePosFormat1>(c, e, d),
+            Self::SinglePos2 => |c, e, d| apply_subtable::<SinglePosFormat2>(c, e, d),
+            Self::PairPos1 => |c, e, d| apply_subtable::<PairPosFormat1>(c, e, d),
+            Self::PairPos2 => |c, e, d| apply_subtable::<PairPosFormat2>(c, e, d),
+            Self::CursivePos1 => |c, e, d| apply_subtable::<CursivePosFormat1>(c, e, d),
+            Self::MarkBasePos1 => |c, e, d| apply_subtable::<MarkBasePosFormat1>(c, e, d),
+            Self::MarkMarkPos1 => |c, e, d| apply_subtable::<MarkMarkPosFormat1>(c, e, d),
+            Self::MarkLigPos1 => |c, e, d| apply_subtable::<MarkLigPosFormat1>(c, e, d),
+            Self::ContextFormat1 => |c, e, d| apply_subtable::<SequenceContextFormat1>(c, e, d),
+            Self::ContextFormat2 => {
+                return [
+                    |c, e, d| apply_subtable::<SequenceContextFormat2>(c, e, d),
+                    |c, e, d| apply_subtable_cached::<SequenceContextFormat2>(c, e, d),
+                ]
+            }
+            Self::ContextFormat3 => |c, e, d| apply_subtable::<SequenceContextFormat3>(c, e, d),
+            Self::ChainedContextFormat1 => {
+                |c, e, d| apply_subtable::<ChainedSequenceContextFormat1>(c, e, d)
+            }
+            Self::ChainedContextFormat2 => {
+                return [
+                    |c, e, d| apply_subtable::<ChainedSequenceContextFormat2>(c, e, d),
+                    |c, e, d| apply_subtable_cached::<ChainedSequenceContextFormat2>(c, e, d),
+                ]
+            }
+            Self::ChainedContextFormat3 => {
+                |c, e, d| apply_subtable::<ChainedSequenceContextFormat3>(c, e, d)
+            }
+            Self::ReverseChainContext => {
+                |c, e, d| apply_subtable::<ReverseChainSingleSubstFormat1>(c, e, d)
+            }
+        };
+        [apply; 2]
+    }
+}
+
 impl SubtableInfo {
     fn new(
         table_data: FontData,
@@ -671,203 +607,95 @@ impl SubtableInfo {
         cache_mode: SubtableExternalCacheMode,
     ) -> Option<(Self, u32, SetDigest)> {
         let data = table_data.split_off(subtable_offset as usize)?;
-        let maybe_external_cache = |s: &dyn Apply| s.external_cache_create(cache_mode);
-        let (kind, (external_cache, cache_cost, coverage), apply_fns, digest_second): (
-            SubtableKind,
-            (SubtableExternalCache, u32, CoverageTable),
-            [SubtableApplyFn; 2],
-            SetDigest,
-        ) = match (is_subst, lookup_type) {
-            (true, 1) => match SingleSubst::read(data).ok()? {
-                SingleSubst::Format1(s) => (
-                    SubtableKind::SingleSubst1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [single_subst1, single_subst1_cached as _],
-                    SetDigest::full(),
-                ),
-                SingleSubst::Format2(s) => (
-                    SubtableKind::SingleSubst2,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [single_subst2, single_subst2_cached as _],
-                    SetDigest::full(),
-                ),
-            },
-            (false, 1) => match SinglePos::read(data).ok()? {
-                SinglePos::Format1(s) => (
-                    SubtableKind::SinglePos1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [single_pos1, single_pos1_cached as _],
-                    SetDigest::full(),
-                ),
-                SinglePos::Format2(s) => (
-                    SubtableKind::SinglePos2,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [single_pos2, single_pos2_cached as _],
-                    SetDigest::full(),
-                ),
-            },
-            (true, 2) => {
-                let s = MultipleSubstFormat1::read(data).ok()?;
-                (
-                    SubtableKind::MultipleSubst1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [multiple_subst1, multiple_subst1_cached as _],
-                    SetDigest::full(),
+        if (is_subst, lookup_type) == (true, 7) || (is_subst, lookup_type) == (false, 9) {
+            let ext = ExtensionSubstFormat1::<'_, ()>::read(data).ok()?;
+            let ext_type = ext.extension_lookup_type() as u8;
+            if is_extension_lookup_type(is_subst, ext_type) {
+                return None;
+            }
+            let ext_offset = ext.extension_offset().to_u32();
+            return Self::new(
+                table_data,
+                subtable_offset.checked_add(ext_offset)?,
+                is_subst,
+                ext_type,
+                cache_mode,
+            );
+        }
+        let kind = SubtableKind::new(is_subst, lookup_type, data.read_at(0).ok()?)?;
+        // Where the offset of the first glyph's coverage is: after the format, or the first of the
+        // input coverages in a context subtable in format 3.
+        let coverage_at = match kind {
+            SubtableKind::ContextFormat3 => 6,
+            SubtableKind::ChainedContextFormat3 => {
+                6 + 2 * usize::from(data.read_at::<u16>(2).ok()?)
+            }
+            _ => 2,
+        };
+        // The first glyph is in the coverage before it.
+        if kind == SubtableKind::ContextFormat3 && data.read_at::<u16>(2) == Ok(0)
+            || kind == SubtableKind::ChainedContextFormat3
+                && data.read_at::<u16>(coverage_at - 2) == Ok(0)
+        {
+            return None;
+        }
+        let coverage = data
+            .read_at::<Offset16>(coverage_at)
+            .ok()?
+            .resolve::<CoverageTable>(data)
+            .ok()?;
+        let cache = |table: &dyn Apply| table.external_cache_create(cache_mode);
+        let mut external_cache = SubtableExternalCache::None;
+        let mut cache_cost = 0;
+        let digest_second = match kind {
+            SubtableKind::LigatureSubst1 => {
+                let table = LigatureSubstFormat1::read(data).ok()?;
+                external_cache = cache(&table);
+                super::gsub::collect_seconds(&table)
+            }
+            SubtableKind::PairPos1 => {
+                let table = PairPosFormat1::read(data).ok()?;
+                external_cache = cache(&table);
+                pair_pos_format1_digest(&table)
+            }
+            SubtableKind::PairPos2 => {
+                external_cache = cache(&PairPosFormat2::read(data).ok()?);
+                SetDigest::full()
+            }
+            SubtableKind::CursivePos1 => coverage_digest(Ok(coverage.clone())),
+            SubtableKind::MarkBasePos1 | SubtableKind::MarkLigPos1 | SubtableKind::MarkMarkPos1 => {
+                // The glyphs the marks attach to.
+                coverage_digest(data.read_at::<Offset16>(4).and_then(|at| at.resolve(data)))
+            }
+            SubtableKind::ContextFormat1 => RuleSets::format1(data, false).second_digest(None),
+            SubtableKind::ContextFormat2 => {
+                let table = SequenceContextFormat2::read(data).ok()?;
+                external_cache = cache(&table);
+                cache_cost = table.cache_cost();
+                context_format2_digest(
+                    RuleSets::format2(data, false),
+                    [table.class_def(), table.class_def()],
                 )
             }
-            (false, 2) => match PairPos::read(data).ok()? {
-                PairPos::Format1(s) => (
-                    SubtableKind::PairPos1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [pair_pos1, pair_pos1_cached as _],
-                    pair_pos_format1_digest(&s),
-                ),
-                PairPos::Format2(s) => (
-                    SubtableKind::PairPos2,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [pair_pos2, pair_pos2_cached as _],
-                    SetDigest::full(),
-                ),
-            },
-            (true, 3) => {
-                let s = AlternateSubstFormat1::read(data).ok()?;
-                (
-                    SubtableKind::AlternateSubst1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [alternate_subst1, alternate_subst1_cached as _],
-                    SetDigest::full(),
+            SubtableKind::ContextFormat3 => {
+                context_format3_digest(&SequenceContextFormat3::read(data).ok()?)
+            }
+            SubtableKind::ChainedContextFormat1 => {
+                RuleSets::format1(data, true).second_digest(None)
+            }
+            SubtableKind::ChainedContextFormat2 => {
+                let table = ChainedSequenceContextFormat2::read(data).ok()?;
+                external_cache = cache(&table);
+                cache_cost = table.cache_cost();
+                context_format2_digest(
+                    RuleSets::format2(data, true),
+                    [table.input_class_def(), table.lookahead_class_def()],
                 )
             }
-            (false, 3) => {
-                let s = CursivePosFormat1::read(data).ok()?;
-                (
-                    SubtableKind::CursivePos1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [cursive_pos1, cursive_pos1_cached as _],
-                    coverage_digest(s.coverage()),
-                )
+            SubtableKind::ChainedContextFormat3 => {
+                chained_context_format3_digest(&ChainedSequenceContextFormat3::read(data).ok()?)
             }
-            (true, 4) => {
-                let s = LigatureSubstFormat1::read(data).ok()?;
-                (
-                    SubtableKind::LigatureSubst1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [ligature_subst1, ligature_subst1_cached as _],
-                    super::gsub::collect_seconds(&s),
-                )
-            }
-            (false, 4) => {
-                let s = MarkBasePosFormat1::read(data).ok()?;
-                (
-                    SubtableKind::MarkBasePos1,
-                    (
-                        maybe_external_cache(&s),
-                        s.cache_cost(),
-                        s.mark_coverage().ok()?,
-                    ),
-                    [mark_base_pos1, mark_base_pos1_cached as _],
-                    coverage_digest(s.base_coverage()),
-                )
-            }
-            (true, 5) | (false, 7) => match SequenceContext::read(data).ok()? {
-                SequenceContext::Format1(s) => (
-                    SubtableKind::ContextFormat1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [context1, context1_cached as _],
-                    context_format1_digest(&s),
-                ),
-                SequenceContext::Format2(s) => (
-                    SubtableKind::ContextFormat2,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [context2, context2_cached as _],
-                    context_format2_digest(&s),
-                ),
-                SequenceContext::Format3(s) => (
-                    SubtableKind::ContextFormat3,
-                    (
-                        maybe_external_cache(&s),
-                        s.cache_cost(),
-                        s.coverages().get(0).ok()?,
-                    ),
-                    [context3, context3_cached as _],
-                    context_format3_digest(&s),
-                ),
-            },
-            (false, 5) => {
-                let s = MarkLigPosFormat1::read(data).ok()?;
-                (
-                    SubtableKind::MarkLigPos1,
-                    (
-                        maybe_external_cache(&s),
-                        s.cache_cost(),
-                        s.mark_coverage().ok()?,
-                    ),
-                    [mark_lig_pos1, mark_lig_pos1_cached as _],
-                    coverage_digest(s.ligature_coverage()),
-                )
-            }
-            (true, 6) | (false, 8) => match ChainedSequenceContext::read(data).ok()? {
-                ChainedSequenceContext::Format1(s) => (
-                    SubtableKind::ChainedContextFormat1,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [chained_context1, chained_context1_cached as _],
-                    chained_context_format1_digest(&s),
-                ),
-                ChainedSequenceContext::Format2(s) => (
-                    SubtableKind::ChainedContextFormat2,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [chained_context2, chained_context2_cached as _],
-                    chained_context_format2_digest(&s),
-                ),
-                ChainedSequenceContext::Format3(s) => (
-                    SubtableKind::ChainedContextFormat3,
-                    (
-                        maybe_external_cache(&s),
-                        s.cache_cost(),
-                        s.input_coverages().get(0).ok()?,
-                    ),
-                    [chained_context3, chained_context3_cached as _],
-                    chained_context_format3_digest(&s),
-                ),
-            },
-            (true, 7) | (false, 9) => {
-                let ext = ExtensionSubstFormat1::<'_, ()>::read(data).ok()?;
-                let ext_type = ext.extension_lookup_type() as u8;
-                if is_extension_lookup_type(is_subst, ext_type) {
-                    return None;
-                }
-                let ext_offset = ext.extension_offset().to_u32();
-                return Self::new(
-                    table_data,
-                    subtable_offset.checked_add(ext_offset)?,
-                    is_subst,
-                    ext_type,
-                    cache_mode,
-                );
-            }
-            (false, 6) => {
-                let s = MarkMarkPosFormat1::read(data).ok()?;
-                (
-                    SubtableKind::MarkMarkPos1,
-                    (
-                        maybe_external_cache(&s),
-                        s.cache_cost(),
-                        s.mark1_coverage().ok()?,
-                    ),
-                    [mark_mark_pos1, mark_mark_pos1_cached as _],
-                    coverage_digest(s.mark2_coverage()),
-                )
-            }
-            (true, 8) => {
-                let s = ReverseChainSingleSubstFormat1::read(data).ok()?;
-                (
-                    SubtableKind::ReverseChainContext,
-                    (maybe_external_cache(&s), s.cache_cost(), s.coverage().ok()?),
-                    [rev_chain_single_subst1, rev_chain_single_subst1_cached as _],
-                    SetDigest::full(),
-                )
-            }
-            _ => return None,
+            _ => SetDigest::full(),
         };
         let mut digest = SetDigest::new();
         digest.add_coverage(&coverage);
@@ -876,7 +704,7 @@ impl SubtableInfo {
                 kind,
                 offset: subtable_offset,
                 digest,
-                apply_fns,
+                apply_fns: kind.apply_fns(),
                 external_cache,
             },
             cache_cost,

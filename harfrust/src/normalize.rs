@@ -192,7 +192,7 @@ fn decompose_current_character(ctx: &mut NormalizeContext, shortest: bool) {
     if ctx.buffer.cur(0).is_unicode_space() {
         let space_type = u.space_fallback();
         if space_type != space_fallback::NOT_SPACE {
-            let space_glyph = ctx.nominal_glyph(0x0020).or(ctx.buffer.invisible);
+            let space_glyph = ctx.nominal_glyph(0x0020).or(ctx.buffer.invisible_glyph());
 
             if let Some(space_glyph) = space_glyph {
                 ctx.buffer
@@ -239,7 +239,7 @@ fn handle_variation_selector_cluster(ctx: &mut NormalizeContext, end: usize, _: 
 
                 ctx.buffer.cur_mut(0).set_variation_selector(true);
 
-                if ctx.buffer.not_found_variation_selector.is_some() {
+                if ctx.buffer.not_found_variation_selector_glyph().is_some() {
                     ctx.buffer.cur_mut(0).clear_default_ignorable();
                 }
 

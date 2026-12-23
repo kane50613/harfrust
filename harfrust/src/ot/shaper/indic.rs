@@ -72,7 +72,7 @@ impl GlyphInfo {
 
     fn set_indic_properties(&mut self) {
         let u = self.glyph_id;
-        let (cat, pos) = indic_table::get_categories(u);
+        let (cat, pos) = shaper_tables::indic_categories(u);
 
         self.set_indic_category(cat);
         self.set_indic_position(pos);
@@ -561,17 +561,7 @@ fn setup_masks(_: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) {
 }
 
 fn setup_syllables(_: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) -> bool {
-    buffer.allocate_var(GlyphInfo::SYLLABLE_VAR);
-
-    indic_machine::find_syllables_indic(buffer);
-
-    let mut start = 0;
-    let mut end = buffer.next_syllable(0);
-    while start < buffer.len {
-        buffer.unsafe_to_break(Some(start), Some(end));
-        start = end;
-        end = buffer.next_syllable(start);
-    }
+    find_syllables(buffer, &indic_machine::MACHINE, |_, _| true);
 
     false
 }

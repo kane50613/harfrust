@@ -6,10 +6,12 @@ use read_fonts::types::GlyphId;
 use read_fonts::TableProvider;
 
 use crate::aat::{AatCache, AatData, EMPTY_AAT_DATA};
+use crate::algs::read_mapping;
 use crate::buffer::{Buffer, GlyphInfo, GlyphPosition};
 use crate::cache::Cache;
 use crate::font::Font;
 use crate::once::Once;
+use crate::ot::shaper::shaper_tables::{ARABIC_PUA_SIMPLIFIED, ARABIC_PUA_TRADITIONAL};
 use crate::ot::{OtCache, OtData, EMPTY_OT_DATA};
 use crate::scale::Scale;
 use read_fonts::model::{
@@ -82,22 +84,26 @@ impl<'a, 'f> ShaperFont<'a, 'f> {
     }
 
     /// Sets the same scale on both axes.
+    #[cfg(not(feature = "default-options"))]
     pub fn set_scale(&mut self, scale: i32) {
         self.set_scale_separate(scale, scale);
     }
 
     /// Returns a new shaping font with the same scale applied to both axes.
+    #[cfg(not(feature = "default-options"))]
     pub fn with_scale(mut self, scale: i32) -> Self {
         self.set_scale(scale);
         self
     }
 
     /// Sets independent horizontal and vertical scales.
+    #[cfg(not(feature = "default-options"))]
     pub fn set_scale_separate(&mut self, x_scale: i32, y_scale: i32) {
         self.scale = Scale::new(Some((x_scale, y_scale)), self.units_per_em as i32);
     }
 
     /// Returns a new shaping font with independent horizontal and vertical scales applied.
+    #[cfg(not(feature = "default-options"))]
     pub fn with_scale_separate(mut self, x_scale: i32, y_scale: i32) -> Self {
         self.set_scale_separate(x_scale, y_scale);
         self
@@ -680,8 +686,8 @@ impl<'a> ShaperFont<'a, '_> {
     fn map_unicode(&self, codepoint: u32) -> Option<GlyphId> {
         self.charmap.map_unicode(codepoint).or_else(|| {
             let mapped = match self.symbol_font_page() {
-                0xB200 => arabic_pua_map(codepoint, true),
-                0xB300 => arabic_pua_map(codepoint, false),
+                0xB200 => read_mapping(ARABIC_PUA_SIMPLIFIED, codepoint),
+                0xB300 => read_mapping(ARABIC_PUA_TRADITIONAL, codepoint),
                 _ => 0,
             };
             (mapped != 0)
@@ -699,18 +705,6 @@ fn legacy_symbol_font_page(os2: Option<&read_fonts::tables::os2::Os2<'_>>) -> u1
         .read_at::<u16>(os2.fs_selection_byte_range().start)
         .unwrap_or_default()
         & 0xFF00
-}
-
-fn arabic_pua_map(codepoint: u32, simplified: bool) -> u32 {
-    let Ok(codepoint) = usize::try_from(codepoint) else {
-        return 0;
-    };
-    let mapped = if simplified {
-        crate::ot::shaper::arabic_pua::arabic_pua_simp_map(codepoint)
-    } else {
-        crate::ot::shaper::arabic_pua::arabic_pua_trad_map(codepoint)
-    };
-    u32::from(mapped)
 }
 
 #[cfg(test)]

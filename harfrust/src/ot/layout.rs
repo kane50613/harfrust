@@ -173,7 +173,7 @@ pub fn apply_layout_table<T: LayoutTable>(
                 if lookup.digest().may_intersect(&ctx.buffer.digest)
                     && (ctx
                         .buffer
-                        .flags
+                        .flags()
                         .contains(BufferFlags::PRODUCE_UNSAFE_TO_CONCAT)
                         || lookup.digest_second().may_intersect(&ctx.buffer.digest))
                 {

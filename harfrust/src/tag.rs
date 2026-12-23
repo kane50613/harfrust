@@ -1,20 +1,14 @@
 use crate::algs::read_delta;
 use crate::once::Once;
 use alloc::vec::Vec;
-use smallvec::SmallVec;
 
 use super::{tag_table, Language, Script, Tag};
 
-type ThreeTags = SmallVec<[Tag; 3]>;
+/// OpenType tags, of which a script or a language has at most three.
+type ThreeTags = Vec<Tag>;
 
-trait SmallVecExt {
-    fn is_full(&self) -> bool;
-}
-
-impl<A: smallvec::Array> SmallVecExt for SmallVec<A> {
-    fn is_full(&self) -> bool {
-        self.len() == self.inline_size()
-    }
+fn is_full(tags: &ThreeTags) -> bool {
+    tags.len() == 3
 }
 
 /// Converts an `Script` and an `Language` to script and language tags.
@@ -23,8 +17,8 @@ pub fn tags_from_script_and_language(
     language: Option<&Language>,
 ) -> (ThreeTags, ThreeTags) {
     let mut needs_script = true;
-    let mut scripts = SmallVec::new();
-    let mut languages = SmallVec::new();
+    let mut scripts = ThreeTags::new();
+    let mut languages = ThreeTags::new();
 
     let mut private_use_subtag = None;
     let mut prefix = b"" as &[u8];
@@ -116,20 +110,22 @@ fn parse_private_use_subtag(
         }
         Tag::from_u32(value)
     } else {
-        let mut tag = SmallVec::<[u8; 4]>::new();
+        let mut tag = [0; 4];
+        let mut len = 0;
         for c in private_use_subtag.iter().take(4) {
             if c.is_ascii_alphanumeric() {
-                tag.push((normalize)(c));
+                tag[len] = (normalize)(c);
+                len += 1;
             } else {
                 break;
             }
         }
 
-        if tag.is_empty() {
+        if len == 0 {
             return false;
         }
 
-        Tag::from_bytes_lossy(tag.as_slice())
+        Tag::from_bytes_lossy(&tag[..len])
     };
 
     // Some bits magic from HarfBuzz...
@@ -318,7 +314,7 @@ fn tags_from_language(language: &Language, tags: &mut ThreeTags) {
         if rows.get(start).is_some_and(|&(k, _)| k == key) {
             // The original HarfRust lookup never emits the final row.
             for &(k, tag) in &rows[start..rows.len() - 1] {
-                if k != key || tag.is_null() || tags.is_full() {
+                if k != key || tag.is_null() || is_full(tags) {
                     break;
                 }
                 tags.push(tag);
@@ -342,12 +338,12 @@ fn all_tags_from_script(script: Option<Script>, tags: &mut ThreeTags) {
                 tags.push(Tag::new(&tag3));
             }
 
-            if !tags.is_full() {
+            if !is_full(tags) {
                 tags.push(tag);
             }
         }
 
-        if !tags.is_full() {
+        if !is_full(tags) {
             tags.push(old_tag_from_script(script));
         }
     }

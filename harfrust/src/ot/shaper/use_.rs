@@ -233,18 +233,25 @@ fn collect_features(planner: &mut ShapePlanner) {
 }
 
 fn setup_syllables(plan: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) -> bool {
-    buffer.allocate_var(GlyphInfo::SYLLABLE_VAR);
-
-    use_machine::find_syllables(buffer);
-
-    foreach_syllable!(buffer, start, end, {
-        buffer.unsafe_to_break(Some(start), Some(end));
-    });
+    find_syllables(buffer, &use_machine::MACHINE, included);
 
     setup_rphf_mask(plan, buffer);
     setup_topographical_masks(plan, buffer);
 
     false
+}
+
+/// Whether the syllable machine sees the glyph at `i`: not a COMBINING GRAPHEME JOINER, nor a ZERO
+/// WIDTH NON-JOINER before a mark.
+pub(crate) fn included(infos: &[GlyphInfo], i: usize) -> bool {
+    match infos[i].use_category() {
+        category::CGJ => false,
+        category::ZWNJ => infos[i + 1..]
+            .iter()
+            .find(|info| info.use_category() != category::CGJ)
+            .is_none_or(|info| !info.is_unicode_mark()),
+        _ => true,
+    }
 }
 
 fn setup_rphf_mask(plan: &ShapePlan, buffer: &mut Buffer) -> bool {
@@ -563,6 +570,6 @@ fn setup_masks(plan: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) {
     // We cannot setup masks here. We save information about characters
     // and setup masks later on in a pause-callback.
     for info in buffer.info_slice_mut() {
-        info.set_use_category(use_table::use_get_category(info.glyph_id as usize));
+        info.set_use_category(shaper_tables::USE.get(info.glyph_id).unwrap_or(category::O));
     }
 }

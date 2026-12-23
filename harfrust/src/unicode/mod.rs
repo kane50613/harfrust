@@ -538,7 +538,7 @@ impl CharExt for Codepoint {
     }
 
     fn is_emoji_extended_pictographic(self) -> bool {
-        emoji_table::is_Extended_Pictographic(self)
+        emoji_table::EXTENDED_PICTOGRAPHIC.get(self) == Some(1)
     }
 
     /// Default_Ignorable codepoints:
@@ -788,8 +788,10 @@ mod builtin {
     #[cfg(not(feature = "icu_properties"))]
     use super::{ucd_sc_ccc_bmg_table::ucd::*, Script};
     use super::{ucd_table::*, Codepoint, GeneralCategory};
+    #[cfg(not(all(target_arch = "wasm32", feature = "host-normalizer")))]
+    use crate::algs::read_delta;
     use crate::algs::{
-        read_delta, HB_CODEPOINT_DECODE3_1, HB_CODEPOINT_DECODE3_2, HB_CODEPOINT_DECODE3_3,
+        Ranges, HB_CODEPOINT_DECODE3_1, HB_CODEPOINT_DECODE3_2, HB_CODEPOINT_DECODE3_3,
         HB_CODEPOINT_ENCODE3,
     };
     use crate::once::Once;
@@ -803,24 +805,10 @@ mod builtin {
     }
 
     pub(crate) fn general_category_for(c: u32) -> GeneralCategory {
-        static ENDS: Once<Vec<u32>> = Once::new();
+        static TABLE: Ranges = Ranges::new(CATEGORY_LENGTHS, CATEGORIES);
 
-        let ends = ENDS.get_or_init(|| {
-            let mut data = CATEGORY_LENGTHS;
-            let mut end = 0;
-            let mut ends = Vec::with_capacity(CATEGORIES.len());
-
-            while !data.is_empty() {
-                end += read_delta(&mut data);
-                ends.push(end);
-            }
-            ends
-        });
-        let i = ends.partition_point(|&end| end <= c);
-
-        CATEGORIES
-            .get(i)
-            .copied()
+        TABLE
+            .get(c)
             .map_or(GeneralCategory::UNASSIGNED, GeneralCategory)
     }
 
@@ -829,7 +817,32 @@ mod builtin {
         use super::reference::ucd_gc;
 
         for c in (0..=0x11_0000).chain([u32::MAX]) {
-            assert_eq!(general_category_for(c).0, ucd_gc(c as usize), "U+{c:04X}");
+            let category = GeneralCategory(ucd_gc(c as usize));
+            let merged = match category {
+                _ if matches!(c, 0xFF9E..=0xFF9F | 0x1F3FB..=0x1F3FF) => category,
+                GeneralCategory::LOWERCASE_LETTER | GeneralCategory::TITLECASE_LETTER => {
+                    GeneralCategory::UPPERCASE_LETTER
+                }
+                GeneralCategory::MODIFIER_LETTER => GeneralCategory::OTHER_LETTER,
+                GeneralCategory::PRIVATE_USE => GeneralCategory::UNASSIGNED,
+                GeneralCategory::LETTER_NUMBER
+                | GeneralCategory::OTHER_NUMBER
+                | GeneralCategory::CURRENCY_SYMBOL
+                | GeneralCategory::MODIFIER_SYMBOL
+                | GeneralCategory::MATH_SYMBOL => GeneralCategory::OTHER_SYMBOL,
+                GeneralCategory::CONTROL
+                | GeneralCategory::CONNECT_PUNCTUATION
+                | GeneralCategory::DASH_PUNCTUATION
+                | GeneralCategory::CLOSE_PUNCTUATION
+                | GeneralCategory::FINAL_PUNCTUATION
+                | GeneralCategory::INITIAL_PUNCTUATION
+                | GeneralCategory::OPEN_PUNCTUATION
+                | GeneralCategory::LINE_SEPARATOR
+                | GeneralCategory::PARAGRAPH_SEPARATOR => GeneralCategory::OTHER_PUNCTUATION,
+                category => category,
+            };
+
+            assert_eq!(general_category_for(c), merged, "U+{c:04X}");
         }
     }
 
@@ -1109,7 +1122,12 @@ mod tests {
             (
                 0x125A8..=0x1264B,
                 Script::PROTO_CUNEIFORM,
-                Gc::LETTER_NUMBER,
+                // The built-in table has numbers but `Nd` as `So`.
+                if cfg!(feature = "icu") {
+                    Gc::LETTER_NUMBER
+                } else {
+                    Gc::OTHER_SYMBOL
+                },
             ),
             (0x18E00..=0x19191, Script::JURCHEN, Gc::OTHER_LETTER),
             (0x191A0..=0x191D2, Script::JURCHEN, Gc::OTHER_LETTER),

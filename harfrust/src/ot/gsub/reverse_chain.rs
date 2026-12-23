@@ -1,6 +1,8 @@
-use crate::buffer::GlyphInfo;
 use crate::ot::apply::ApplyContext;
-use crate::ot::apply::{match_backtrack, match_lookahead, Apply, WouldApply, WouldApplyContext};
+use crate::ot::apply::{
+    match_backtrack, match_lookahead, Apply, Values, WouldApply, WouldApplyContext,
+};
+use crate::ot::contextual::read_values;
 use crate::ot::layout::MAX_NESTING_LEVEL;
 use read_fonts::tables::gsub::ReverseChainSingleSubstFormat1;
 
@@ -32,36 +34,16 @@ impl Apply for ReverseChainSingleSubstFormat1<'_> {
 
         let subst = substitutes.get(index)?.get();
 
-        let backtrack_coverages = self.backtrack_coverages();
-        let lookahead_coverages = self.lookahead_coverages();
-
-        let f1 = |info: &mut GlyphInfo, index| {
-            backtrack_coverages
-                .get(index as usize)
-                .ok()
-                .and_then(|coverage| coverage.get(info.glyph_id))
-                .is_some()
-        };
-
-        let f2 = |info: &mut GlyphInfo, index| {
-            lookahead_coverages
-                .get(index as usize)
-                .ok()
-                .and_then(|coverage| coverage.get(info.glyph_id))
-                .is_some()
-        };
+        let data = self.offset_data();
+        let backtrack = read_values(data, self.backtrack_coverage_offsets_byte_range());
+        let lookahead = read_values(data, self.lookahead_coverage_offsets_byte_range());
+        let values = Values::Coverage(data);
 
         let mut start_index = 0;
         let mut end_index = 0;
 
-        if match_backtrack(ctx, backtrack_coverages.len() as u16, f1, &mut start_index) {
-            if match_lookahead(
-                ctx,
-                lookahead_coverages.len() as u16,
-                f2,
-                ctx.buffer.idx + 1,
-                &mut end_index,
-            ) {
+        if match_backtrack(ctx, backtrack, values, &mut start_index) {
+            if match_lookahead(ctx, lookahead, values, ctx.buffer.idx + 1, &mut end_index) {
                 ctx.buffer
                     .unsafe_to_break_from_outbuffer(Some(start_index), Some(end_index));
                 ctx.replace_glyph_inplace(subst.into());
