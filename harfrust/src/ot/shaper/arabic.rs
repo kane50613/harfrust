@@ -238,7 +238,7 @@ fn collect_features(planner: &mut ShapePlanner) {
         .ot_map
         .enable_feature(Tag::new(b"rlig"), F_MANUAL_ZWJ | F_HAS_FALLBACK, 1);
 
-    if planner.script == Some(Script::ARABIC) {
+    if cfg!(feature = "arabic_fallback") && planner.script == Some(Script::ARABIC) {
         planner.ot_map.add_gsub_pause(Some(arabic_fallback_shape));
     }
 

@@ -129,15 +129,16 @@ impl<'a> CachedAatTables<'a> {
             .kerx()
             .ok()
             .filter(|kerx| is_within_subtable_limit(core::iter::once(kerx.n_tables())));
+        let aat = cfg!(feature = "aat");
         Self {
-            morx,
-            mort,
-            ankr: tables.ankr().ok(),
+            morx: morx.filter(|_| aat),
+            mort: mort.filter(|_| aat),
+            ankr: tables.ankr().ok().filter(|_| aat),
             kern,
-            kerx,
-            trak: tables.trak().ok(),
-            feat: tables.feat().ok(),
-            ltag: tables.ltag().ok(),
+            kerx: kerx.filter(|_| aat),
+            trak: tables.trak().ok().filter(|_| aat),
+            feat: tables.feat().ok().filter(|_| aat),
+            ltag: tables.ltag().ok().filter(|_| aat),
             num_glyphs: tables
                 .selected_maxp()
                 .map(|maxp| maxp.num_glyphs())
