@@ -11,7 +11,7 @@
 
 use super::coverage::{ClassDef, Coverage, CoverageArray};
 use super::gsub::covered_at;
-use super::{glyph_class_cached, Offsets, SubtableDigests, Uints, Values};
+use super::{glyph_class_cached, Offsets, SubtableDigests, Uints, Values, WIDE_GLYPHS};
 use crate::budget::{Budget, Exhausted};
 use crate::buffer::GlyphInfo;
 use crate::hint::Likely;
@@ -245,7 +245,7 @@ impl<'a> ChainContext1<'a> {
             input: &match_glyph,
             lookahead: &match_glyph,
         };
-        if self.wide_glyphs {
+        if WIDE_GLYPHS && self.wide_glyphs {
             apply_chain_rules::<GLYPH24>(ctx, rules, &matchers, None, &|_| 0)
         } else {
             apply_chain_rules::<CLASS>(ctx, rules, &matchers, None, &|_| 0)
@@ -257,7 +257,7 @@ impl<'a> ChainContext1<'a> {
             .get(ctx.glyphs[0])
             .and_then(|index| self.rule_set(index as usize))
             .is_some_and(|rules| {
-                if self.wide_glyphs {
+                if WIDE_GLYPHS && self.wide_glyphs {
                     would_apply_chain_rules::<GLYPH24>(ctx, rules, &match_glyph)
                 } else {
                     would_apply_chain_rules::<CLASS>(ctx, rules, &match_glyph)
@@ -268,7 +268,7 @@ impl<'a> ChainContext1<'a> {
 
 impl<'a> SubtableDigests<'a> for ChainContext1<'a> {
     fn digest_second(&self, budget: &Budget) -> Result<SetDigest, Exhausted> {
-        if self.wide_glyphs {
+        if WIDE_GLYPHS && self.wide_glyphs {
             glyph_seconds::<GLYPH24>(&self.rule_sets, self.layout, budget)
         } else {
             glyph_seconds::<CLASS>(&self.rule_sets, self.layout, budget)

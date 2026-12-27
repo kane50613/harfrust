@@ -572,6 +572,9 @@ pub(crate) fn read_uint(bytes: &[u8], pos: usize, width: usize) -> u32 {
     be_uint(&bytes[pos..pos + width])
 }
 
+/// Whether the formats with 24-bit glyph IDs are read.
+pub(crate) const WIDE_GLYPHS: bool = cfg!(feature = "wide_glyph_ids");
+
 /// The big-endian unsigned integer of `W` bytes at `pos`, or `None` if it
 /// is out of bounds.
 #[inline(always)]
