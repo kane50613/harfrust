@@ -4,7 +4,7 @@
 //! differ only in the widths of glyph IDs and offsets.
 
 use super::coverage::{Coverage, CoverageArray};
-use super::{read_be, Offsets, SubtableDigests, Uints, Values};
+use super::{read_be, Offsets, SubtableDigests, Uints, Values, WIDE_GLYPHS};
 use crate::budget::{Budget, Exhausted};
 use crate::buffer::{GlyphInfo, GlyphPropsFlags};
 use crate::hint::Likely;
@@ -380,7 +380,7 @@ impl<'a> LigatureSubst1<'a> {
         width: usize,
         budget: &Budget,
     ) -> Result<Self, Exhausted> {
-        let seconds = if width == WIDE {
+        let seconds = if WIDE_GLYPHS && width == WIDE {
             collect_seconds::<WIDE>(&ligature_sets, budget)?
         } else {
             collect_seconds::<NARROW>(&ligature_sets, budget)?
@@ -396,7 +396,7 @@ impl<'a> LigatureSubst1<'a> {
     // glyph IDs per application.
     pub fn apply(&self, ctx: &mut ApplyContext, index: u32) -> Option<()> {
         let data = self.ligature_sets.data(index as usize)?;
-        if usize::from(self.width) == WIDE {
+        if WIDE_GLYPHS && usize::from(self.width) == WIDE {
             apply_ligature_set(ctx, &LigatureSet::<WIDE>::read(data)?, &self.seconds)
         } else {
             apply_ligature_set(ctx, &LigatureSet::<NARROW>::read(data)?, &self.seconds)
@@ -410,7 +410,7 @@ impl<'a> LigatureSubst1<'a> {
         else {
             return false;
         };
-        if usize::from(self.width) == WIDE {
+        if WIDE_GLYPHS && usize::from(self.width) == WIDE {
             set_would_apply(LigatureSet::<WIDE>::read(data), ctx)
         } else {
             set_would_apply(LigatureSet::<NARROW>::read(data), ctx)

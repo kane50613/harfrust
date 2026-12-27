@@ -3,7 +3,7 @@
 use super::coverage::Coverage;
 use super::{
     context, gpos, gsub, BinaryCache, CachedLookup, CachedSubtable, CachedSubtableKind,
-    CoverageCache, IntoKind, KindFns, SubtableDigests,
+    CoverageCache, IntoKind, KindFns, SubtableDigests, WIDE_GLYPHS,
 };
 use crate::budget::{Budget, Exhausted};
 use crate::ot::apply::MappingCache;
@@ -213,52 +213,62 @@ impl<'a> Source<'a, '_> {
             (true, 1) => match SingleSubst::read(data)? {
                 SingleSubst::Format1(t) => self.finish(t.coverage(), gsub::SingleSubst1::new(&t)),
                 SingleSubst::Format2(t) => self.finish(t.coverage(), gsub::SingleSubst2::new(&t)),
-                SingleSubst::Format3(t) => {
+                SingleSubst::Format3(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), gsub::SingleSubst1::new_wide(&t))
                 }
-                SingleSubst::Format4(t) => {
+                SingleSubst::Format4(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), gsub::SingleSubst2::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (true, 2) => match MultipleSubst::read(data)? {
                 MultipleSubst::Format1(t) => {
                     self.finish(t.coverage(), gsub::MultipleSubst1::new(&t))
                 }
-                MultipleSubst::Format2(t) => {
+                MultipleSubst::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), gsub::MultipleSubst1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (true, 3) => match AlternateSubst::read(data)? {
                 AlternateSubst::Format1(t) => {
                     self.finish(t.coverage(), gsub::AlternateSubst1::new(&t))
                 }
-                AlternateSubst::Format2(t) => {
+                AlternateSubst::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), gsub::AlternateSubst1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (true, 4) => match LigatureSubst::read(data)? {
                 LigatureSubst::Format1(t) => {
                     self.finish(t.coverage(), Some(gsub::LigatureSubst1::new(&t, budget)?))
                 }
-                LigatureSubst::Format2(t) => self.finish(
+                LigatureSubst::Format2(t) if WIDE_GLYPHS => self.finish(
                     t.coverage(),
                     Some(gsub::LigatureSubst1::new_wide(&t, budget)?),
                 ),
+                _ => Err(BuildError::Invalid),
             },
             (true, 8) => match ReverseChainSingleSubst::read(data)? {
                 ReverseChainSingleSubst::Format1(t) => {
                     self.finish(t.coverage(), gsub::ReverseChainSubst1::new(&t, budget)?)
                 }
-                ReverseChainSingleSubst::Format2(t) => self.finish(
+                ReverseChainSingleSubst::Format2(t) if WIDE_GLYPHS => self.finish(
                     t.coverage(),
                     gsub::ReverseChainSubst1::new_wide(&t, budget)?,
                 ),
+                _ => Err(BuildError::Invalid),
             },
             (false, 1) => match SinglePos::read(data)? {
                 SinglePos::Format1(t) => self.finish(t.coverage(), gpos::SinglePos1::new(&t)),
                 SinglePos::Format2(t) => self.finish(t.coverage(), gpos::SinglePos2::new(&t)),
-                SinglePos::Format3(t) => self.finish(t.coverage(), gpos::SinglePos1::new_wide(&t)),
-                SinglePos::Format4(t) => self.finish(t.coverage(), gpos::SinglePos2::new_wide(&t)),
+                SinglePos::Format3(t) if WIDE_GLYPHS => {
+                    self.finish(t.coverage(), gpos::SinglePos1::new_wide(&t))
+                }
+                SinglePos::Format4(t) if WIDE_GLYPHS => {
+                    self.finish(t.coverage(), gpos::SinglePos2::new_wide(&t))
+                }
+                _ => Err(BuildError::Invalid),
             },
             (false, 2) => match PairPos::read(data)? {
                 PairPos::Format1(t) => match gpos::PairKern1::new(&t, budget)? {
@@ -266,42 +276,47 @@ impl<'a> Source<'a, '_> {
                     None => self.finish(t.coverage(), Some(gpos::PairPos1::new(&t, budget)?)),
                 },
                 PairPos::Format2(t) => self.class_pairs(t.coverage(), gpos::ClassPairs::new(&t)),
-                PairPos::Format3(t) => {
+                PairPos::Format3(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), Some(gpos::PairPos1::new_wide(&t, budget)?))
                 }
-                PairPos::Format4(t) => {
+                PairPos::Format4(t) if WIDE_GLYPHS => {
                     self.class_pairs(t.coverage(), gpos::ClassPairs::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (false, 3) => match CursivePos::read(data)? {
                 CursivePos::Format1(t) => self.finish(t.coverage(), gpos::CursivePos1::new(&t)),
-                CursivePos::Format2(t) => {
+                CursivePos::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), gpos::CursivePos1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (false, 4) => match MarkBasePos::read(data)? {
                 MarkBasePos::Format1(t) => {
                     self.finish(t.mark_coverage(), gpos::MarkBasePos1::new(&t))
                 }
-                MarkBasePos::Format2(t) => {
+                MarkBasePos::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.mark_coverage(), gpos::MarkBasePos1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (false, 5) => match MarkLigPos::read(data)? {
                 MarkLigPos::Format1(t) => {
                     self.finish(t.mark_coverage(), gpos::MarkLigPos1::new(&t))
                 }
-                MarkLigPos::Format2(t) => {
+                MarkLigPos::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.mark_coverage(), gpos::MarkLigPos1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (false, 6) => match MarkMarkPos::read(data)? {
                 MarkMarkPos::Format1(t) => {
                     self.finish(t.mark1_coverage(), gpos::MarkMarkPos1::new(&t))
                 }
-                MarkMarkPos::Format2(t) => {
+                MarkMarkPos::Format2(t) if WIDE_GLYPHS => {
                     self.finish(t.mark1_coverage(), gpos::MarkMarkPos1::new_wide(&t))
                 }
+                _ => Err(BuildError::Invalid),
             },
             (true, 5) | (false, 7) => match SequenceContext::read(data)? {
                 SequenceContext::Format1(t) => {
@@ -315,17 +330,18 @@ impl<'a> Source<'a, '_> {
                     t.coverages().get(0),
                     Some(context::ChainContext3::from_plain(&t, budget)?),
                 ),
-                SequenceContext::Format4(t) => {
+                SequenceContext::Format4(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), context::ChainContext1::from_plain_wide(&t))
                 }
-                SequenceContext::Format5(t) => self.finish(
+                SequenceContext::Format5(t) if WIDE_GLYPHS => self.finish(
                     t.coverage(),
                     Some(context::ChainContext2::from_plain_wide(&t, caches, budget)?),
                 ),
-                SequenceContext::Format6(t) => self.finish(
+                SequenceContext::Format6(t) if WIDE_GLYPHS => self.finish(
                     t.coverages().get(0),
                     Some(context::ChainContext3::from_plain_wide(&t, budget)?),
                 ),
+                _ => Err(BuildError::Invalid),
             },
             (true, 6) | (false, 8) => match ChainedSequenceContext::read(data)? {
                 ChainedSequenceContext::Format1(t) => {
@@ -339,13 +355,14 @@ impl<'a> Source<'a, '_> {
                     t.input_coverages().get(0),
                     Some(context::ChainContext3::new(&t, budget)?),
                 ),
-                ChainedSequenceContext::Format4(t) => {
+                ChainedSequenceContext::Format4(t) if WIDE_GLYPHS => {
                     self.finish(t.coverage(), context::ChainContext1::new_wide(&t))
                 }
-                ChainedSequenceContext::Format5(t) => self.finish(
+                ChainedSequenceContext::Format5(t) if WIDE_GLYPHS => self.finish(
                     t.coverage(),
                     Some(context::ChainContext2::new_wide(&t, caches, budget)?),
                 ),
+                _ => Err(BuildError::Invalid),
             },
             (true, 7) | (false, 9) => {
                 let ext = ExtensionSubstFormat1::<()>::read(data)?;

@@ -26,7 +26,7 @@ wasmi = { version = "0.41.3", default-features = false, features = [
 ], optional = true }
 
 [features]
-default = ["std", "aat", "arabic_fallback"]
+default = ["std", "aat", "arabic_fallback", "wide_glyph_ids"]
 # Applies the AAT tables Apple fonts carry in place of GSUB and GPOS: `morx`, `mort`, `kerx`,
 # `ankr`, and `trak`. Disabling it shapes such fonts by their OpenType tables, or the fallback
 # shaper, and removes that code from binaries. The legacy `kern` table stays.
@@ -34,6 +34,9 @@ aat = []
 # Synthesizes OpenType GSUB lookups from Arabic presentation forms for legacy Arabic fonts that
 # lack GSUB tables. Disabling it removes the fallback synthesizer from binaries.
 arabic_fallback = []
+# Reads the GSUB and GPOS formats with 24-bit glyph IDs, for fonts with more than 65,535 glyphs.
+# Disabling it skips those subtables and removes that code from binaries.
+wide_glyph_ids = []
 std = ["read-fonts/std"]
 libm = ["dep:core_maths", "dep:spin", "read-fonts/libm"]
 icu = ["dep:icu_properties", "dep:icu_normalizer"]
