@@ -62,6 +62,12 @@ mod shape;
 mod shaper_font;
 mod tag;
 mod tag_reverse;
+#[cfg(test)]
+#[rustfmt::skip]
+#[path = "../tests/reference/tag_table.rs"]
+#[allow(clippy::collapsible_match)]
+mod reference_tags;
+#[rustfmt::skip]
 #[allow(clippy::collapsible_match)]
 mod tag_table;
 mod text_parser;

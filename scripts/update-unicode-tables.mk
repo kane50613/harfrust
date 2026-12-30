@@ -83,7 +83,12 @@ $(HARFRUST_UNICODE_DIR)/emoji_table.rs: $(HB_SRC)/gen-emoji-table.py $(HB_SRC)/e
 		$(PYTHON) $(word 1,$^) --rust $(wordlist 2,3,$^) > $@.tmp || ($(RM) $@.tmp; false)
 	mv $@.tmp $@
 
-$(HARFRUST_SRC_DIR)/tag_table.rs: $(HB_SRC)/gen-tag-table.py $(HB_SRC)/languagetags $(HB_SRC)/language-subtag-registry
+TAG_REFERENCE := ../harfrust/tests/reference/tag_table.rs
+
+$(HARFRUST_SRC_DIR)/tag_table.rs: gen-tag-table.py $(TAG_REFERENCE)
+	$(PYTHON) $^ > $@.tmp && mv $@.tmp $@
+
+$(TAG_REFERENCE): $(HB_SRC)/gen-tag-table.py $(HB_SRC)/languagetags $(HB_SRC)/language-subtag-registry
 	PYTHONDONTWRITEBYTECODE=1 \
 		$(PYTHON) $(word 1,$^) --rust $(wordlist 2,3,$^) > $@ || ($(RM) $@; false)
 
