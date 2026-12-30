@@ -68,7 +68,6 @@ mod tag_reverse;
 #[allow(clippy::collapsible_match)]
 mod reference_tags;
 #[rustfmt::skip]
-#[allow(clippy::collapsible_match)]
 mod tag_table;
 mod text_parser;
 #[cfg(feature = "wasm")]
