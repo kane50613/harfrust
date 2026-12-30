@@ -559,7 +559,7 @@ fn language_rows_match_harfbuzz() {
                 expected.push(row.tag);
             }
         }
-        tags_from_language(&language, &mut actual);
+        tags_from_language(language.as_bytes(), &mut actual);
         assert_eq!(actual, expected, "{language:?}");
     }
 }

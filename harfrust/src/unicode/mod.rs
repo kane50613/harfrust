@@ -12,7 +12,7 @@
 #[expect(clippy::identity_op)]
 #[rustfmt::skip]
 mod emoji_table;
-#[cfg(not(feature = "icu_properties"))]
+#[cfg(all(feature = "builtin_properties", not(feature = "icu")))]
 #[rustfmt::skip]
 mod ucd_sc_ccc_bmg_table;
 #[cfg(not(feature = "icu"))]
@@ -702,13 +702,13 @@ impl CharExt for Codepoint {
     }
 }
 
-#[cfg(feature = "icu_properties")]
+#[cfg(any(feature = "icu", not(feature = "builtin_properties")))]
 pub(crate) use icu::*;
 
 #[cfg(not(feature = "icu"))]
 pub(crate) use builtin::*;
 
-#[cfg(feature = "icu_properties")]
+#[cfg(any(feature = "icu", not(feature = "builtin_properties")))]
 mod icu {
     #[cfg(feature = "icu")]
     use super::GeneralCategory;
@@ -819,7 +819,7 @@ mod icu {
 #[cfg(not(feature = "icu"))]
 #[expect(clippy::manual_range_contains)]
 mod builtin {
-    #[cfg(not(feature = "icu_properties"))]
+    #[cfg(all(feature = "builtin_properties", not(feature = "icu")))]
     use super::{ucd_sc_ccc_bmg_table::ucd::*, Script};
     use super::{ucd_table::*, Codepoint, GeneralCategory};
     use crate::algs::{
@@ -829,7 +829,7 @@ mod builtin {
     use crate::once::Once;
     use alloc::vec::Vec;
 
-    #[cfg(not(feature = "icu_properties"))]
+    #[cfg(all(feature = "builtin_properties", not(feature = "icu")))]
     pub(crate) fn script_for(c: u32) -> Script {
         ucd_sc_map[ucd_sc(c as usize) as usize]
     }
@@ -865,12 +865,12 @@ mod builtin {
         }
     }
 
-    #[cfg(not(feature = "icu_properties"))]
+    #[cfg(all(feature = "builtin_properties", not(feature = "icu")))]
     pub(crate) fn combining_class_for(c: u32) -> u8 {
         ucd_ccc(c as usize)
     }
 
-    #[cfg(not(feature = "icu_properties"))]
+    #[cfg(all(feature = "builtin_properties", not(feature = "icu")))]
     pub(crate) fn mirroring_for(c: u32) -> Option<Codepoint> {
         let delta = ucd_bmg(c as usize);
         if delta == 0 {
@@ -1064,7 +1064,7 @@ mod tests {
         assert!(!Gc::SPACING_MARK.in_range_inclusive(Gc::LOWERCASE_LETTER, Gc::UPPERCASE_LETTER));
     }
 
-    #[cfg(feature = "icu_properties")]
+    #[cfg(any(feature = "icu", not(feature = "builtin_properties")))]
     #[test]
     fn script_mapping() {
         use icu_properties::props::Script as IcuScript;
