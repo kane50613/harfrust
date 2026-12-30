@@ -39,7 +39,12 @@ arabic_fallback = []
 wide_glyph_ids = []
 std = ["read-fonts/std"]
 libm = ["dep:core_maths", "dep:spin", "read-fonts/libm"]
-icu = ["dep:icu_properties", "dep:icu_normalizer"]
+# Takes script, canonical combining class, and mirroring from ICU4X's `icu_properties` instead
+# of the built-in tables. General category, decomposition, and composition stay built in.
+icu_properties = ["dep:icu_properties"]
+# Also takes general category from `icu_properties`, and canonical decomposition and composition
+# from ICU4X's `icu_normalizer`.
+icu = ["icu_properties", "dep:icu_normalizer"]
 # Enable the experimental WebAssembly shaper for fonts containing a `Wasm` table.
 wasm = ["dep:wasmi"]
 # Compile shaping messages and buffer callbacks; disabled by default.

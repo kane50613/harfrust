@@ -11,6 +11,7 @@ HARFRUST_UNICODE_DIR := ../harfrust/src/unicode
 
 GENERATED := \
 	$(HARFRUST_UNICODE_DIR)/ucd_table.rs \
+	$(HARFRUST_UNICODE_DIR)/ucd_sc_ccc_bmg_table.rs \
 	$(HARFRUST_SRC_DIR)/ot/shaper/use_table.rs \
 	$(HARFRUST_SRC_DIR)/ot/shaper/arabic_table.rs \
 	$(HARFRUST_SRC_DIR)/ot/shaper/arabic_pua.rs \
@@ -30,10 +31,31 @@ rust: $(GENERATED)
 hb-refresh:
 	$(MAKE) -C $(HB_SRC) -f update-unicode-tables.make all
 
-$(HARFRUST_UNICODE_DIR)/ucd_table.rs: $(HB_SRC)/gen-ucd-table.py $(HB_SRC)/ucd.nounihan.grouped.zip $(HB_SRC)/hb-script-list.h
-	PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PACKTAB_PYTHONPATH) \
-		$(PYTHON) $(word 1,$^) --rust $(word 2,$^) $(word 3,$^) > $@.tmp || ($(RM) $@.tmp; false)
-	mv $@.tmp $@
+# Adapt imports emitted by the shared generators to HarfRust's module layout.
+# gen-ucd-table.py packs every property into one table. HarfRust splits it in two by dropping
+# the other half's arrays and datasets from the generator, so that the `icu_properties`
+# feature leaves out sc, ccc, and bmg while keeping gc and dm.
+UCD_TABLE_GEN := PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PACKTAB_PYTHONPATH) $(PYTHON) - --rust
+UCD_TABLE_RUST := sed -e 's/crate::hb::algs/crate::algs/g' -e 's/_hb_ucd_/ucd_/g' -e 's/hb_script_t/Script/g'
+
+UCD_REFERENCE := ../harfrust/tests/reference/ucd_table.rs
+
+$(HARFRUST_UNICODE_DIR)/ucd_table.rs: gen-ucd.rs ../harfrust/tests/reference/ucd.rs $(UCD_REFERENCE) $(HARFRUST_SRC_DIR)/algs.rs
+	rustc --edition=2021 $< -o $@.gen
+	./$@.gen > $@.tmp && mv $@.tmp $@
+	$(RM) $@.gen
+
+$(UCD_REFERENCE): $(HB_SRC)/gen-ucd-table.py $(HB_SRC)/ucd.nounihan.grouped.zip $(HB_SRC)/hb-script-list.h
+	sed -e '/"sc_map"/d' -e '/("ccc", ccc,/d' -e '/("bmg", bmg,/d' -e '/("sc", sc,/d' $(word 1,$^) | \
+		$(UCD_TABLE_GEN) $(word 2,$^) $(word 3,$^) > $@.tmp || ($(RM) $@.tmp; false)
+	$(UCD_TABLE_RUST) -e '/^use crate::Script;/d' $@.tmp > $@
+	$(RM) $@.tmp
+
+$(HARFRUST_UNICODE_DIR)/ucd_sc_ccc_bmg_table.rs: $(HB_SRC)/gen-ucd-table.py $(HB_SRC)/ucd.nounihan.grouped.zip $(HB_SRC)/hb-script-list.h
+	sed -e '/"dm[12]_.*_map"/d' -e '/("gc", gc,/d' -e '/("dm", dm,/d' $(word 1,$^) | \
+		$(UCD_TABLE_GEN) $(word 2,$^) $(word 3,$^) > $@.tmp || ($(RM) $@.tmp; false)
+	$(UCD_TABLE_RUST) -e '/^use crate::algs::/d' $@.tmp > $@
+	$(RM) $@.tmp
 
 $(HARFRUST_SRC_DIR)/ot/shaper/use_table.rs: $(HB_SRC)/gen-use-table.py $(HB_SRC)/IndicSyllabicCategory.txt $(HB_SRC)/IndicPositionalCategory.txt $(HB_SRC)/ArabicShaping.txt $(HB_SRC)/DerivedCoreProperties.txt $(HB_SRC)/UnicodeData.txt $(HB_SRC)/Blocks.txt $(HB_SRC)/Scripts.txt $(HB_SRC)/ms-use/IndicSyllabicCategory-Additional.txt $(HB_SRC)/ms-use/IndicPositionalCategory-Additional.txt
 	PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PACKTAB_PYTHONPATH) \

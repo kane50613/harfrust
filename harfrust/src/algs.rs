@@ -126,6 +126,24 @@ pub const fn HB_CODEPOINT_DECODE3_11_7_14_3(v: u32) -> u32 {
     v & 0x3FFF
 }
 
+/// Reads one unsigned LEB128 value from a generated table.
+#[cfg(not(feature = "icu"))]
+pub(crate) fn read_delta(bytes: &mut &[u8]) -> u32 {
+    let mut value = 0;
+    let mut shift = 0;
+
+    loop {
+        let byte = bytes[0];
+
+        *bytes = &bytes[1..];
+        value |= u32::from(byte & 127) << shift;
+        if byte < 128 {
+            return value;
+        }
+        shift += 7;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{sort_unstable_by, stable_sort_by};
