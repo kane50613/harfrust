@@ -63,7 +63,7 @@ mod khmer_feature {
 impl GlyphInfo {
     fn set_khmer_properties(&mut self) {
         let u = self.glyph_id;
-        let (cat, _) = indic_table::get_categories(u);
+        let (cat, _) = shaper_tables::indic_categories(u);
 
         self.set_khmer_category(cat);
     }

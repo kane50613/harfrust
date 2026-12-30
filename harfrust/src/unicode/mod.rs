@@ -572,7 +572,7 @@ impl CharExt for Codepoint {
     }
 
     fn is_emoji_extended_pictographic(self) -> bool {
-        emoji_table::is_Extended_Pictographic(self)
+        emoji_table::EXTENDED_PICTOGRAPHIC.get(self) == Some(1)
     }
 
     /// Default_Ignorable codepoints:
@@ -823,8 +823,7 @@ mod builtin {
     use super::{ucd_sc_ccc_bmg_table::ucd::*, Script};
     use super::{ucd_table::*, Codepoint, GeneralCategory};
     use crate::algs::{
-        read_delta, HB_CODEPOINT_DECODE3_1, HB_CODEPOINT_DECODE3_2, HB_CODEPOINT_DECODE3_3,
-        HB_CODEPOINT_ENCODE3,
+        read_delta, Ranges, HB_CODEPOINT_DECODE3_2, HB_CODEPOINT_DECODE3_3, HB_CODEPOINT_ENCODE3,
     };
     use crate::once::Once;
     use alloc::vec::Vec;
@@ -835,24 +834,10 @@ mod builtin {
     }
 
     pub(crate) fn general_category_for(c: u32) -> GeneralCategory {
-        static ENDS: Once<Vec<u32>> = Once::new();
+        static TABLE: Ranges = Ranges::new(CATEGORY_LENGTHS, CATEGORIES);
 
-        let ends = ENDS.get_or_init(|| {
-            let mut data = CATEGORY_LENGTHS;
-            let mut end = 0;
-            let mut ends = Vec::with_capacity(CATEGORIES.len());
-
-            while !data.is_empty() {
-                end += read_delta(&mut data);
-                ends.push(end);
-            }
-            ends
-        });
-        let i = ends.partition_point(|&end| end <= c);
-
-        CATEGORIES
-            .get(i)
-            .copied()
+        TABLE
+            .get(c)
             .map_or(GeneralCategory::UNASSIGNED, GeneralCategory)
     }
 
@@ -880,9 +865,44 @@ mod builtin {
         }
     }
 
+    /// Three code points an entry, sorted, and where the entries of every 128 first ones start.
+    struct Triples {
+        entries: Vec<u64>,
+        blocks: Vec<u16>,
+    }
+
+    impl Triples {
+        fn new(entries: Vec<u64>) -> Self {
+            let mut blocks = Vec::new();
+
+            for (i, entry) in entries.iter().enumerate() {
+                while blocks.len() as u64 <= entry >> 49 {
+                    blocks.push(i as u16);
+                }
+            }
+            Self { entries, blocks }
+        }
+
+        /// The entry that starts with `key`, all but its last `shift` bits.
+        fn get(&self, key: u64, shift: u32) -> Option<u64> {
+            let block = (key >> (49 - shift)) as usize;
+            let start = usize::from(*self.blocks.get(block)?);
+            let end = self
+                .blocks
+                .get(block + 1)
+                .map_or(self.entries.len(), |&next| usize::from(next));
+            let entries = &self.entries[start..end];
+
+            entries
+                .binary_search_by_key(&key, |entry| entry >> shift)
+                .ok()
+                .map(|i| entries[i])
+        }
+    }
+
     struct Mappings {
-        decompositions: Vec<u64>,
-        compositions: Vec<u64>,
+        decompositions: Triples,
+        compositions: Triples,
     }
 
     impl Mappings {
@@ -912,8 +932,8 @@ mod builtin {
                 }
 
                 Self {
-                    decompositions,
-                    compositions,
+                    decompositions: Triples::new(decompositions),
+                    compositions: Triples::new(compositions),
                 }
             })
         }
@@ -924,11 +944,10 @@ mod builtin {
             return Some(ab);
         }
 
-        let pairs = &Mappings::get().compositions;
-        let key = HB_CODEPOINT_ENCODE3(a, b, 0) >> 21;
-        let i = pairs.binary_search_by_key(&key, |pair| pair >> 21).ok()?;
-
-        Some(HB_CODEPOINT_DECODE3_3(pairs[i]))
+        Mappings::get()
+            .compositions
+            .get(HB_CODEPOINT_ENCODE3(a, b, 0) >> 21, 21)
+            .map(HB_CODEPOINT_DECODE3_3)
     }
 
     pub(crate) fn decompose_impl(ab: Codepoint) -> Option<(Codepoint, Codepoint)> {
@@ -936,11 +955,7 @@ mod builtin {
             return Some(pair);
         }
 
-        let records = &Mappings::get().decompositions;
-        let i = records
-            .binary_search_by_key(&ab, |&record| HB_CODEPOINT_DECODE3_1(record))
-            .ok()?;
-        let record = records[i];
+        let record = Mappings::get().decompositions.get(u64::from(ab), 42)?;
 
         Some((
             HB_CODEPOINT_DECODE3_2(record),
@@ -967,7 +982,7 @@ mod builtin {
                 );
             }
         }
-        assert_eq!(Mappings::get().compositions.len(), pairs);
+        assert_eq!(Mappings::get().compositions.entries.len(), pairs);
     }
 
     const S_BASE: u32 = 0xAC00;

@@ -1,25 +1,22 @@
 pub(crate) mod arabic;
 pub(crate) mod arabic_fallback;
-pub(crate) mod arabic_pua;
 #[rustfmt::skip]
 pub(crate) mod arabic_table;
 pub(crate) mod hangul;
 pub(crate) mod hebrew;
 pub(crate) mod indic;
 pub(crate) mod indic_machine;
-#[rustfmt::skip]
-pub(crate) mod indic_table;
 pub(crate) mod khmer;
 pub(crate) mod khmer_machine;
-mod machine_cursor;
 pub(crate) mod myanmar;
 pub(crate) mod myanmar_machine;
+#[cfg(test)]
+mod reference;
+pub(crate) mod shaper_tables;
 pub(crate) mod syllabic;
 pub(crate) mod thai;
 pub(crate) mod use_;
 pub(crate) mod use_machine;
-#[rustfmt::skip]
-pub(crate) mod use_table;
 #[allow(clippy::collapsible_match)]
 pub(crate) mod vowel_constraints;
 

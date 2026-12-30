@@ -1,3 +1,5 @@
+use crate::once::Once;
+use alloc::vec::Vec;
 use core::cmp::Ordering;
 
 /// Sorts `items` by `compare`, keeping equal items in their original order.
@@ -124,6 +126,77 @@ pub const fn HB_CODEPOINT_DECODE3_11_7_14_2(v: u32) -> u32 {
 #[allow(non_snake_case, dead_code)]
 pub const fn HB_CODEPOINT_DECODE3_11_7_14_3(v: u32) -> u32 {
     v & 0x3FFF
+}
+
+/// The value of each range of code points in a table: how long the ranges are, and their values.
+pub(crate) struct Ranges {
+    lengths: &'static [u8],
+    values: &'static [u8],
+    index: Once<RangeIndex>,
+}
+
+/// Where each range ends, and the range that every 128th code point is in.
+struct RangeIndex {
+    ends: Vec<u32>,
+    blocks: Vec<u16>,
+}
+
+impl Ranges {
+    pub const fn new(lengths: &'static [u8], values: &'static [u8]) -> Self {
+        Self {
+            lengths,
+            values,
+            index: Once::new(),
+        }
+    }
+
+    /// The value of the range `c` is in, none past the last one.
+    pub fn get(&self, c: u32) -> Option<u8> {
+        let RangeIndex { ends, blocks } = self.index.get_or_init(|| self.unpack());
+        let block = c as usize >> 7;
+        let first = usize::from(*blocks.get(block)?);
+        let last = blocks
+            .get(block + 1)
+            .map_or(ends.len(), |&next| usize::from(next) + 1);
+        let range = first + ends[first..last].partition_point(|&end| end <= c);
+
+        self.values.get(range).copied()
+    }
+
+    #[cold]
+    fn unpack(&self) -> RangeIndex {
+        let mut lengths = self.lengths;
+        let mut end = 0;
+        let mut ends = Vec::with_capacity(self.values.len());
+        let mut blocks = Vec::new();
+
+        while !lengths.is_empty() {
+            end += read_delta(&mut lengths);
+            while blocks.len() << 7 < end as usize {
+                blocks.push(ends.len() as u16);
+            }
+            ends.push(end);
+        }
+        RangeIndex { ends, blocks }
+    }
+}
+
+/// What `mapping` maps `c` to, or 0. It has the distances between the code points it maps, in
+/// order, and between what it maps them to, whose lowest bit is the sign.
+pub(crate) fn read_mapping(mut mapping: &[u8], c: u32) -> u32 {
+    let mut key = 0;
+    let mut value = 0_u32;
+
+    while !mapping.is_empty() {
+        key += read_delta(&mut mapping);
+        let delta = read_delta(&mut mapping);
+
+        value = value.wrapping_add((delta >> 1) ^ 0u32.wrapping_sub(delta & 1));
+        if key == c {
+            return value;
+        }
+    }
+    0
 }
 
 /// Reads one unsigned LEB128 value from a generated table.
