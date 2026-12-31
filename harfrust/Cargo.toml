@@ -26,7 +26,14 @@ wasmi = { version = "0.41.3", default-features = false, features = [
 ], optional = true }
 
 [features]
-default = ["std", "aat", "arabic_fallback", "wide_glyph_ids", "builtin_properties"]
+default = ["std", "aat", "arabic_fallback", "wide_glyph_ids", "builtin_properties", "vertical", "default_glyph_extents"]
+# Measures glyph ink extents from the font's own tables when no custom `FontFuncs::glyph_extents`
+# callback is installed. Disabling it removes that fallback metric path from binaries.
+default_glyph_extents = []
+# Shapes vertical text (`TopToBottom` and `BottomToTop`) with vertical metrics, vertical OpenType
+# features (`vert`, `vkrn`), and vertical presentation forms. Disabling it removes vertical shaping
+# and vertical font metric lookups from binaries.
+vertical = []
 # Applies the AAT tables Apple fonts carry in place of GSUB and GPOS: `morx`, `mort`, `kerx`,
 # `ankr`, and `trak`. Disabling it shapes such fonts by their OpenType tables, or the fallback
 # shaper, and removes that code from binaries. The legacy `kern` table stays.
