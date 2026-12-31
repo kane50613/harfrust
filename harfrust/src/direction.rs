@@ -20,6 +20,9 @@ pub enum Direction {
 impl Direction {
     #[inline]
     pub(crate) fn is_horizontal(self) -> bool {
+        if !cfg!(feature = "vertical") {
+            return true;
+        }
         match self {
             Direction::Invalid => false,
             Direction::LeftToRight => true,

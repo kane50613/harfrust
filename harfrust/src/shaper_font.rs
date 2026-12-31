@@ -293,6 +293,9 @@ impl<'a, 'f> ShaperFont<'a, 'f> {
 
     /// Returns the scaled vertical advance from the font's own tables.
     pub fn default_glyph_v_advance(&self, glyph: GlyphId) -> i32 {
+        if !cfg!(feature = "vertical") {
+            return 0;
+        }
         if !self
             .font
             .tables()
@@ -318,6 +321,9 @@ impl<'a, 'f> ShaperFont<'a, 'f> {
 
     /// Returns the scaled vertical origin from the font's own tables.
     pub fn default_glyph_v_origin(&self, glyph: GlyphId) -> (i32, i32) {
+        if !cfg!(feature = "vertical") {
+            return (0, 0);
+        }
         let y = if self.funcs.is_some() {
             let extents = |glyph| {
                 self.glyph_extents(glyph)
@@ -347,6 +353,9 @@ impl<'a, 'f> ShaperFont<'a, 'f> {
 
     /// Returns the scaled glyph extents from the font's own tables.
     pub fn default_glyph_extents(&self, glyph: GlyphId) -> Option<GlyphExtents> {
+        if !cfg!(feature = "default_glyph_extents") {
+            return None;
+        }
         self.glyph_metrics()
             .extents(glyph)
             .map(|extents| GlyphExtents {
