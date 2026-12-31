@@ -82,6 +82,10 @@ pub fn apply(
             continue;
         }
 
+        if !cfg!(feature = "aat") && subtable.is_cross_stream() {
+            continue;
+        }
+
         if c.buffer.direction.is_horizontal() != subtable.is_horizontal() {
             continue;
         }
@@ -97,9 +101,11 @@ pub fn apply(
         c.first_set = Some(&subtable_cache.first_set);
         c.first_digest = subtable_cache.first_digest.clone();
         c.second_set = Some(&subtable_cache.second_set);
-        c.machine_class_cache = subtable_cache.class_cache.as_deref();
-        c.start_end_safe_to_break = subtable_cache.start_end_safe_to_break;
-        c.safe_to_break = safe_to_break.subtable(subtable_cache.safe_to_break)?;
+        if cfg!(feature = "aat") {
+            c.machine_class_cache = subtable_cache.class_cache.as_deref();
+            c.start_end_safe_to_break = subtable_cache.start_end_safe_to_break;
+            c.safe_to_break = safe_to_break.subtable(subtable_cache.safe_to_break)?;
+        }
 
         if !c.buffer_intersects_machine() {
             message!(
@@ -111,7 +117,7 @@ pub fn apply(
         }
 
         let reverse = c.buffer.direction.is_backward();
-        let is_cross_stream = subtable.is_cross_stream();
+        let is_cross_stream = cfg!(feature = "aat") && subtable.is_cross_stream();
         message_continue!(c, "start subtable {}", message_index);
 
         if !seen_cross_stream && is_cross_stream {
@@ -149,7 +155,7 @@ pub fn apply(
                     |l, r| format0.kerning(l, r),
                 );
             }
-            SubtableKind::Format1(format1) => {
+            SubtableKind::Format1(format1) if cfg!(feature = "aat") => {
                 if apply_state_machine_kerning(&mut c, format1, is_cross_stream).is_none() {
                     c.buffer.index_failed();
                 }
@@ -157,7 +163,7 @@ pub fn apply(
             SubtableKind::Format2(format2) if plan.requested_kerning => {
                 apply_simple_kerning(&mut c, is_cross_stream, None, |l, r| format2.kerning(l, r));
             }
-            SubtableKind::Format3(format3) if plan.requested_kerning => {
+            SubtableKind::Format3(format3) if cfg!(feature = "aat") && plan.requested_kerning => {
                 apply_simple_kerning(&mut c, is_cross_stream, None, |l, r| format3.kerning(l, r));
             }
             _ => {}
@@ -792,7 +798,7 @@ impl<'a> KernSubtableCache<'a> {
                     }
                     pair_filter = Some(filter);
                 }
-                SubtableKind::Format1(format1) => {
+                SubtableKind::Format1(format1) if cfg!(feature = "aat") => {
                     class_cache = Some(Box::new(ClassCache::new()));
                     start_end_safe_to_break = collect_start_end_safe_to_break(format1);
                     safe_to_break_subtable = safe_to_break.build_legacy(
@@ -805,9 +811,10 @@ impl<'a> KernSubtableCache<'a> {
                 SubtableKind::Format2(format2) => {
                     format2.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
                 }
-                SubtableKind::Format3(format3) => {
+                SubtableKind::Format3(format3) if cfg!(feature = "aat") => {
                     format3.collect_glyphs(&mut first_set, &mut second_set, num_glyphs);
                 }
+                SubtableKind::Format1(_) | SubtableKind::Format3(_) => {}
             }
         }
         KernSubtableCache {

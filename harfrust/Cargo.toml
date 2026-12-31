@@ -35,8 +35,9 @@ default_glyph_extents = []
 # and vertical font metric lookups from binaries.
 vertical = []
 # Applies the AAT tables Apple fonts carry in place of GSUB and GPOS: `morx`, `mort`, `kerx`,
-# `ankr`, and `trak`. Disabling it shapes such fonts by their OpenType tables, or the fallback
-# shaper, and removes that code from binaries. The legacy `kern` table stays.
+# `ankr`, `trak`, and AAT extensions to `kern` (state-machine format 1, format 3, cross-stream).
+# Disabling it shapes such fonts by their OpenType tables, or the fallback shaper, and removes
+# that code from binaries. OpenType `kern` (formats 0 and 2) stays.
 aat = []
 # Synthesizes OpenType GSUB lookups from Arabic presentation forms for legacy Arabic fonts that
 # lack GSUB tables. Disabling it removes the fallback synthesizer from binaries.

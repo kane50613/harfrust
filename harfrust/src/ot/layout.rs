@@ -125,6 +125,9 @@ pub fn has_kerning(aat: &AatData) -> bool {
 }
 
 pub fn has_machine_kerning(aat: &AatData) -> bool {
+    if !cfg!(feature = "aat") {
+        return false;
+    }
     match aat.kern {
         Some(ref kern) => kern
             .subtables()
@@ -135,6 +138,9 @@ pub fn has_machine_kerning(aat: &AatData) -> bool {
 }
 
 pub fn has_cross_kerning(aat: &AatData) -> bool {
+    if !cfg!(feature = "aat") {
+        return false;
+    }
     match aat.kern {
         Some(ref kern) => kern
             .subtables()
