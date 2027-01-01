@@ -841,15 +841,14 @@ fn legacy_symbol_font_page(os2: Option<&read_fonts::tables::os2::Os2<'_>>) -> u1
 }
 
 fn arabic_pua_map(codepoint: u32, simplified: bool) -> u32 {
-    let Ok(codepoint) = usize::try_from(codepoint) else {
-        return 0;
-    };
-    let mapped = if simplified {
-        crate::ot::shaper::arabic_pua::arabic_pua_simp_map(codepoint)
+    use crate::ot::shaper::shaper_tables::{ARABIC_PUA_SIMPLIFIED, ARABIC_PUA_TRADITIONAL};
+
+    let mapping = if simplified {
+        ARABIC_PUA_SIMPLIFIED
     } else {
-        crate::ot::shaper::arabic_pua::arabic_pua_trad_map(codepoint)
+        ARABIC_PUA_TRADITIONAL
     };
-    u32::from(mapped)
+    crate::algs::read_mapping(mapping, codepoint)
 }
 
 #[cfg(test)]

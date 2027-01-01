@@ -271,6 +271,19 @@ fn setup_syllables(plan: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer
     Some(false)
 }
 
+/// Whether the syllable machine sees the glyph at `i`: not a COMBINING GRAPHEME JOINER, nor a ZERO
+/// WIDTH NON-JOINER before a mark.
+pub(crate) fn included(infos: &[GlyphInfo], i: usize) -> bool {
+    match infos.get(i).map(GlyphInfo::use_category) {
+        None | Some(category::CGJ) => false,
+        Some(category::ZWNJ) => infos[i + 1..]
+            .iter()
+            .find(|info| info.use_category() != category::CGJ)
+            .is_none_or(|info| !info.is_unicode_mark()),
+        Some(_) => true,
+    }
+}
+
 fn setup_rphf_mask(plan: &ShapePlan, buffer: &mut Buffer) -> Option<()> {
     let universal_plan = plan.data::<UniversalShapePlan>();
 
@@ -617,7 +630,7 @@ fn setup_masks(plan: &ShapePlan, _: &ShaperFont<'_, '_>, buffer: &mut Buffer) {
     // We cannot setup masks here. We save information about characters
     // and setup masks later on in a pause-callback.
     for info in buffer.info_slice_mut() {
-        info.set_use_category(use_table::use_get_category(info.glyph_id as usize));
+        info.set_use_category(shaper_tables::USE.get(info.glyph_id).unwrap_or(category::O));
     }
 }
 

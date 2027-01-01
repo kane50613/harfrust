@@ -73,7 +73,7 @@ impl GlyphInfo {
 
     fn set_indic_properties(&mut self) {
         let u = self.glyph_id;
-        let (cat, pos) = indic_table::get_categories(u);
+        let (cat, pos) = shaper_tables::indic_categories(u);
 
         self.set_indic_category(cat);
         self.set_indic_position(pos);

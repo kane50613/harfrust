@@ -24,6 +24,7 @@ pub static KHMER_SHAPER: OtShaper = OtShaper {
     fallback_position: false,
 };
 
+#[allow(dead_code)]
 impl GlyphInfo {
     declare_buffer_var_alias!(
         OT_SHAPER_VAR_U8_CATEGORY_VAR,
@@ -63,7 +64,7 @@ mod khmer_feature {
 impl GlyphInfo {
     fn set_khmer_properties(&mut self) {
         let u = self.glyph_id;
-        let (cat, _) = indic_table::get_categories(u);
+        let (cat, _) = shaper_tables::indic_categories(u);
 
         self.set_khmer_category(cat);
     }

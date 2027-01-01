@@ -246,6 +246,91 @@ pub(crate) fn syllabic_clear_var(
     Some(false)
 }
 
+/// Sentinel value in `SyllableMachine::syllables` for a joiner run (`z z+`): emit each joiner
+/// except the last as its own non-cluster syllable and rescan from the last joiner.
+const JOINER_RUN: u8 = u8::MAX;
+
+/// A minimal automaton that matches the syllables of a shaper, generated from its Ragel grammar.
+pub(crate) struct SyllableMachine {
+    /// The column of each category. A category past the end has the last column.
+    pub columns: &'static [u8],
+    /// The number of columns.
+    pub width: usize,
+    /// The state after each category in each state, counted from 1, or 0 when no syllable goes on.
+    pub states: &'static [u8],
+    /// The type of the syllable that ends in each state, counted from 1, or 0 when none does, or
+    /// `JOINER_RUN` for a joiner run that splits before its last glyph.
+    pub syllables: &'static [u8],
+    pub broken_syllable: u8,
+    pub non_cluster_syllable: u8,
+}
+
+/// Splits the glyphs into syllables and numbers them. Each syllable is the longest match from the end
+/// of the one before. The machine does not see the glyphs that
+/// `included` leaves out, which go with the syllable before them.
+pub(crate) fn find_syllables(
+    buffer: &mut Buffer,
+    machine: &SyllableMachine,
+    included: fn(&[GlyphInfo], usize) -> bool,
+) {
+    let len = buffer.len;
+    let next = |infos: &[GlyphInfo], from: usize| {
+        (from..len)
+            .find(|&i| included(&infos[..len], i))
+            .unwrap_or(len)
+    };
+    let mut start = next(&buffer.info, 0);
+    let mut serial = 1;
+
+    while start < len {
+        let mut state = 1;
+        let mut syllable = 0;
+        let mut position = start;
+        let mut end = start;
+        let mut last_pos = start;
+
+        while position < len {
+            let category = buffer.info[position].ot_shaper_var_u8_category();
+            let column = machine
+                .columns
+                .get(usize::from(category))
+                .map_or(machine.width - 1, |&column| usize::from(column));
+
+            state = usize::from(machine.states[(state - 1) * machine.width + column]);
+            if state == 0 {
+                break;
+            }
+            let cur_pos = position;
+            position = next(&buffer.info, position + 1);
+            let tag = machine.syllables[state - 1];
+            if tag != 0 {
+                syllable = tag;
+                end = position;
+                last_pos = cur_pos;
+            }
+        }
+
+        if syllable == JOINER_RUN {
+            for info in &mut buffer.info[start..last_pos] {
+                info.set_syllable(serial << 4 | machine.non_cluster_syllable);
+                serial = if serial == 15 { 1 } else { serial + 1 };
+            }
+            start = last_pos;
+            continue;
+        }
+
+        let kind = syllable - 1;
+        if kind == machine.broken_syllable {
+            buffer.scratch_flags |= HB_BUFFER_SCRATCH_FLAG_HAS_BROKEN_SYLLABLE;
+        }
+        for info in &mut buffer.info[start..end] {
+            info.set_syllable(serial << 4 | kind);
+        }
+        serial = if serial == 15 { 1 } else { serial + 1 };
+        start = end;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
