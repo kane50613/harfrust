@@ -32,7 +32,7 @@ impl<'a> ShapePlanner<'a> {
     ) -> Self {
         let languages =
             ResolvedLanguages::new(layout.ot.tables, layout.aat, direction, script, language);
-        let apply_morx = languages.apply_morx;
+        let apply_morx = cfg!(feature = "aat") && languages.apply_morx;
         let ot_map = OtMapBuilder::new(layout, languages);
         let aat_map = AatMapBuilder::new(language);
 
@@ -175,7 +175,7 @@ impl<'a> ShapePlanner<'a> {
     pub fn compile(mut self, features: SmallVec<[Feature; 4]>) -> ShapePlan {
         let ot_map = self.ot_map.compile();
         let mut aat_map = AatMap::default();
-        if self.apply_morx {
+        if cfg!(feature = "aat") && self.apply_morx {
             self.aat_map.compile(self.layout.aat, &mut aat_map);
         }
 
@@ -234,7 +234,7 @@ impl<'a> ShapePlanner<'a> {
         let mut apply_kern = false;
 
         // Decide who does positioning. GPOS, kerx, kern, or fallback.
-        let has_kerx = self.layout.aat.kerx.is_some();
+        let has_kerx = cfg!(feature = "aat") && self.layout.aat.kerx.is_some();
         let has_gsub = !apply_morx && self.layout.ot.gsub().is_some();
         let has_gpos = !disable_gpos && self.layout.ot.gpos().is_some();
         let mut apply_gpos = has_gpos;
@@ -276,7 +276,7 @@ impl<'a> ShapePlanner<'a> {
 
         // According to Ned, trak is applied by default for "modern fonts", as detected by presence of STAT table.
         // https://github.com/googlefonts/fontations/issues/1492
-        let apply_trak = self.layout.apply_trak;
+        let apply_trak = cfg!(feature = "aat") && self.layout.apply_trak;
 
         let mut plan = ShapePlan {
             direction: self.direction,

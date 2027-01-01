@@ -137,8 +137,11 @@ impl<'a> CachedAatTables<'a> {
             .kerx()
             .ok()
             .filter(|kerx| is_within_subtable_limit(core::iter::once(kerx.n_tables())));
-        let ltag = tables.ltag().ok();
-        let language_selectors = if ltag.is_some() {
+        let aat = cfg!(feature = "aat");
+        let morx = morx.filter(|_| aat);
+        let mort = mort.filter(|_| aat);
+        let ltag = tables.ltag().ok().filter(|_| aat);
+        let language_selectors = if aat && ltag.is_some() {
             morx::language_selectors(morx.as_ref(), mort.as_ref())
         } else {
             Vec::new()
@@ -146,11 +149,11 @@ impl<'a> CachedAatTables<'a> {
         Self {
             morx,
             mort,
-            ankr: tables.ankr().ok(),
+            ankr: tables.ankr().ok().filter(|_| aat),
             kern,
-            kerx,
-            trak: tables.trak().ok(),
-            feat: tables.feat().ok(),
+            kerx: kerx.filter(|_| aat),
+            trak: tables.trak().ok().filter(|_| aat),
+            feat: tables.feat().ok().filter(|_| aat),
             ltag,
             language_selectors,
             num_glyphs: tables

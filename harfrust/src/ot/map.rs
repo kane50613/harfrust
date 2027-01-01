@@ -380,9 +380,10 @@ impl ResolvedLanguages {
         }
 
         // https://github.com/harfbuzz/harfbuzz/issues/2124
-        let apply_morx = (aat.morx.is_some() || aat.mort.is_some())
+        let apply_morx = cfg!(feature = "aat")
+            && (aat.morx.is_some() || aat.mort.is_some())
             && (direction.is_horizontal() || ot.gsub.is_none());
-        let aat_language = if apply_morx {
+        let aat_language = if cfg!(feature = "aat") && apply_morx {
             aat.ltag.as_ref().and_then(|ltag| {
                 crate::aat::morx::select_language(ltag, &aat.language_selectors, language)
             })

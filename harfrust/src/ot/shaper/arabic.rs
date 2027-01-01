@@ -243,9 +243,9 @@ fn collect_features(planner: &mut ShapePlanner) {
         .enable_feature(Tag::new(b"rlig"), F_MANUAL_ZWJ | F_HAS_FALLBACK, 1);
 
     if planner.script == Some(Script::ARABIC) {
-        planner
-            .ot_map
-            .add_gsub_pause(use_fallback.then_some(arabic_fallback_shape));
+        planner.ot_map.add_gsub_pause(
+            (cfg!(feature = "arabic_fallback") && use_fallback).then_some(arabic_fallback_shape),
+        );
     }
 
     // No pause after rclt.
