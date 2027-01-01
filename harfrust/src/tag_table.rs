@@ -362,935 +362,271 @@ pub(super) static LANGUAGES: &[u8] = &[
     90, 72, 65, 32, 3, 90, 72, 65, 32, 4, 90, 72, 65, 32, 2, 81, 73, 78, 32, 21,
     90, 72, 65, 32,
 ];
-use read_fonts::types::Tag;
-use super::tag::{lang_matches, strncmp, subtag_matches};
-/// Converts a multi-subtag BCP 47 language tag to language tags.
-pub fn tags_from_complex_language(language: &str, tags: &mut smallvec::SmallVec<[Tag; 3]>) -> bool {
-    if subtag_matches(language, "-fonnapa") {
-        // Undetermined; North American Phonetic Alphabet
-        tags.push(Tag::new(b"APPH")); // Phonetic transcription—Americanist conventions
-        return true;
-    }
-    if subtag_matches(language, "-polyton") {
-        // Modern Greek (1453-); Polytonic Greek
-        tags.push(Tag::new(b"PGR ")); // Polytonic Greek
-        return true;
-    }
-    if subtag_matches(language, "-arevmda") {
-        // Armenian; Western Armenian (retired code)
-        tags.push(Tag::new(b"HYE ")); // Armenian
-        return true;
-    }
-    if subtag_matches(language, "-provenc") {
-        // Occitan (post 1500); Provençal
-        tags.push(Tag::new(b"PRO ")); // Provençal / Old Provençal
-        return true;
-    }
-    if subtag_matches(language, "-fonipa") {
-        // Undetermined; International Phonetic Alphabet
-        tags.push(Tag::new(b"IPPH")); // Phonetic transcription—IPA conventions
-        return true;
-    }
-    if subtag_matches(language, "-fonupa") {
-        // Undetermined; Uralic Phonetic Alphabet
-        tags.push(Tag::new(b"UPPH")); // Uralic Phonetic Alphabet
-        return true;
-    }
-    if subtag_matches(language, "-geok") {
-        // Undetermined; Khutsuri (Asomtavruli and Nuskhuri)
-        tags.push(Tag::new(b"KGE ")); // Khutsuri Georgian
-        return true;
-    }
-    if subtag_matches(language, "-syre") {
-        // Undetermined; Syriac (Estrangelo variant)
-        tags.push(Tag::new(b"SYRE")); // Syriac, Estrangela script-variant (equivalent to ISO 15924 'Syre')
-        return true;
-    }
-    if subtag_matches(language, "-syrj") {
-        // Undetermined; Syriac (Western variant)
-        tags.push(Tag::new(b"SYRJ")); // Syriac, Western script-variant (equivalent to ISO 15924 'Syrj')
-        return true;
-    }
-    if subtag_matches(language, "-syrn") {
-        // Undetermined; Syriac (Eastern variant)
-        tags.push(Tag::new(b"SYRN")); // Syriac, Eastern script-variant (equivalent to ISO 15924 'Syrn')
-        return true;
-    }
-    match language.as_bytes()[0] {
-        b'a' => {
-            if &language[1..] == "rt-lojban" {
-                // Lojban (retired code)
-                tags.push(Tag::new(b"JBO ")); // Lojban
-                return true;
-            }
-        }
-        b'c' => {
-            if lang_matches(&language[1..], "do-hant-hk") {
-                // Min Dong Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hant-mo") {
-                // Min Dong Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant-hk") {
-                // Jinyu Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant-mo") {
-                // Jinyu Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant-hk") {
-                // Mandarin Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant-mo") {
-                // Mandarin Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-hk") {
-                // Northern Ping Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-mo") {
-                // Northern Ping Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant-hk") {
-                // Pu-Xian Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant-mo") {
-                // Pu-Xian Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant-hk") {
-                // Southern Ping Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant-mo") {
-                // Southern Ping Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant-hk") {
-                // Huizhou Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant-mo") {
-                // Huizhou Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant-hk") {
-                // Min Zhong Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant-mo") {
-                // Min Zhong Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hans") {
-                // Min Dong Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "do-hant") {
-                // Min Dong Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hans") {
-                // Jinyu Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "jy-hant") {
-                // Jinyu Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hans") {
-                // Mandarin Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "mn-hant") {
-                // Mandarin Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hans") {
-                // Northern Ping Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant") {
-                // Northern Ping Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hans") {
-                // Pu-Xian Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "px-hant") {
-                // Pu-Xian Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hans") {
-                // Southern Ping Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "sp-hant") {
-                // Southern Ping Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hans") {
-                // Huizhou Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hant") {
-                // Huizhou Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hans") {
-                // Min Zhong Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "zo-hant") {
-                // Min Zhong Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-hk") {
-                // Min Dong Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-mo") {
-                // Min Dong Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "do-", 3) && subtag_matches(language, "-tw") {
-                // Min Dong Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-hk") {
-                // Jinyu Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-mo") {
-                // Jinyu Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "jy-", 3) && subtag_matches(language, "-tw") {
-                // Jinyu Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-hk") {
-                // Mandarin Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-mo") {
-                // Mandarin Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "mn-", 3) && subtag_matches(language, "-tw") {
-                // Mandarin Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-hk") {
-                // Northern Ping Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-mo") {
-                // Northern Ping Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-tw") {
-                // Northern Ping Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-hk") {
-                // Pu-Xian Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-mo") {
-                // Pu-Xian Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "px-", 3) && subtag_matches(language, "-tw") {
-                // Pu-Xian Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-hk") {
-                // Southern Ping Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-mo") {
-                // Southern Ping Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "sp-", 3) && subtag_matches(language, "-tw") {
-                // Southern Ping Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-hk") {
-                // Huizhou Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-mo") {
-                // Huizhou Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "zh-", 3) && subtag_matches(language, "-tw") {
-                // Huizhou Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-hk") {
-                // Min Zhong Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-mo") {
-                // Min Zhong Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "zo-", 3) && subtag_matches(language, "-tw") {
-                // Min Zhong Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'g' => {
-            if lang_matches(&language[1..], "an-hant-hk") {
-                // Gan Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant-mo") {
-                // Gan Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hans") {
-                // Gan Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant") {
-                // Gan Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "a-latg") {
-                // Irish; Latin (Gaelic variant)
-                tags.push(Tag::new(b"IRT ")); // Irish Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-hk") {
-                // Gan Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-mo") {
-                // Gan Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-tw") {
-                // Gan Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'h' => {
-            if lang_matches(&language[1..], "ak-hant-hk") {
-                // Hakka Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hant-mo") {
-                // Hakka Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant-hk") {
-                // Hainanese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant-mo") {
-                // Hainanese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant-hk") {
-                // Xiang Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant-mo") {
-                // Xiang Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hans") {
-                // Hakka Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "ak-hant") {
-                // Hakka Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hans") {
-                // Hainanese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "nm-hant") {
-                // Hainanese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hans") {
-                // Xiang Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "sn-hant") {
-                // Xiang Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-hk") {
-                // Hakka Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-mo") {
-                // Hakka Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "ak-", 3) && subtag_matches(language, "-tw") {
-                // Hakka Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-hk") {
-                // Hainanese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-mo") {
-                // Hainanese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "nm-", 3) && subtag_matches(language, "-tw") {
-                // Hainanese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-hk") {
-                // Xiang Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-mo") {
-                // Xiang Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "sn-", 3) && subtag_matches(language, "-tw") {
-                // Xiang Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'i' => {
-            if &language[1..] == "-navajo" {
-                // Navajo (retired code)
-                let possible_tags = &[
-                    Tag::new(b"NAV "), // Navajo
-                    Tag::new(b"ATH "), // Athapaskan
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if &language[1..] == "-hak" {
-                // Hakka (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if &language[1..] == "-lux" {
-                // Luxembourgish (retired code)
-                tags.push(Tag::new(b"LTZ ")); // Luxembourgish
-                return true;
-            }
-        }
-        b'l' => {
-            if lang_matches(&language[1..], "uh-hant-hk") {
-                // Leizhou Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hant-mo") {
-                // Leizhou Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hans") {
-                // Leizhou Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "uh-hant") {
-                // Leizhou Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if lang_matches(&language[1..], "zh-hans") {
-                // Literary Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-hk") {
-                // Leizhou Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-mo") {
-                // Leizhou Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "uh-", 3) && subtag_matches(language, "-tw") {
-                // Leizhou Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'm' => {
-            if lang_matches(&language[1..], "np-hant-hk") {
-                // Min Bei Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant-mo") {
-                // Min Bei Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hans") {
-                // Min Bei Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "np-hant") {
-                // Min Bei Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-hk") {
-                // Min Bei Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-mo") {
-                // Min Bei Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "np-", 3) && subtag_matches(language, "-tw") {
-                // Min Bei Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "nw-", 3) && subtag_matches(language, "-th") {
-                // Mon; Thailand
-                tags.push(Tag::new(b"MONT")); // Thailand Mon
-                return true;
-            }
-        }
-        b'n' => {
-            if lang_matches(&language[1..], "an-hant-hk") {
-                // Min Nan Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant-mo") {
-                // Min Nan Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hans") {
-                // Min Nan Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "an-hant") {
-                // Min Nan Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-hk") {
-                // Min Nan Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-mo") {
-                // Min Nan Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "an-", 3) && subtag_matches(language, "-tw") {
-                // Min Nan Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if &language[1..] == "o-bok" {
-                // Norwegian Bokmal (retired code)
-                tags.push(Tag::new(b"NOR ")); // Norwegian
-                return true;
-            }
-            if &language[1..] == "o-nyn" {
-                // Norwegian Nynorsk (retired code)
-                tags.push(Tag::new(b"NYN ")); // Norwegian Nynorsk (Nynorsk, Norwegian)
-                return true;
-            }
-        }
-        b'r' => {
-            if strncmp(&language[1..], "o-", 2) && subtag_matches(language, "-md") {
-                // Romanian; Moldova
-                let possible_tags = &[
-                    Tag::new(b"MOL "), // Moldavian
-                    Tag::new(b"ROM "), // Romanian
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-        }
-        b's' => {
-            if lang_matches(&language[1..], "jc-hant-hk") {
-                // Shaojiang Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hant-mo") {
-                // Shaojiang Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hans") {
-                // Shaojiang Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "jc-hant") {
-                // Shaojiang Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-hk") {
-                // Shaojiang Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-mo") {
-                // Shaojiang Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "jc-", 3) && subtag_matches(language, "-tw") {
-                // Shaojiang Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'w' => {
-            if lang_matches(&language[1..], "uu-hant-hk") {
-                // Wu Chinese; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hant-mo") {
-                // Wu Chinese; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hans") {
-                // Wu Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "uu-hant") {
-                // Wu Chinese; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-hk") {
-                // Wu Chinese; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-mo") {
-                // Wu Chinese; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "uu-", 3) && subtag_matches(language, "-tw") {
-                // Wu Chinese; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        b'y' => {
-            if lang_matches(&language[1..], "ue-hans") {
-                // Yue Chinese; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-        }
-        b'z' => {
-            if lang_matches(&language[1..], "h-hant-hk") {
-                // Chinese [macrolanguage]; Han (Traditional variant); Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hant-mo") {
-                // Chinese [macrolanguage]; Han (Traditional variant); Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if &language[1..] == "h-min-nan" {
-                // Minnan, Hokkien, Amoy, Taiwanese, Southern Min, Southern Fujian, Hoklo, Southern Fukien, Ho-lo (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hans") {
-                // Chinese [macrolanguage]; Han (Simplified variant)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if lang_matches(&language[1..], "h-hant") {
-                // Chinese [macrolanguage]; Han (Traditional variant)
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-            if &language[1..] == "h-min" {
-                // Min, Fuzhou, Hokkien, Amoy, or Taiwanese (retired code)
-                tags.push(Tag::new(b"ZHS ")); // Chinese, Simplified
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-hk") {
-                // Chinese [macrolanguage]; Hong Kong
-                tags.push(Tag::new(b"ZHH ")); // Chinese, Traditional, Hong Kong SAR
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-mo") {
-                // Chinese [macrolanguage]; Macao
-                let possible_tags = &[
-                    Tag::new(b"ZHTM"), // Chinese, Traditional, Macao SAR
-                    Tag::new(b"ZHH "), // Chinese, Traditional, Hong Kong SAR
-                ];
-                tags.extend_from_slice(possible_tags);
-                return true;
-            }
-            if strncmp(&language[1..], "h-", 2) && subtag_matches(language, "-tw") {
-                // Chinese [macrolanguage]; Taiwan, Province of China
-                tags.push(Tag::new(b"ZHT ")); // Chinese, Traditional
-                return true;
-            }
-        }
-        _ => {}
-    }
-    false
-}
+pub(super) const RULE_OFFSETS: [u16; 28] = [0, 126, 142, 142, 1014, 1014, 1014, 1014, 1136, 1463, 1503, 1503, 1503, 1626, 1748, 1881, 1881, 1881, 1881, 1897, 2006, 2006, 2006, 2006, 2115, 2115, 2129, 2259];
+pub(super) static RULES: &[u8] = &[
+    8, 1, 45, 102, 111, 110, 110, 97, 112, 97, 65, 80, 80, 72, 8, 1, 45, 112, 111, 108,
+    121, 116, 111, 110, 80, 71, 82, 32, 8, 1, 45, 97, 114, 101, 118, 109, 100, 97, 72, 89,
+    69, 32, 8, 1, 45, 112, 114, 111, 118, 101, 110, 99, 80, 82, 79, 32, 7, 1, 45, 102,
+    111, 110, 105, 112, 97, 73, 80, 80, 72, 7, 1, 45, 102, 111, 110, 117, 112, 97, 85, 80,
+    80, 72, 5, 1, 45, 103, 101, 111, 107, 75, 71, 69, 32, 5, 1, 45, 115, 121, 114, 101,
+    83, 89, 82, 69, 5, 1, 45, 115, 121, 114, 106, 83, 89, 82, 74, 5, 1, 45, 115, 121,
+    114, 110, 83, 89, 82, 78, 160, 129, 97, 114, 116, 45, 108, 111, 106, 98, 97, 110, 74, 66,
+    79, 32, 176, 1, 99, 100, 111, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176,
+    2, 99, 100, 111, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32,
+    176, 1, 99, 106, 121, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 99,
+    106, 121, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1,
+    99, 109, 110, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 99, 109, 110,
+    45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 99, 110,
+    112, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 99, 110, 112, 45, 104,
+    97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 99, 112, 120, 45,
+    104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 99, 112, 120, 45, 104, 97, 110,
+    116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 99, 115, 112, 45, 104, 97,
+    110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 99, 115, 112, 45, 104, 97, 110, 116, 45,
+    109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 99, 122, 104, 45, 104, 97, 110, 116,
+    45, 104, 107, 90, 72, 72, 32, 176, 2, 99, 122, 104, 45, 104, 97, 110, 116, 45, 109, 111,
+    90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 99, 122, 111, 45, 104, 97, 110, 116, 45, 104,
+    107, 90, 72, 72, 32, 176, 2, 99, 122, 111, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72,
+    84, 77, 90, 72, 72, 32, 128, 1, 99, 100, 111, 45, 104, 97, 110, 115, 90, 72, 83, 32,
+    128, 1, 99, 100, 111, 45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1, 99, 106, 121, 45,
+    104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 99, 106, 121, 45, 104, 97, 110, 116, 90, 72,
+    84, 32, 128, 1, 99, 109, 110, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 99, 109,
+    110, 45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1, 99, 110, 112, 45, 104, 97, 110, 115,
+    90, 72, 83, 32, 128, 1, 99, 110, 112, 45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1,
+    99, 112, 120, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 99, 112, 120, 45, 104, 97,
+    110, 116, 90, 72, 84, 32, 128, 1, 99, 115, 112, 45, 104, 97, 110, 115, 90, 72, 83, 32,
+    128, 1, 99, 115, 112, 45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1, 99, 122, 104, 45,
+    104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 99, 122, 104, 45, 104, 97, 110, 116, 90, 72,
+    84, 32, 128, 1, 99, 122, 111, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 99, 122,
+    111, 45, 104, 97, 110, 116, 90, 72, 84, 32, 67, 1, 99, 100, 111, 45, 45, 104, 107, 90,
+    72, 72, 32, 67, 2, 99, 100, 111, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32,
+    67, 1, 99, 100, 111, 45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 99, 106, 121, 45, 45,
+    104, 107, 90, 72, 72, 32, 67, 2, 99, 106, 121, 45, 45, 109, 111, 90, 72, 84, 77, 90,
+    72, 72, 32, 67, 1, 99, 106, 121, 45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 99, 109,
+    110, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 99, 109, 110, 45, 45, 109, 111, 90, 72,
+    84, 77, 90, 72, 72, 32, 67, 1, 99, 109, 110, 45, 45, 116, 119, 90, 72, 84, 32, 67,
+    1, 99, 110, 112, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 99, 110, 112, 45, 45, 109,
+    111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 99, 110, 112, 45, 45, 116, 119, 90, 72,
+    84, 32, 67, 1, 99, 112, 120, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 99, 112, 120,
+    45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 99, 112, 120, 45, 45, 116,
+    119, 90, 72, 84, 32, 67, 1, 99, 115, 112, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2,
+    99, 115, 112, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 99, 115, 112,
+    45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 99, 122, 104, 45, 45, 104, 107, 90, 72, 72,
+    32, 67, 2, 99, 122, 104, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1,
+    99, 122, 104, 45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 99, 122, 111, 45, 45, 104, 107,
+    90, 72, 72, 32, 67, 2, 99, 122, 111, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72,
+    32, 67, 1, 99, 122, 111, 45, 45, 116, 119, 90, 72, 84, 32, 176, 1, 103, 97, 110, 45,
+    104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 103, 97, 110, 45, 104, 97, 110,
+    116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 128, 1, 103, 97, 110, 45, 104, 97,
+    110, 115, 90, 72, 83, 32, 128, 1, 103, 97, 110, 45, 104, 97, 110, 116, 90, 72, 84, 32,
+    112, 1, 103, 97, 45, 108, 97, 116, 103, 73, 82, 84, 32, 67, 1, 103, 97, 110, 45, 45,
+    104, 107, 90, 72, 72, 32, 67, 2, 103, 97, 110, 45, 45, 109, 111, 90, 72, 84, 77, 90,
+    72, 72, 32, 67, 1, 103, 97, 110, 45, 45, 116, 119, 90, 72, 84, 32, 176, 1, 104, 97,
+    107, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 104, 97, 107, 45, 104,
+    97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 104, 110, 109, 45,
+    104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 104, 110, 109, 45, 104, 97, 110,
+    116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 176, 1, 104, 115, 110, 45, 104, 97,
+    110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 104, 115, 110, 45, 104, 97, 110, 116, 45,
+    109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 128, 1, 104, 97, 107, 45, 104, 97, 110, 115,
+    90, 72, 83, 32, 128, 1, 104, 97, 107, 45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1,
+    104, 110, 109, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 104, 110, 109, 45, 104, 97,
+    110, 116, 90, 72, 84, 32, 128, 1, 104, 115, 110, 45, 104, 97, 110, 115, 90, 72, 83, 32,
+    128, 1, 104, 115, 110, 45, 104, 97, 110, 116, 90, 72, 84, 32, 67, 1, 104, 97, 107, 45,
+    45, 104, 107, 90, 72, 72, 32, 67, 2, 104, 97, 107, 45, 45, 109, 111, 90, 72, 84, 77,
+    90, 72, 72, 32, 67, 1, 104, 97, 107, 45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 104,
+    110, 109, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 104, 110, 109, 45, 45, 109, 111, 90,
+    72, 84, 77, 90, 72, 72, 32, 67, 1, 104, 110, 109, 45, 45, 116, 119, 90, 72, 84, 32,
+    67, 1, 104, 115, 110, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 104, 115, 110, 45, 45,
+    109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 104, 115, 110, 45, 45, 116, 119, 90,
+    72, 84, 32, 128, 130, 105, 45, 110, 97, 118, 97, 106, 111, 78, 65, 86, 32, 65, 84, 72,
+    32, 80, 129, 105, 45, 104, 97, 107, 90, 72, 83, 32, 80, 129, 105, 45, 108, 117, 120, 76,
+    84, 90, 32, 176, 1, 108, 117, 104, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32,
+    176, 2, 108, 117, 104, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72,
+    32, 128, 1, 108, 117, 104, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 108, 117, 104,
+    45, 104, 97, 110, 116, 90, 72, 84, 32, 128, 1, 108, 122, 104, 45, 104, 97, 110, 115, 90,
+    72, 83, 32, 67, 1, 108, 117, 104, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 108, 117,
+    104, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 108, 117, 104, 45, 45,
+    116, 119, 90, 72, 84, 32, 176, 1, 109, 110, 112, 45, 104, 97, 110, 116, 45, 104, 107, 90,
+    72, 72, 32, 176, 2, 109, 110, 112, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77,
+    90, 72, 72, 32, 128, 1, 109, 110, 112, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1,
+    109, 110, 112, 45, 104, 97, 110, 116, 90, 72, 84, 32, 67, 1, 109, 110, 112, 45, 45, 104,
+    107, 90, 72, 72, 32, 67, 2, 109, 110, 112, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72,
+    72, 32, 67, 1, 109, 110, 112, 45, 45, 116, 119, 90, 72, 84, 32, 67, 1, 109, 110, 119,
+    45, 45, 116, 104, 77, 79, 78, 84, 176, 1, 110, 97, 110, 45, 104, 97, 110, 116, 45, 104,
+    107, 90, 72, 72, 32, 176, 2, 110, 97, 110, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72,
+    84, 77, 90, 72, 72, 32, 128, 1, 110, 97, 110, 45, 104, 97, 110, 115, 90, 72, 83, 32,
+    128, 1, 110, 97, 110, 45, 104, 97, 110, 116, 90, 72, 84, 32, 67, 1, 110, 97, 110, 45,
+    45, 104, 107, 90, 72, 72, 32, 67, 2, 110, 97, 110, 45, 45, 109, 111, 90, 72, 84, 77,
+    90, 72, 72, 32, 67, 1, 110, 97, 110, 45, 45, 116, 119, 90, 72, 84, 32, 96, 129, 110,
+    111, 45, 98, 111, 107, 78, 79, 82, 32, 96, 129, 110, 111, 45, 110, 121, 110, 78, 89, 78,
+    32, 51, 2, 114, 111, 45, 45, 109, 100, 77, 79, 76, 32, 82, 79, 77, 32, 176, 1, 115,
+    106, 99, 45, 104, 97, 110, 116, 45, 104, 107, 90, 72, 72, 32, 176, 2, 115, 106, 99, 45,
+    104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 128, 1, 115, 106, 99,
+    45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1, 115, 106, 99, 45, 104, 97, 110, 116, 90,
+    72, 84, 32, 67, 1, 115, 106, 99, 45, 45, 104, 107, 90, 72, 72, 32, 67, 2, 115, 106,
+    99, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72, 72, 32, 67, 1, 115, 106, 99, 45, 45,
+    116, 119, 90, 72, 84, 32, 176, 1, 119, 117, 117, 45, 104, 97, 110, 116, 45, 104, 107, 90,
+    72, 72, 32, 176, 2, 119, 117, 117, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84, 77,
+    90, 72, 72, 32, 128, 1, 119, 117, 117, 45, 104, 97, 110, 115, 90, 72, 83, 32, 128, 1,
+    119, 117, 117, 45, 104, 97, 110, 116, 90, 72, 84, 32, 67, 1, 119, 117, 117, 45, 45, 104,
+    107, 90, 72, 72, 32, 67, 2, 119, 117, 117, 45, 45, 109, 111, 90, 72, 84, 77, 90, 72,
+    72, 32, 67, 1, 119, 117, 117, 45, 45, 116, 119, 90, 72, 84, 32, 128, 1, 121, 117, 101,
+    45, 104, 97, 110, 115, 90, 72, 83, 32, 160, 1, 122, 104, 45, 104, 97, 110, 116, 45, 104,
+    107, 90, 72, 72, 32, 160, 2, 122, 104, 45, 104, 97, 110, 116, 45, 109, 111, 90, 72, 84,
+    77, 90, 72, 72, 32, 160, 129, 122, 104, 45, 109, 105, 110, 45, 110, 97, 110, 90, 72, 83,
+    32, 112, 1, 122, 104, 45, 104, 97, 110, 115, 90, 72, 83, 32, 112, 1, 122, 104, 45, 104,
+    97, 110, 116, 90, 72, 84, 32, 96, 129, 122, 104, 45, 109, 105, 110, 90, 72, 83, 32, 51,
+    1, 122, 104, 45, 45, 104, 107, 90, 72, 72, 32, 51, 2, 122, 104, 45, 45, 109, 111, 90,
+    72, 84, 77, 90, 72, 72, 32, 51, 1, 122, 104, 45, 45, 116, 119, 90, 72, 84, 32,
+];
+#[cfg(test)]
+pub(super) static RULE_SAMPLES: &[&str] = &[
+    "und-fonnapa",
+    "und-polyton",
+    "und-arevmda",
+    "und-provenc",
+    "und-fonipa",
+    "und-fonupa",
+    "und-geok",
+    "und-syre",
+    "und-syrj",
+    "und-syrn",
+    "art-lojban",
+    "cdo-hant-hk",
+    "cdo-hant-mo",
+    "cjy-hant-hk",
+    "cjy-hant-mo",
+    "cmn-hant-hk",
+    "cmn-hant-mo",
+    "cnp-hant-hk",
+    "cnp-hant-mo",
+    "cpx-hant-hk",
+    "cpx-hant-mo",
+    "csp-hant-hk",
+    "csp-hant-mo",
+    "czh-hant-hk",
+    "czh-hant-mo",
+    "czo-hant-hk",
+    "czo-hant-mo",
+    "cdo-hans",
+    "cdo-hant",
+    "cjy-hans",
+    "cjy-hant",
+    "cmn-hans",
+    "cmn-hant",
+    "cnp-hans",
+    "cnp-hant",
+    "cpx-hans",
+    "cpx-hant",
+    "csp-hans",
+    "csp-hant",
+    "czh-hans",
+    "czh-hant",
+    "czo-hans",
+    "czo-hant",
+    "cdo-hk",
+    "cdo-mo",
+    "cdo-tw",
+    "cjy-hk",
+    "cjy-mo",
+    "cjy-tw",
+    "cmn-hk",
+    "cmn-mo",
+    "cmn-tw",
+    "cnp-hk",
+    "cnp-mo",
+    "cnp-tw",
+    "cpx-hk",
+    "cpx-mo",
+    "cpx-tw",
+    "csp-hk",
+    "csp-mo",
+    "csp-tw",
+    "czh-hk",
+    "czh-mo",
+    "czh-tw",
+    "czo-hk",
+    "czo-mo",
+    "czo-tw",
+    "gan-hant-hk",
+    "gan-hant-mo",
+    "gan-hans",
+    "gan-hant",
+    "ga-latg",
+    "gan-hk",
+    "gan-mo",
+    "gan-tw",
+    "hak-hant-hk",
+    "hak-hant-mo",
+    "hnm-hant-hk",
+    "hnm-hant-mo",
+    "hsn-hant-hk",
+    "hsn-hant-mo",
+    "hak-hans",
+    "hak-hant",
+    "hnm-hans",
+    "hnm-hant",
+    "hsn-hans",
+    "hsn-hant",
+    "hak-hk",
+    "hak-mo",
+    "hak-tw",
+    "hnm-hk",
+    "hnm-mo",
+    "hnm-tw",
+    "hsn-hk",
+    "hsn-mo",
+    "hsn-tw",
+    "i-navajo",
+    "i-hak",
+    "i-lux",
+    "luh-hant-hk",
+    "luh-hant-mo",
+    "luh-hans",
+    "luh-hant",
+    "lzh-hans",
+    "luh-hk",
+    "luh-mo",
+    "luh-tw",
+    "mnp-hant-hk",
+    "mnp-hant-mo",
+    "mnp-hans",
+    "mnp-hant",
+    "mnp-hk",
+    "mnp-mo",
+    "mnp-tw",
+    "mnw-th",
+    "nan-hant-hk",
+    "nan-hant-mo",
+    "nan-hans",
+    "nan-hant",
+    "nan-hk",
+    "nan-mo",
+    "nan-tw",
+    "no-bok",
+    "no-nyn",
+    "ro-md",
+    "sjc-hant-hk",
+    "sjc-hant-mo",
+    "sjc-hans",
+    "sjc-hant",
+    "sjc-hk",
+    "sjc-mo",
+    "sjc-tw",
+    "wuu-hant-hk",
+    "wuu-hant-mo",
+    "wuu-hans",
+    "wuu-hant",
+    "wuu-hk",
+    "wuu-mo",
+    "wuu-tw",
+    "yue-hans",
+    "zh-hant-hk",
+    "zh-hant-mo",
+    "zh-min-nan",
+    "zh-hans",
+    "zh-hant",
+    "zh-min",
+    "zh-hk",
+    "zh-mo",
+    "zh-tw",
+];
